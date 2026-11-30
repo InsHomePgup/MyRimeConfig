@@ -68,12 +68,14 @@ engine:
     - ascii_segmentor
     - matcher
     - affix_segmentor@easy_english #英文相关
+    - affix_segmentor@reverse_lookup #双拼反查
+    - lua_segmentor@reverse_lookup_segmentor #双拼反查连续选字
     - abc_segmentor
     - punct_segmentor
     - fallback_segmentor
   translators:
     - punct_translator
-    - reverse_lookup_translator #拼音反查
+    - script_translator@reverse_lookup #双拼反查
     - table_translator
     - table_translator@english_auto #无前缀英文，超过4码时出现，支持大写开头
     - table_translator@english_auto_more #无前缀英文补充词库（只认小写）
@@ -132,19 +134,24 @@ translator:
     # - "xform/^/ /" #提示前面 +间距
 
 
-# 双拼反查词组逐字注释虎码，只作用于反查
+# 双拼反查逐字注释虎码，只作用于反查
 tiger_phrase_code_filter:
   tags: [ reverse_lookup ]
 
 # 双拼反查
 reverse_lookup:
+  tag: reverse_lookup
   dictionary: rime_ice
   prism: double_pinyin
   prefix: "`"
   tips: "〔双拼〕"
+  enable_sentence: true
+  enable_user_dict: true
+  spelling_hints: 0
+  always_show_comments: false
   preedit_format: []
   comment_format:
-    - "xform/^/ /"
+    - "xform/.*//"
 
 
 
