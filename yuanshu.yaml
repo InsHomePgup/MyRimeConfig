@@ -15,7 +15,7 @@ style:
   text_orientation: horizontal
   inline_preedit: false
 
-  # 配色方案（与 squirrel.yaml / hamster.yaml 保持一致）
+  # 配色方案（与 squirrel.yaml / weasel.yaml 保持一致）
   color_scheme: purity_of_form_custom
   color_scheme_dark: purity_of_form_custom
 

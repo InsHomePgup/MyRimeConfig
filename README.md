@@ -19,7 +19,6 @@
 | macOS | 鼠须管 (Squirrel) | `squirrel.yaml` |
 | Windows | 小狼毫 (Weasel) | `weasel.yaml` |
 | Linux | ibus-rime | — |
-| iOS | 仓输入法 (Hamster) | `hamster.yaml` |
 | iOS | 元书输入法 | `yuanshu.yaml` |
 | Android | [ZrmTigerGo（自然码 + 虎码）](https://github.com/InsHomePgup/ZrmTigerGo) | 内嵌为 APK，装完即用 |
 
@@ -96,23 +95,6 @@ cd MyRimeConfig
 
 部署是否成功看 `%TEMP%\rime.weasel\` 下的日志，出现 `finished updating schemas: N success, 0 failure` 即可。
 
-### iOS（仓输入法 / 元书输入法）
-
-仓输入法与元书输入法都可以直接导入普通 Rime 配置目录。
-
-仓输入法支持通过 iCloud 同步配置，推荐以下两种方式：
-
-**方式一：iCloud 同步（推荐）**
-
-1. 在仓输入法 → 设置 → 输入方案 → iCloud 同步中开启同步
-2. 在 Mac 上打开 Finder，进入 `iCloud 云盘 / Hamster / RIME/Rime/`
-3. 将本 repo 中所有文件复制到该目录（覆盖）
-4. 回到仓输入法 → 重新部署
-
-**方式二：Git 同步（仓输入法 ≥ 2.x）**
-
-仓输入法内置 Git 支持，可直接填入本 repo 地址自动拉取。
-
 ### iOS（元书输入法）
 
 在元书里打开 **WiFi 传输**，记下页面上显示的地址，然后在电脑上运行（电脑和手机要在同一个局域网）：
@@ -162,7 +144,7 @@ git push
 git pull && ./deploy.sh          # macOS / Linux / Windows（Git Bash）
 ```
 
-iOS：仓输入法内手动触发同步或等待 iCloud 自动同步；元书运行 `python3 deploy-yuanshu.py <手机地址>`。
+iOS（元书）：运行 `python3 deploy-yuanshu.py <手机地址>`。
 
 ### 用户词库同步（各设备学到的词）
 
@@ -201,7 +183,6 @@ MyRimeConfig/
 ├── rime.lua           # 虎码 Lua 入口
 ├── squirrel.yaml      # macOS 前端配置
 ├── weasel.yaml        # Windows 前端配置
-├── hamster.yaml       # iOS 仓输入法前端配置
 ├── yuanshu.yaml       # iOS 元书输入法前端配置
 ├── tiger.schema.yaml          # 虎码单字方案
 ├── double_pinyin.schema.yaml  # 自然码双拼方案
