@@ -1,5 +1,11 @@
 # 更新日志
 
+## [1.2.0](https://github.com/InsHomePgup/MyRimeConfig/compare/v1.1.1...v1.2.0) (2026-11-30)
+
+### 新功能
+
+* 元书皮肤逗号键长按面板新增反查符号（支持手机双拼反查） ([9fc1fac](https://github.com/InsHomePgup/MyRimeConfig/commit/9fc1facee01ea90f6f574d6e3fa9201fadbb0520))
+
 ## [1.1.1](https://github.com/InsHomePgup/MyRimeConfig/compare/v1.1.0...v1.1.1) (2026-11-27)
 
 ### 修复
