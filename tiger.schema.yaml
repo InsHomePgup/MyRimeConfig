@@ -58,6 +58,7 @@ engine:
     - ascii_composer
     - recognizer
     - key_binder
+    - lua_processor@hyphen_processor #连字符英文串（form-item 等）
     - speller
     - punctuator
     # - lua_processor@exe_processor #exe启动器
@@ -70,12 +71,14 @@ engine:
     - affix_segmentor@easy_english #英文相关
     - affix_segmentor@reverse_lookup #双拼反查
     - lua_segmentor@reverse_lookup_segmentor #双拼反查连续选字
+    - lua_segmentor@hyphen_segmentor #连字符英文串
     - abc_segmentor
     - punct_segmentor
     - fallback_segmentor
   translators:
     - punct_translator
     - script_translator@reverse_lookup #双拼反查
+    - lua_translator@hyphen_translator #连字符英文串
     - table_translator
     - table_translator@english_auto #无前缀英文，超过4码时出现，支持大写开头
     - table_translator@english_auto_more #无前缀英文补充词库（只认小写）
@@ -166,7 +169,7 @@ key_binder:
     - { accept: period, send: 2, when: has_menu } #句号次选 (用于iRime)
     - { accept: comma, send: 3, when: has_menu } #逗号三选 (用于iRime)
     - { when: composing, accept: Tab, send: Escape } # tab清屏
-    - { when: has_menu, accept: minus, send: Page_Up } # - 向后翻页
+    - { when: paging, accept: minus, send: Page_Up } # - 向后翻页
     - { when: has_menu, accept: equal, send: Page_Down } # = 向前翻页
     # - { when: composing, accept: bracketleft, send: Page_Up } # [ 后翻
     # - { when: composing, accept: bracketright, send: Page_Down } # ] 前翻

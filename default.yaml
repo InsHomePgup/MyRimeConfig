@@ -219,7 +219,7 @@ key_binder:
     # has_menu 始终不会输出。
 
     # 翻页 - =
-    - { when: has_menu, accept: minus, send: Page_Up }
+    - { when: paging, accept: minus, send: Page_Up }
     - { when: has_menu, accept: equal, send: Page_Down }
 
     # 翻页 , .

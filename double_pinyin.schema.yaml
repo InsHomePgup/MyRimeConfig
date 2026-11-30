@@ -54,6 +54,7 @@ engine:
     - ascii_composer
     - recognizer
     - key_binder
+    - lua_processor@*hyphen_processor
     - speller
     - punctuator
     - selector
@@ -62,6 +63,7 @@ engine:
   segmentors:
     - ascii_segmentor
     - matcher
+    - lua_segmentor@*hyphen_segmentor
     - abc_segmentor
     - affix_segmentor@radical_lookup  # 部件拆字自定义 tag
     - punct_segmentor
@@ -69,6 +71,7 @@ engine:
   translators:
     - punct_translator
     - script_translator
+    - lua_translator@*hyphen_translator
     - lua_translator@*date_translator    # 时间、日期、星期
     - lua_translator@*lunar              # 农历
     - lua_translator@*uuid               # UUID

@@ -12,3 +12,6 @@ tiger_english_filter = require("tiger_english_filter") -- 虎码无前缀英文�
 autocap_filter = require("autocap_filter") -- 英文自动大写（雾凇）
 haha_translator = require("haha_translator") -- 连按 h 输出同样个数的「哈」
 schema_sync = require("schema_sync") -- 所有窗口共用同一个方案
+hyphen_processor = require("hyphen_processor") -- 连字符英文串处理器
+hyphen_segmentor = require("hyphen_segmentor") -- 连字符英文串分段器
+hyphen_translator = require("hyphen_translator") -- 连字符英文串翻译器
