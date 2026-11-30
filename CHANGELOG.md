@@ -1,5 +1,17 @@
 # 更新日志
 
+## [1.3.0](https://github.com/InsHomePgup/MyRimeConfig/compare/v1.2.0...v1.3.0) (2026-11-30)
+
+### 新功能
+
+* 抽离手机皮肤共享规格并生成 Trime 主题 myrime.trime.yaml ([fbeac1b](https://github.com/InsHomePgup/MyRimeConfig/commit/fbeac1bc46e7cc8cd75831daf8e8a9012bb30d17))
+* 虎码与双拼支持中文状态下直接输入连字符英文串（如 form-item），翻页减号改为 paging 触发 ([95f9e00](https://github.com/InsHomePgup/MyRimeConfig/commit/95f9e00faff0240e25c2974966b7ff8b2c2bb841))
+* 虎码双拼反查改用 script_translator，支持词库外连续组词并共享双拼用户词典 ([e42c459](https://github.com/InsHomePgup/MyRimeConfig/commit/e42c459f5bed4f9d395533c068304d59fe5b2ad0))
+
+### 文档
+
+* 安卓端仓库名与链接更新为 ZrmTigerGo ([2ee02a3](https://github.com/InsHomePgup/MyRimeConfig/commit/2ee02a316a1bac8dfa7eef536b416fef288808e2))
+
 ## [1.2.0](https://github.com/InsHomePgup/MyRimeConfig/compare/v1.1.1...v1.2.0) (2026-11-30)
 
 ### 新功能
