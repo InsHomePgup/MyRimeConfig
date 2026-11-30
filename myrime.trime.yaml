@@ -1,0 +1,1727 @@
+# Trime 主题（由 yuanshu-skin/build_trime.py 从 spec.py 自动生成，请勿手改）
+# encoding: utf-8
+
+config_version: "3.0"
+name: "MyRime"
+author: "MyRimeConfig"
+style:
+  auto_caps: false
+  candidate_padding: 8
+  candidate_spacing: 0
+  candidate_text_size: 20
+  candidate_view_height: 44
+  candidate_corner_radius: 6
+  comment_height: 12
+  comment_position: "right"
+  comment_text_size: 12
+  horizontal_gap: 6
+  vertical_gap: 10
+  keyboard_padding: 2
+  keyboard_padding_left: 2
+  keyboard_padding_right: 2
+  keyboard_padding_bottom: 2
+  keyboard_padding_land: 24
+  keyboard_padding_land_bottom: 2
+  key_height: 54
+  key_long_text_size: 15
+  key_text_size: 22
+  key_width: 10
+  label_text_size: 20
+  keyboard_height: 224
+  keyboard_height_land: 184
+  popup_width: 40
+  popup_height: 48
+  popup_key_height: 48
+  popup_bottom_margin: 12
+  popup_text_size: 20
+  reset_ascii_mode_on_focus_change: false
+  round_corner: 8
+  shadow_radius: 0
+  symbol_text_size: 11
+  enter_label_mode: 0
+  enter_labels:
+    go: "前往"
+    done: "完成"
+    next: "下一项"
+    pre: "上一项"
+    search: "搜索"
+    send: "发送"
+    default: "↵"
+preedit:
+  horizontal_padding: 10
+  top_end_radius: 4
+  alpha: 0.92
+  foreground:
+    font_size: 16
+window:
+  insets:
+    vertical: 4
+    horizontal: 4
+  item_padding:
+    vertical: 4
+    horizontal: 6
+  corner_radius: 8
+  foreground:
+    label_font_size: 16
+    text_font_size: 20
+    comment_font_size: 12
+tool_bar:
+  button_spacing: 6
+  back_style: "ic@arrow-left"
+  primary_button:
+    background:
+      type: "circle"
+      normal: "transparent_color"
+      highlight: "hilited_candidate_button_color"
+      vertical_inset: 4
+      horizontal_inset: 4
+    foreground:
+      style: "ic@dots_horizontal"
+      normal: "comment_text_color"
+      padding: 10
+    action: "Menu"
+    long_press_action: "Settings"
+  buttons:
+    - background:
+        type: "circle"
+        normal: "transparent_color"
+        highlight: "hilited_candidate_button_color"
+        vertical_inset: 4
+        horizontal_inset: 4
+      foreground:
+        style: "ic@keyboard_close"
+        normal: "comment_text_color"
+        padding: 10
+      action: "Hide"
+    - background:
+        type: "circle"
+        normal: "transparent_color"
+        highlight: "hilited_candidate_button_color"
+        vertical_inset: 4
+        horizontal_inset: 4
+      foreground:
+        style: "ic@clipboard"
+        normal: "comment_text_color"
+        padding: 10
+      action: "clipboard_window"
+    - background:
+        type: "circle"
+        normal: "transparent_color"
+        highlight: "hilited_candidate_button_color"
+        vertical_inset: 4
+        horizontal_inset: 4
+      foreground:
+        style: "常用"
+        normal: "comment_text_color"
+        font_size: 14
+        padding: 8
+      action: "collection_window"
+fallback_colors:
+  candidate_text_color: "text_color"
+preset_color_schemes:
+  default:
+    name: "MyRime 浅色"
+    author: "MyRimeConfig"
+    light_scheme: "default"
+    dark_scheme: "dark"
+    back_color: "0xFFE3E5EA"
+    root_background: "0xFFE3E5EA"
+    candidate_background: "0xFFE3E5EA"
+    keyboard_back_color: "0xFFE3E5EA"
+    text_back_color: "0xFFE3E5EA"
+    border_color: "0xFFC6C6C8"
+    candidate_separator_color: "0xFFC6C6C8"
+    text_color: "0xFF000000"
+    hilited_text_color: "0xFF000000"
+    hilited_back_color: "0xFFE3E5EA"
+    candidate_text_color: "0xFF000000"
+    comment_text_color: "0xFF8E8E93"
+    hilited_candidate_text_color: "0xFF000000"
+    hilited_candidate_back_color: "0x1A000000"
+    hilited_comment_text_color: "0xFF8E8E93"
+    label_color: "0xFF8E8E93"
+    hilited_label_color: "0xFF000000"
+    hilited_candidate_button_color: "0x1A000000"
+    key_back_color: "0xFFFFFFFF"
+    key_text_color: "0xFF000000"
+    key_symbol_color: "0xFF8E8E93"
+    key_border_color: "0x00000000"
+    hilited_key_back_color: "0xFFD1D4DA"
+    hilited_key_text_color: "0xFF000000"
+    hilited_key_symbol_color: "0xFF8E8E93"
+    off_key_back_color: "0xFFFFFFFF"
+    off_key_text_color: "0xFF000000"
+    off_key_symbol_color: "0xFF8E8E93"
+    hilited_off_key_back_color: "0xFFD1D4DA"
+    hilited_off_key_text_color: "0xFF000000"
+    hilited_off_key_symbol_color: "0xFF8E8E93"
+    on_key_back_color: "0xFFFFFFFF"
+    on_key_text_color: "0xFF000000"
+    on_key_symbol_color: "0xFF8E8E93"
+    hilited_on_key_back_color: "0xFFD1D4DA"
+    hilited_on_key_text_color: "0xFF000000"
+    hilited_on_key_symbol_color: "0xFF8E8E93"
+    popup_back_color: "0xFFFFFFFF"
+    popup_text_color: "0xFF000000"
+    hilited_popup_back_color: "0xFFD1D4DA"
+    hilited_popup_text_color: "0xFF000000"
+    preview_back_color: "0xFFFFFFFF"
+    preview_text_color: "0xFF000000"
+    long_text_color: "0xFF000000"
+    long_text_back_color: "0xFFFFFFFF"
+    accent_back_color: "0xFF007AFF"
+    hilited_accent_back_color: "0xFF0062CC"
+    accent_text_color: "0xFFFFFFFF"
+    tab_selected_back_color: "0x1A000000"
+    transparent_color: "0x00000000"
+  dark:
+    name: "MyRime 深色"
+    author: "MyRimeConfig"
+    light_scheme: "default"
+    dark_scheme: "dark"
+    back_color: "0xFF2C2C2E"
+    root_background: "0xFF2C2C2E"
+    candidate_background: "0xFF2C2C2E"
+    keyboard_back_color: "0xFF2C2C2E"
+    text_back_color: "0xFF2C2C2E"
+    border_color: "0xFF48484A"
+    candidate_separator_color: "0xFF48484A"
+    text_color: "0xFFFFFFFF"
+    hilited_text_color: "0xFFFFFFFF"
+    hilited_back_color: "0xFF2C2C2E"
+    candidate_text_color: "0xFFFFFFFF"
+    comment_text_color: "0xFF98989D"
+    hilited_candidate_text_color: "0xFFFFFFFF"
+    hilited_candidate_back_color: "0x1AFFFFFF"
+    hilited_comment_text_color: "0xFF98989D"
+    label_color: "0xFF98989D"
+    hilited_label_color: "0xFFFFFFFF"
+    hilited_candidate_button_color: "0x1AFFFFFF"
+    key_back_color: "0xFF565658"
+    key_text_color: "0xFFFFFFFF"
+    key_symbol_color: "0xFF98989D"
+    key_border_color: "0x00000000"
+    hilited_key_back_color: "0xFF3F3F41"
+    hilited_key_text_color: "0xFFFFFFFF"
+    hilited_key_symbol_color: "0xFF98989D"
+    off_key_back_color: "0xFF565658"
+    off_key_text_color: "0xFFFFFFFF"
+    off_key_symbol_color: "0xFF98989D"
+    hilited_off_key_back_color: "0xFF3F3F41"
+    hilited_off_key_text_color: "0xFFFFFFFF"
+    hilited_off_key_symbol_color: "0xFF98989D"
+    on_key_back_color: "0xFF565658"
+    on_key_text_color: "0xFFFFFFFF"
+    on_key_symbol_color: "0xFF98989D"
+    hilited_on_key_back_color: "0xFF3F3F41"
+    hilited_on_key_text_color: "0xFFFFFFFF"
+    hilited_on_key_symbol_color: "0xFF98989D"
+    popup_back_color: "0xFF6C6C70"
+    popup_text_color: "0xFFFFFFFF"
+    hilited_popup_back_color: "0xFF88888C"
+    hilited_popup_text_color: "0xFFFFFFFF"
+    preview_back_color: "0xFF6C6C70"
+    preview_text_color: "0xFFFFFFFF"
+    long_text_color: "0xFFFFFFFF"
+    long_text_back_color: "0xFF565658"
+    accent_back_color: "0xFF007AFF"
+    hilited_accent_back_color: "0xFF0062CC"
+    accent_text_color: "0xFFFFFFFF"
+    tab_selected_back_color: "0x1AFFFFFF"
+    transparent_color: "0x00000000"
+preset_keys:
+  Shift_L:
+    label: "⇧"
+    send: "Shift_L"
+    shift_lock: "long"
+    functional: true
+  BackSpace:
+    label: "⌫"
+    send: "BackSpace"
+    repeatable: true
+    functional: true
+  Return:
+    label: "enter_labels"
+    send: "Return"
+    functional: true
+  Return_plain:
+    label: "↵"
+    send: "Return"
+    functional: true
+  space:
+    repeatable: false
+    functional: false
+    send: "space"
+  space_label:
+    label: "空格"
+    repeatable: false
+    functional: false
+    send: "space"
+  Mode_switch:
+    toggle: "ascii_mode"
+    send: "Mode_switch"
+    states: ["中", "英"]
+    functional: false
+  Hide:
+    label: "收起"
+    send: "BACK"
+  Menu:
+    label: "方案"
+    send: "Menu"
+  Settings:
+    label: "设置"
+    send: "SETTINGS"
+  clipboard_window:
+    label: "剪贴板"
+    send: "function"
+    command: "clipboard_window"
+    option: "0"
+  collection_window:
+    label: "常用"
+    send: "function"
+    command: "clipboard_window"
+    option: "1"
+  comma_key:
+    label: "，"
+    send: "comma"
+  Keyboard_default:
+    label: "←"
+    send: "Eisu_toggle"
+    select: ".default"
+    functional: false
+  Keyboard_symbolMain:
+    label: "123"
+    send: "Eisu_toggle"
+    select: "symbolMain"
+    functional: true
+  Keyboard_numeric:
+    label: "123"
+    send: "Eisu_toggle"
+    select: "numeric"
+    functional: false
+  Keyboard_moreSymbols:
+    label: "符号"
+    send: "Eisu_toggle"
+    select: "symbolCommon"
+    functional: true
+  Keyboard_symbolMain_from_numeric:
+    label: "符号"
+    send: "Eisu_toggle"
+    select: "symbolMain"
+    functional: false
+  punct_newline:
+    label: "换行"
+    send: "Return"
+  punct_period:
+    label: "。"
+    send: "period"
+  punct_question:
+    label: "？"
+    send: "question"
+  punct_exclam:
+    label: "！"
+    send: "exclam"
+  punct_at:
+    label: "@"
+    commit: "@"
+  punct_ellipsis:
+    label: "…"
+    commit: "…"
+  punct_backtick:
+    label: "`"
+    send: "grave"
+  Keyboard_symbolCommon:
+    label: "常用"
+    send: "Eisu_toggle"
+    select: "symbolCommon"
+    functional: false
+  Keyboard_symbolZh:
+    label: "中"
+    send: "Eisu_toggle"
+    select: "symbolZh"
+    functional: false
+  Keyboard_symbolEn:
+    label: "英"
+    send: "Eisu_toggle"
+    select: "symbolEn"
+    functional: false
+  Keyboard_symbolBracket:
+    label: "【】"
+    send: "Eisu_toggle"
+    select: "symbolBracket"
+    functional: false
+  Keyboard_symbolCurrency:
+    label: "$¥"
+    send: "Eisu_toggle"
+    select: "symbolCurrency"
+    functional: false
+  Keyboard_symbolMath:
+    label: "+÷"
+    send: "Eisu_toggle"
+    select: "symbolMath"
+    functional: false
+  Keyboard_symbolNumber:
+    label: "①"
+    send: "Eisu_toggle"
+    select: "symbolNumber"
+    functional: false
+  sym_0031:
+    label: "1"
+    commit: "1"
+  sym_0032:
+    label: "2"
+    commit: "2"
+  sym_0033:
+    label: "3"
+    commit: "3"
+  sym_0034:
+    label: "4"
+    commit: "4"
+  sym_0035:
+    label: "5"
+    commit: "5"
+  sym_0036:
+    label: "6"
+    commit: "6"
+  sym_0037:
+    label: "7"
+    commit: "7"
+  sym_0038:
+    label: "8"
+    commit: "8"
+  sym_0039:
+    label: "9"
+    commit: "9"
+  sym_0030:
+    label: "0"
+    commit: "0"
+  sym_002d:
+    label: "-"
+    commit: "-"
+  sym_002f:
+    label: "/"
+    commit: "/"
+  sym_ff1a:
+    label: "："
+    commit: "："
+  sym_ff5e:
+    label: "～"
+    commit: "～"
+  sym_ff08:
+    label: "（"
+    commit: "（"
+  sym_ff09:
+    label: "）"
+    commit: "）"
+  sym_2026:
+    label: "…"
+    commit: "…"
+  sym_0040:
+    label: "@"
+    commit: "@"
+  sym_201c:
+    label: "“"
+    commit: "“"
+  sym_201d:
+    label: "”"
+    commit: "”"
+  sym_3002:
+    label: "。"
+    commit: "。"
+  sym_ff0c:
+    label: "，"
+    commit: "，"
+  sym_3001:
+    label: "、"
+    commit: "、"
+  sym_ff1f:
+    label: "？"
+    commit: "？"
+  sym_ff01:
+    label: "！"
+    commit: "！"
+  sym_002e:
+    label: "."
+    commit: "."
+  sym_0025:
+    label: "%"
+    commit: "%"
+  sym_005f:
+    label: "_"
+    commit: "_"
+  sym_2014:
+    label: "—"
+    commit: "—"
+  sym_ff1b:
+    label: "；"
+    commit: "；"
+  sym_007c:
+    label: "|"
+    commit: "|"
+  sym_002b:
+    label: "+"
+    commit: "+"
+  sym_00d7:
+    label: "×"
+    commit: "×"
+  sym_00f7:
+    label: "÷"
+    commit: "÷"
+  sym_003d:
+    label: "="
+    commit: "="
+  sym_3010:
+    label: "【"
+    commit: "【"
+  sym_3011:
+    label: "】"
+    commit: "】"
+  sym_007b:
+    label: "{"
+    commit: "{"
+  sym_007d:
+    label: "}"
+    commit: "}"
+  sym_300a:
+    label: "《"
+    commit: "《"
+  sym_300b:
+    label: "》"
+    commit: "》"
+  sym_0023:
+    label: "#"
+    commit: "#"
+  sym_0024:
+    label: "$"
+    commit: "$"
+  sym_0026:
+    label: "&"
+    commit: "&"
+  sym_00b7:
+    label: "·"
+    commit: "·"
+  sym_300c:
+    label: "「"
+    commit: "「"
+  sym_300d:
+    label: "」"
+    commit: "」"
+  sym_003c:
+    label: "<"
+    commit: "<"
+  sym_003e:
+    label: ">"
+    commit: ">"
+  sym_005e:
+    label: "^"
+    commit: "^"
+  sym_002a:
+    label: "*"
+    commit: "*"
+  sym_2018:
+    label: "‘"
+    commit: "‘"
+  sym_2019:
+    label: "’"
+    commit: "’"
+  sym_3008:
+    label: "〈"
+    commit: "〈"
+  sym_3009:
+    label: "〉"
+    commit: "〉"
+  sym_300e:
+    label: "『"
+    commit: "『"
+  sym_300f:
+    label: "』"
+    commit: "』"
+  sym_002c:
+    label: ","
+    commit: ","
+  sym_003b:
+    label: ";"
+    commit: ";"
+  sym_003a:
+    label: ":"
+    commit: ":"
+  sym_003f:
+    label: "?"
+    commit: "?"
+  sym_0021:
+    label: "!"
+    commit: "!"
+  sym_0027:
+    label: "'"
+    commit: "'"
+  sym_0022:
+    label: "\""
+    commit: "\""
+  sym_0060:
+    label: "`"
+    commit: "`"
+  sym_007e:
+    label: "~"
+    commit: "~"
+  sym_0028:
+    label: "("
+    commit: "("
+  sym_0029:
+    label: ")"
+    commit: ")"
+  sym_005b:
+    label: "["
+    commit: "["
+  sym_005d:
+    label: "]"
+    commit: "]"
+  sym_005c:
+    label: "\\"
+    commit: "\\"
+  sym_3014:
+    label: "〔"
+    commit: "〔"
+  sym_3015:
+    label: "〕"
+    commit: "〕"
+  sym_ff3b:
+    label: "［"
+    commit: "［"
+  sym_ff3d:
+    label: "］"
+    commit: "］"
+  sym_ff5b:
+    label: "｛"
+    commit: "｛"
+  sym_ff5d:
+    label: "｝"
+    commit: "｝"
+  sym_3016:
+    label: "〖"
+    commit: "〖"
+  sym_3017:
+    label: "〗"
+    commit: "〗"
+  sym_00ab:
+    label: "«"
+    commit: "«"
+  sym_ffe5:
+    label: "￥"
+    commit: "￥"
+  sym_00a5:
+    label: "¥"
+    commit: "¥"
+  sym_20ac:
+    label: "€"
+    commit: "€"
+  sym_00a3:
+    label: "£"
+    commit: "£"
+  sym_00a2:
+    label: "¢"
+    commit: "¢"
+  sym_20a9:
+    label: "₩"
+    commit: "₩"
+  sym_20bd:
+    label: "₽"
+    commit: "₽"
+  sym_20b9:
+    label: "₹"
+    commit: "₹"
+  sym_0e3f:
+    label: "฿"
+    commit: "฿"
+  sym_20ab:
+    label: "₫"
+    commit: "₫"
+  sym_20b1:
+    label: "₱"
+    commit: "₱"
+  sym_20ba:
+    label: "₺"
+    commit: "₺"
+  sym_20b4:
+    label: "₴"
+    commit: "₴"
+  sym_20a6:
+    label: "₦"
+    commit: "₦"
+  sym_20aa:
+    label: "₪"
+    commit: "₪"
+  sym_20a1:
+    label: "₡"
+    commit: "₡"
+  sym_20b2:
+    label: "₲"
+    commit: "₲"
+  sym_20b5:
+    label: "₵"
+    commit: "₵"
+  sym_20b8:
+    label: "₸"
+    commit: "₸"
+  sym_5143:
+    label: "元"
+    commit: "元"
+  sym_89d2:
+    label: "角"
+    commit: "角"
+  sym_5206:
+    label: "分"
+    commit: "分"
+  sym_2030:
+    label: "‰"
+    commit: "‰"
+  sym_2031:
+    label: "‱"
+    commit: "‱"
+  sym_2212:
+    label: "−"
+    commit: "−"
+  sym_2260:
+    label: "≠"
+    commit: "≠"
+  sym_2248:
+    label: "≈"
+    commit: "≈"
+  sym_00b1:
+    label: "±"
+    commit: "±"
+  sym_2264:
+    label: "≤"
+    commit: "≤"
+  sym_2265:
+    label: "≥"
+    commit: "≥"
+  sym_221a:
+    label: "√"
+    commit: "√"
+  sym_221e:
+    label: "∞"
+    commit: "∞"
+  sym_00b0:
+    label: "°"
+    commit: "°"
+  sym_2211:
+    label: "∑"
+    commit: "∑"
+  sym_222b:
+    label: "∫"
+    commit: "∫"
+  sym_03c0:
+    label: "π"
+    commit: "π"
+  sym_2208:
+    label: "∈"
+    commit: "∈"
+  sym_2209:
+    label: "∉"
+    commit: "∉"
+  sym_2229:
+    label: "∩"
+    commit: "∩"
+  sym_222a:
+    label: "∪"
+    commit: "∪"
+  sym_2282:
+    label: "⊂"
+    commit: "⊂"
+  sym_2283:
+    label: "⊃"
+    commit: "⊃"
+  sym_2220:
+    label: "∠"
+    commit: "∠"
+  sym_22a5:
+    label: "⊥"
+    commit: "⊥"
+  sym_2234:
+    label: "∴"
+    commit: "∴"
+  sym_2460:
+    label: "①"
+    commit: "①"
+  sym_2461:
+    label: "②"
+    commit: "②"
+  sym_2462:
+    label: "③"
+    commit: "③"
+  sym_2463:
+    label: "④"
+    commit: "④"
+  sym_2464:
+    label: "⑤"
+    commit: "⑤"
+  sym_2465:
+    label: "⑥"
+    commit: "⑥"
+  sym_2466:
+    label: "⑦"
+    commit: "⑦"
+  sym_2467:
+    label: "⑧"
+    commit: "⑧"
+  sym_2468:
+    label: "⑨"
+    commit: "⑨"
+  sym_2469:
+    label: "⑩"
+    commit: "⑩"
+  sym_2160:
+    label: "Ⅰ"
+    commit: "Ⅰ"
+  sym_2161:
+    label: "Ⅱ"
+    commit: "Ⅱ"
+  sym_2162:
+    label: "Ⅲ"
+    commit: "Ⅲ"
+  sym_2163:
+    label: "Ⅳ"
+    commit: "Ⅳ"
+  sym_2164:
+    label: "Ⅴ"
+    commit: "Ⅴ"
+  sym_2165:
+    label: "Ⅵ"
+    commit: "Ⅵ"
+  sym_2166:
+    label: "Ⅶ"
+    commit: "Ⅶ"
+  sym_2167:
+    label: "Ⅷ"
+    commit: "Ⅷ"
+  sym_2168:
+    label: "Ⅸ"
+    commit: "Ⅸ"
+  sym_2169:
+    label: "Ⅹ"
+    commit: "Ⅹ"
+  sym_2474:
+    label: "⑴"
+    commit: "⑴"
+  sym_2475:
+    label: "⑵"
+    commit: "⑵"
+  sym_2476:
+    label: "⑶"
+    commit: "⑶"
+  sym_2477:
+    label: "⑷"
+    commit: "⑷"
+  sym_2478:
+    label: "⑸"
+    commit: "⑸"
+  sym_2479:
+    label: "⑹"
+    commit: "⑹"
+  sym_247a:
+    label: "⑺"
+    commit: "⑺"
+preset_keyboards:
+  default:
+    name: "MyRime 拼音"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "q"
+      - click: "w"
+      - click: "e"
+      - click: "r"
+      - click: "t"
+      - click: "y"
+      - click: "u"
+      - click: "i"
+      - click: "o"
+      - click: "p"
+      - width: 5
+      - click: "a"
+      - click: "s"
+      - click: "d"
+      - click: "f"
+      - click: "g"
+      - click: "h"
+      - click: "j"
+      - click: "k"
+      - click: "l"
+      - width: 5
+      - click: "Shift_L"
+        width: 13
+      - width: 2
+      - click: "z"
+      - click: "x"
+      - click: "c"
+      - click: "v"
+      - click: "b"
+      - click: "n"
+      - click: "m"
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_symbolMain"
+        width: 15
+      - click: "comma_key"
+        width: 10
+        label_symbol: "。"
+        swipe_up: "punct_period"
+        popup: ["punct_period", "punct_question", "punct_newline", "punct_exclam", "punct_at", "punct_ellipsis", "punct_backtick"]
+      - click: "space"
+        width: 42
+      - click: "Mode_switch"
+        width: 11
+      - click: "Return"
+        width: 22
+  symbolMain:
+    name: "MyRime 符号"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_0031"
+      - click: "sym_0032"
+      - click: "sym_0033"
+      - click: "sym_0034"
+      - click: "sym_0035"
+      - click: "sym_0036"
+      - click: "sym_0037"
+      - click: "sym_0038"
+      - click: "sym_0039"
+      - click: "sym_0030"
+      - click: "sym_002d"
+      - click: "sym_002f"
+      - click: "sym_ff1a"
+      - click: "sym_ff5e"
+      - click: "sym_ff08"
+      - click: "sym_ff09"
+      - click: "sym_2026"
+      - click: "sym_0040"
+      - click: "sym_201c"
+      - click: "sym_201d"
+      - click: "Keyboard_moreSymbols"
+        width: 13
+      - width: 2
+      - click: "sym_3002"
+        width: 11.66
+      - click: "sym_ff0c"
+        width: 11.66
+      - click: "sym_3001"
+        width: 11.66
+      - click: "sym_ff1f"
+        width: 11.66
+      - click: "sym_ff01"
+        width: 11.66
+      - click: "sym_002e"
+        width: 11.66
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 15
+      - click: "Keyboard_numeric"
+        label: "12/34"
+        width: 10
+      - click: "space_label"
+        width: 53
+      - click: "Return"
+        width: 22
+  numeric:
+    name: "MyRime 数字"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 22
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_0040"
+        width: 17
+      - click: "sym_0031"
+        width: 22
+      - click: "sym_0032"
+        width: 22
+      - click: "sym_0033"
+        width: 22
+      - click: "BackSpace"
+        width: 17
+      - click: "sym_0025"
+        width: 17
+      - click: "sym_0034"
+        width: 22
+      - click: "sym_0035"
+        width: 22
+      - click: "sym_0036"
+        width: 22
+      - click: "space_label"
+        width: 17
+      - click: "sym_002d"
+        width: 17
+      - click: "sym_0037"
+        width: 22
+      - click: "sym_0038"
+        width: 22
+      - click: "sym_0039"
+        width: 22
+      - click: "Return_plain"
+        width: 17
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 17
+      - click: "Keyboard_symbolMain_from_numeric"
+        width: 22
+      - click: "sym_0030"
+        width: 22
+      - click: "sym_002e"
+        width: 22
+      - click: "Return"
+        width: 17
+  symbolCommon:
+    name: "MyRime 常用"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_005f"
+      - click: "sym_2014"
+      - click: "sym_ff1b"
+      - click: "sym_007c"
+      - click: "sym_0025"
+      - click: "sym_002b"
+      - click: "sym_002d"
+      - click: "sym_00d7"
+      - click: "sym_00f7"
+      - click: "sym_003d"
+      - click: "sym_3010"
+      - click: "sym_3011"
+      - click: "sym_007b"
+      - click: "sym_007d"
+      - click: "sym_300a"
+      - click: "sym_300b"
+      - click: "sym_0023"
+      - click: "sym_0024"
+      - click: "sym_0026"
+      - click: "sym_00b7"
+      - click: "Keyboard_symbolMain"
+        width: 13
+      - width: 2
+      - click: "sym_300c"
+        width: 11.66
+      - click: "sym_300d"
+        width: 11.66
+      - click: "sym_003c"
+        width: 11.66
+      - click: "sym_003e"
+        width: 11.66
+      - click: "sym_005e"
+        width: 11.66
+      - click: "sym_002a"
+        width: 11.66
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 15
+      - click: "Keyboard_symbolCommon"
+        width: 12.14
+        key_back_color: "tab_selected_back_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_text_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolZh"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolEn"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolBracket"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolCurrency"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolMath"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolNumber"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+  symbolZh:
+    name: "MyRime 中"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_ff0c"
+      - click: "sym_3002"
+      - click: "sym_3001"
+      - click: "sym_ff1b"
+      - click: "sym_ff1a"
+      - click: "sym_ff1f"
+      - click: "sym_ff01"
+      - click: "sym_2026"
+      - click: "sym_2014"
+      - click: "sym_00b7"
+      - click: "sym_201c"
+      - click: "sym_201d"
+      - click: "sym_2018"
+      - click: "sym_2019"
+      - click: "sym_ff08"
+      - click: "sym_ff09"
+      - click: "sym_300a"
+      - click: "sym_300b"
+      - click: "sym_3008"
+      - click: "sym_3009"
+      - click: "Keyboard_symbolMain"
+        width: 13
+      - width: 2
+      - click: "sym_300c"
+        width: 10
+      - click: "sym_300d"
+        width: 10
+      - click: "sym_300e"
+        width: 10
+      - click: "sym_300f"
+        width: 10
+      - click: "sym_3010"
+        width: 10
+      - click: "sym_3011"
+        width: 10
+      - click: "sym_ff5e"
+        width: 10
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 15
+      - click: "Keyboard_symbolCommon"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolZh"
+        width: 12.14
+        key_back_color: "tab_selected_back_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_text_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolEn"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolBracket"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolCurrency"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolMath"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolNumber"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+  symbolEn:
+    name: "MyRime 英"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_002c"
+      - click: "sym_002e"
+      - click: "sym_003b"
+      - click: "sym_003a"
+      - click: "sym_003f"
+      - click: "sym_0021"
+      - click: "sym_0027"
+      - click: "sym_0022"
+      - click: "sym_0060"
+      - click: "sym_007e"
+      - click: "sym_0028"
+      - click: "sym_0029"
+      - click: "sym_005b"
+      - click: "sym_005d"
+      - click: "sym_007b"
+      - click: "sym_007d"
+      - click: "sym_003c"
+      - click: "sym_003e"
+      - click: "sym_002f"
+      - click: "sym_005c"
+      - click: "Keyboard_symbolMain"
+        width: 13
+      - width: 2
+      - click: "sym_007c"
+        width: 10
+      - click: "sym_005f"
+        width: 10
+      - click: "sym_002b"
+        width: 10
+      - click: "sym_003d"
+        width: 10
+      - click: "sym_002a"
+        width: 10
+      - click: "sym_0026"
+        width: 10
+      - click: "sym_005e"
+        width: 10
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 15
+      - click: "Keyboard_symbolCommon"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolZh"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolEn"
+        width: 12.14
+        key_back_color: "tab_selected_back_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_text_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolBracket"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolCurrency"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolMath"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolNumber"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+  symbolBracket:
+    name: "MyRime 【】"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_ff08"
+      - click: "sym_ff09"
+      - click: "sym_3010"
+      - click: "sym_3011"
+      - click: "sym_300a"
+      - click: "sym_300b"
+      - click: "sym_3008"
+      - click: "sym_3009"
+      - click: "sym_300c"
+      - click: "sym_300d"
+      - click: "sym_300e"
+      - click: "sym_300f"
+      - click: "sym_3014"
+      - click: "sym_3015"
+      - click: "sym_ff3b"
+      - click: "sym_ff3d"
+      - click: "sym_ff5b"
+      - click: "sym_ff5d"
+      - click: "sym_3016"
+      - click: "sym_3017"
+      - click: "Keyboard_symbolMain"
+        width: 13
+      - width: 2
+      - click: "sym_0028"
+        width: 10
+      - click: "sym_0029"
+        width: 10
+      - click: "sym_005b"
+        width: 10
+      - click: "sym_005d"
+        width: 10
+      - click: "sym_007b"
+        width: 10
+      - click: "sym_007d"
+        width: 10
+      - click: "sym_00ab"
+        width: 10
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 15
+      - click: "Keyboard_symbolCommon"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolZh"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolEn"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolBracket"
+        width: 12.14
+        key_back_color: "tab_selected_back_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_text_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolCurrency"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolMath"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolNumber"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+  symbolCurrency:
+    name: "MyRime $¥"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_ffe5"
+      - click: "sym_00a5"
+      - click: "sym_0024"
+      - click: "sym_20ac"
+      - click: "sym_00a3"
+      - click: "sym_00a2"
+      - click: "sym_20a9"
+      - click: "sym_20bd"
+      - click: "sym_20b9"
+      - click: "sym_0e3f"
+      - click: "sym_20ab"
+      - click: "sym_20b1"
+      - click: "sym_20ba"
+      - click: "sym_20b4"
+      - click: "sym_20a6"
+      - click: "sym_20aa"
+      - click: "sym_20a1"
+      - click: "sym_20b2"
+      - click: "sym_20b5"
+      - click: "sym_20b8"
+      - click: "Keyboard_symbolMain"
+        width: 13
+      - width: 2
+      - click: "sym_5143"
+        width: 11.66
+      - click: "sym_89d2"
+        width: 11.66
+      - click: "sym_5206"
+        width: 11.66
+      - click: "sym_0025"
+        width: 11.66
+      - click: "sym_2030"
+        width: 11.66
+      - click: "sym_2031"
+        width: 11.66
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 15
+      - click: "Keyboard_symbolCommon"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolZh"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolEn"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolBracket"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolCurrency"
+        width: 12.14
+        key_back_color: "tab_selected_back_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_text_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolMath"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolNumber"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+  symbolMath:
+    name: "MyRime +÷"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_002b"
+      - click: "sym_2212"
+      - click: "sym_00d7"
+      - click: "sym_00f7"
+      - click: "sym_003d"
+      - click: "sym_2260"
+      - click: "sym_2248"
+      - click: "sym_00b1"
+      - click: "sym_003c"
+      - click: "sym_003e"
+      - click: "sym_2264"
+      - click: "sym_2265"
+      - click: "sym_221a"
+      - click: "sym_221e"
+      - click: "sym_00b0"
+      - click: "sym_2211"
+      - click: "sym_222b"
+      - click: "sym_03c0"
+      - click: "sym_2208"
+      - click: "sym_2209"
+      - click: "Keyboard_symbolMain"
+        width: 13
+      - width: 2
+      - click: "sym_2229"
+        width: 10
+      - click: "sym_222a"
+        width: 10
+      - click: "sym_2282"
+        width: 10
+      - click: "sym_2283"
+        width: 10
+      - click: "sym_2220"
+        width: 10
+      - click: "sym_22a5"
+        width: 10
+      - click: "sym_2234"
+        width: 10
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 15
+      - click: "Keyboard_symbolCommon"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolZh"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolEn"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolBracket"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolCurrency"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolMath"
+        width: 12.14
+        key_back_color: "tab_selected_back_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_text_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolNumber"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+  symbolNumber:
+    name: "MyRime ①"
+    author: "MyRimeConfig"
+    ascii_mode: 0
+    reset_ascii_mode: false
+    width: 10
+    height: 54
+    columns: 30
+    lock: true
+    keys:
+      - click: "sym_2460"
+      - click: "sym_2461"
+      - click: "sym_2462"
+      - click: "sym_2463"
+      - click: "sym_2464"
+      - click: "sym_2465"
+      - click: "sym_2466"
+      - click: "sym_2467"
+      - click: "sym_2468"
+      - click: "sym_2469"
+      - click: "sym_2160"
+      - click: "sym_2161"
+      - click: "sym_2162"
+      - click: "sym_2163"
+      - click: "sym_2164"
+      - click: "sym_2165"
+      - click: "sym_2166"
+      - click: "sym_2167"
+      - click: "sym_2168"
+      - click: "sym_2169"
+      - click: "Keyboard_symbolMain"
+        width: 13
+      - width: 2
+      - click: "sym_2474"
+        width: 10
+      - click: "sym_2475"
+        width: 10
+      - click: "sym_2476"
+        width: 10
+      - click: "sym_2477"
+        width: 10
+      - click: "sym_2478"
+        width: 10
+      - click: "sym_2479"
+        width: 10
+      - click: "sym_247a"
+        width: 10
+      - width: 2
+      - click: "BackSpace"
+        width: 13
+      - click: "Keyboard_default"
+        key_back_color: "accent_back_color"
+        hilited_key_back_color: "hilited_accent_back_color"
+        key_text_color: "accent_text_color"
+        hilited_key_text_color: "accent_text_color"
+        width: 15
+      - click: "Keyboard_symbolCommon"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolZh"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolEn"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16
+      - click: "Keyboard_symbolBracket"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolCurrency"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolMath"
+        width: 12.14
+        key_back_color: "transparent_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_symbol_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 13
+      - click: "Keyboard_symbolNumber"
+        width: 12.14
+        key_back_color: "tab_selected_back_color"
+        hilited_key_back_color: "tab_selected_back_color"
+        key_text_color: "key_text_color"
+        hilited_key_text_color: "key_text_color"
+        key_text_size: 16

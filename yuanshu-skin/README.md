@@ -30,13 +30,16 @@ iOS 元书输入法的键盘皮肤，配合本仓库的简体自然码双拼使�
 
 | 文件 | 作用 |
 | --- | --- |
-| `build.py` | 生成皮肤，生成前会自动检查（见下文）；只用标准库 |
+| `spec.py` | 共享皮肤规格：浅/深色配色、逗号长按项、数字与符号键盘、7 个更多符号页（元书与 Trime 共用） |
+| `build.py` | 生成元书皮肤，生成前会自动检查（见下文）；只用标准库 |
+| `build_trime.py` | 从 `spec.py` 生成仓库根目录的 `myrime.trime.yaml`（供 Android Trime 使用） |
 | `demo.py` | 把键盘画成示意图，左浅色右深色；需要 Pillow |
 | `build/`（不提交） | 生成结果：`MyRime/` 皮肤目录、`MyRime.cskin` 皮肤包、`preview-*.png` 预览图 |
 
 ```bash
-python3 yuanshu-skin/build.py      # 生成 + 检查
-python3 yuanshu-skin/demo.py       # 画预览图到 yuanshu-skin/build/preview-<键盘>.png
+python3 yuanshu-skin/build.py        # 生成元书皮肤 + 检查
+python3 yuanshu-skin/build_trime.py  # 生成 myrime.trime.yaml + 检查
+python3 yuanshu-skin/demo.py         # 画预览图到 yuanshu-skin/build/preview-<键盘>.png
 python3 deploy-yuanshu.py <手机地址> --skin --no-userdb   # 同步 Rime 配置并上传皮肤
 ```
 

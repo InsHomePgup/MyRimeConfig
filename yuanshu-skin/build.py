@@ -21,67 +21,34 @@
 依赖：只用标准库；装了 Pillow 时会画一张示意图当 demo.png，否则用纯色占位图。
 """
 
-import json
 import os
 import shutil
 import struct
 import zipfile
 import zlib
 
-SKIN_NAME = "MyRime"
+from spec import (
+    ACCENT,
+    COLORS,
+    EDGE_CELL,
+    EDGE_VISUAL,
+    NUMERIC_LEFT,
+    NUMERIC_TOOLBAR,
+    PUNCT_LONG_ITEMS,
+    ROW1,
+    ROW2,
+    ROW3,
+    SKIN_NAME,
+    SYMBOL_BAR,
+    SYMBOL_MAIN_ROW1,
+    SYMBOL_MAIN_ROW2,
+    SYMBOL_MAIN_ROW3,
+    SYMBOL_PAGES,
+    to_yaml,
+)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_ROOT = os.path.join(HERE, "build")
-
-# ---------------------------------------------------------------- 配色
-# 跟 iOS 26/27 原生键盘保持一致：键盘区不画背景，透出系统的液态玻璃容器
-# （画了不透明背景会和系统容器的圆弧顶边出现接缝）；所有按键同一种颜色，没有底边。
-# 颜色可写 #RRGGBBAA，最后两位是不透明度。
-ACCENT = "#007AFF"               # 系统蓝：发送键、返回键、中英键的“英”
-
-COLORS = {
-    "light": {
-        "keyboard_bg": "#FFFFFF03",  # 几乎全透明；完全透明时空白处可能收不到点击
-        "key": "#FFFFFF",
-        "key_hl": "#D1D4DA",
-        "func": "#FFFFFF",
-        "func_hl": "#D1D4DA",
-        "shadow": "#00000026",       # 键帽下的细阴影，原生浅色键盘有一点
-        "text": "#000000",
-        "text_dim": "#8E8E93",
-        "accent": ACCENT,
-        "accent_hl": "#0062CC",
-        "accent_text": "#FFFFFF",
-        "toolbar_btn": "#FFFFFF03",
-        "toolbar_btn_hl": "#0000001A",
-        "hint_bg": "#FFFFFF",
-        "hint_border": "#C6C6C8",
-        "hint_selected": "#D1D4DA",
-        "separator": "#C6C6C8",
-        "candidate_hl": "#0000001A",
-        "preview_glass": "#E3E5EA",  # 只用于电脑上的预览图，模拟系统玻璃
-    },
-    "dark": {
-        "keyboard_bg": "#FFFFFF03",
-        "key": "#FFFFFF33",          # 半透明浅灰，透出深色玻璃
-        "key_hl": "#FFFFFF1A",
-        "func": "#FFFFFF33",
-        "func_hl": "#FFFFFF1A",
-        "shadow": None,
-        "text": "#FFFFFF",
-        "text_dim": "#98989D",
-        "accent": ACCENT,
-        "accent_hl": "#0062CC",
-        "accent_text": "#FFFFFF",
-        "toolbar_btn": "#FFFFFF03",
-        "toolbar_btn_hl": "#FFFFFF1A",
-        "hint_bg": "#6C6C70",
-        "hint_border": "#6C6C70",
-        "hint_selected": "#FFFFFF33",
-        "separator": "#48484A",
-        "candidate_hl": "#FFFFFF1A",
-        "preview_glass": "#2C2C2E",
-    },
-}
 
 # ---------------------------------------------------------------- 尺寸（单位 pt）
 PREEDIT_HEIGHT = 25
@@ -95,10 +62,6 @@ FUNC_FONT = 16
 ICON_FONT = 19
 TOOLBAR_BTN = 34                 # 工具栏圆形按钮直径
 TOOLBAR_CELL = 48
-
-ROW1 = "qwertyuiop"
-ROW2 = "asdfghjkl"
-ROW3 = "zxcvbnm"
 
 # 发送 / 搜索 / 前往 等回车类型用强调色，其余（默认、换行）用功能键颜色
 RETURN_ACCENT = [1, 4, 7, 9, 10]
@@ -408,10 +371,6 @@ class Sheet:
 
 # 第三行两端的功能键（Shift / 删除 / 符号 / 123）：格子占 EDGE_CELL，键帽只画 EDGE_VISUAL 宽、靠外侧，
 # 多出来的部分仍可点击。所有键盘共用，保证这几个键一样宽（同微信）。
-EDGE_CELL = 0.15
-EDGE_VISUAL = 0.13
-
-
 def edge_bounds(side):
     return {"alignment": side, "width": pct(EDGE_VISUAL / EDGE_CELL)}
 
@@ -452,14 +411,16 @@ def pinyin_keyboard(mode):
         "cornerRadius": 8,
     })
     punct_cell_w, punct_cell_h = 44, 48
+    def _punct_action(kind, val):
+        if kind == "enter":
+            return "enter"
+        if kind == "char":
+            return {"character": val}
+        return {"symbol": val}
+
     punct_long_items = [
-        ("punctNewlineSymbol", "换行", "enter", 14),
-        ("punctPeriodSymbol", "。", {"character": "."}, 22),
-        ("punctQuestionSymbol", "？", {"character": "?"}, 22),
-        ("punctExclamSymbol", "！", {"character": "!"}, 22),
-        ("punctAtSymbol", "@", {"symbol": "@"}, 22),
-        ("punctEllipsisSymbol", "…", {"symbol": "…"}, 22),
-        ("punctBacktickSymbol", "`", {"character": "`"}, 22),
+        ("punct" + suf.capitalize() + "Symbol", label, _punct_action(kind, val), sz)
+        for suf, label, kind, val, sz in PUNCT_LONG_ITEMS
     ]
     punct_sym_names = [
         s.add(sym_name, {
@@ -597,8 +558,8 @@ def numeric_keyboard(mode):
 
     layout = [{"HStack": {"subviews": [
         column("sideColumn", [{"Cell": c} for c in (
-            side_sym("atButton", "@"), side_sym("percentButton", "%"),
-            side_sym("minusButton", "-"), return_key(s, None))]),
+            side_sym("atButton", NUMERIC_LEFT[0]), side_sym("percentButton", NUMERIC_LEFT[1]),
+            side_sym("minusButton", NUMERIC_LEFT[2]), return_key(s, None))]),
         column("middleColumn", [
             row(digit("1"), digit("2"), digit("3")),
             row(digit("4"), digit("5"), digit("6")),
@@ -607,7 +568,7 @@ def numeric_keyboard(mode):
         ]),
         column("sideColumn", [{"Cell": c} for c in (backspace, space, enter)]),
     ]}}]
-    toolbar = symbol_toolbar(s, ["。", "？", "！", "…", "（", "）", ".", "-"])
+    toolbar = symbol_toolbar(s, NUMERIC_TOOLBAR)
     return s.frame(toolbar, layout)
 
 
@@ -616,39 +577,7 @@ def numeric_keyboard(mode):
 # - 主符号页（自定义类型 symbolMain，不用 symbolic）：数字 + 常用中文标点，「符号」键进入更多符号；
 # - 更多符号：底部是一排分类，每个分类在这里是一个自定义键盘，点分类就切过去。
 #   第一个分类（时钟图标）照微信截图；其余分类的内容是自拟的常用符号，以后可按微信截图对齐。
-SYMBOL_BAR = ["（", "）", ".", "@", "。", "？", "！", "-"]   # 符号页顶部的快捷符号
-
-# (键盘类型名, 分类栏上的标签, 是否图标, 符号)。符号按 10 + 10 + 7 排三行，第三行两端是 123 和删除。
-SYMBOL_PAGES = [
-    ("symbolCommon", "clock", True,
-     ["_", "—", "；", "|", "%", "+", "-", "×", "÷", "=",
-      "【", "】", "{", "}", "《", "》", "#", "$", "&", "·",
-      "「", "」", "<", ">", "^", "*"]),
-    ("symbolZh", "中", False,
-     ["，", "。", "、", "；", "：", "？", "！", "…", "—", "·",
-      "“", "”", "‘", "’", "（", "）", "《", "》", "〈", "〉",
-      "「", "」", "『", "』", "【", "】", "～"]),
-    ("symbolEn", "英", False,
-     [",", ".", ";", ":", "?", "!", "'", "\"", "`", "~",
-      "(", ")", "[", "]", "{", "}", "<", ">", "/", "\\",
-      "|", "_", "+", "=", "*", "&", "^"]),
-    ("symbolBracket", "【】", False,
-     ["（", "）", "【", "】", "《", "》", "〈", "〉", "「", "」",
-      "『", "』", "〔", "〕", "［", "］", "｛", "｝", "〖", "〗",
-      "(", ")", "[", "]", "{", "}", "«"]),
-    ("symbolCurrency", "$¥", False,
-     ["￥", "¥", "$", "€", "£", "¢", "₩", "₽", "₹", "฿",
-      "₫", "₱", "₺", "₴", "₦", "₪", "₡", "₲", "₵", "₸",
-      "元", "角", "分", "%", "‰", "‱"]),
-    ("symbolMath", "+÷", False,
-     ["+", "−", "×", "÷", "=", "≠", "≈", "±", "<", ">",
-      "≤", "≥", "√", "∞", "°", "∑", "∫", "π", "∈", "∉",
-      "∩", "∪", "⊂", "⊃", "∠", "⊥", "∴"]),
-    ("symbolNumber", "①", False,
-     ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩",
-      "Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ", "Ⅹ",
-      "⑴", "⑵", "⑶", "⑷", "⑸", "⑹", "⑺"]),
-]
+# SYMBOL_BAR、SYMBOL_PAGES 均在 spec.py 中与 Trime 共享
 
 
 def symbolic_keyboard(mode):
@@ -660,12 +589,12 @@ def symbolic_keyboard(mode):
         return [s.symbol_key("%s%dButton" % (prefix, i), ch, {"symbol": ch}, width)
                 for i, ch in enumerate(chars)]
 
-    r1 = sym_row("num", "1234567890", k)
-    r2 = sym_row("sym", ["-", "/", "：", "～", "（", "）", "…", "@", "“", "”"], k)
+    r1 = sym_row("num", SYMBOL_MAIN_ROW1, k)
+    r2 = sym_row("sym", SYMBOL_MAIN_ROW2, k)
     edge = EDGE_CELL
     more = s.func_key("moreSymbolsButton", s.text("moreSymbolsForeground", "符号"),
                       {"keyboardType": SYMBOL_PAGES[0][0]}, edge, edge_bounds("left"))
-    r3 = ([more] + sym_row("punct", ["。", "，", "、", "？", "！", "."], (1 - 2 * edge) / 6)
+    r3 = ([more] + sym_row("punct", SYMBOL_MAIN_ROW3, (1 - 2 * edge) / 6)
           + [s.backspace(edge, edge_bounds("right"))])
     # 「12 / 34」上下两行（微信的九宫格数字键盘图标），用两层文字叠出来
     num = s.func_key("numericButton", [
@@ -737,38 +666,7 @@ def symbol_page(mode, index):
 
 
 # ---------------------------------------------------------------- 输出
-def to_yaml(obj, indent=0):
-    """足够用的 YAML 输出：字符串一律加双引号（JSON 字符串也是合法 YAML）。"""
-    pad = "  " * indent
-    if isinstance(obj, dict):
-        if not obj:
-            return "{}"
-        lines = []
-        for k, v in obj.items():
-            key = json.dumps(k, ensure_ascii=False) if not k.isidentifier() else k
-            inline_list = isinstance(v, list) and all(not isinstance(x, (dict, list)) for x in v)
-            if isinstance(v, (dict, list)) and v and not inline_list:
-                lines.append("%s%s:\n%s" % (pad, key, to_yaml(v, indent + 1)))
-            else:
-                lines.append("%s%s: %s" % (pad, key, to_yaml(v, 0)))
-        return "\n".join(lines)
-    if isinstance(obj, list):
-        if not obj:
-            return "[]"
-        if all(not isinstance(x, (dict, list)) for x in obj):
-            return "[" + ", ".join(to_yaml(x) for x in obj) + "]"
-        lines = []
-        for v in obj:
-            body = to_yaml(v, indent + 1).lstrip()
-            lines.append("%s- %s" % (pad, body))
-        return "\n".join(lines)
-    if isinstance(obj, bool):
-        return "true" if obj else "false"
-    if isinstance(obj, float):
-        return ("%g" % obj)
-    if isinstance(obj, int):
-        return str(obj)
-    return json.dumps(obj, ensure_ascii=False)
+# to_yaml 从 spec 导入
 
 
 KEYBOARDS = {

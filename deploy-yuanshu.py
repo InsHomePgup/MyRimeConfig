@@ -43,7 +43,7 @@ REMOTE_ROOT = "RimeUserData"
 
 # 和 deploy.sh 一致：这些不是 Rime 配置，不传到手机
 EXCLUDES = [".gitignore", ".release-it.json", "deploy.sh", "deploy.ps1",
-            "deploy-yuanshu.py", "LICENSE", "*.md"]
+            "deploy-yuanshu.py", "LICENSE", "*.md", "*.trime.yaml"]
 # 这些目录不是 Rime 配置（键盘皮肤单独用 --skin 上传）
 EXCLUDE_DIRS = ["yuanshu-skin/"]
 SKIN_ROOT = "Skins"

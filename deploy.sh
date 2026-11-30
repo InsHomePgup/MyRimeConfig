@@ -69,6 +69,7 @@ if command -v rsync &>/dev/null; then
         --exclude='*.md' \
         --exclude='build/' \
         --exclude='yuanshu-skin/' \
+        --exclude='*.trime.yaml' \
         --exclude='sync/' \
         --exclude='*.userdb/' \
         --exclude='*.userdb.txt' \
@@ -89,6 +90,7 @@ else
         --exclude='*.md' \
         --exclude='./build' \
         --exclude='./yuanshu-skin' \
+        --exclude='*.trime.yaml' \
         --exclude='./sync' \
         --exclude='*.userdb' \
         --exclude='*.userdb.txt' \
