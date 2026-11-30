@@ -10,7 +10,9 @@
 | 自然码双拼 (`double_pinyin`) | 自然码双拼，词库基于雾凇拼音 |
 | 自然码双拼·繁 / ·港 / ·台 (`double_pinyin_trad` / `_hk` / `_tw`) | 打简出繁：通用繁体 / 港澳繁体 / 台湾繁体（含用词转换），用 Ctrl+` 方案选单切换 |
 
-在虎码方案中，按 `` ` `` 键可切换为**自然码双拼反查**，用拼音检索虎码编码。
+在虎码方案中：
+- 按 `` ` `` 键（移动端长按逗号键）可切换为**自然码双拼反查**（基于 `script_translator`），支持词库外多音节连续组词（如 `` `kutlke `` → 酷态科），单字显示全部虎码编码、词组逐字注释最短虎码编码，并与自然码双拼共享 `rime_ice.userdb` 用户词典。
+- 中文状态下支持直接输入带连字符的英文串（如 `form-item`、`el-button`、`v-model`、`utf-8`、`Form-Item`），空格即可整串上屏；`-` 键仅在已翻页（`when: paging`）时用于上一页。
 
 ## 平台支持
 
@@ -20,7 +22,7 @@
 | Windows | 小狼毫 (Weasel) | `weasel.yaml` |
 | Linux | ibus-rime | — |
 | iOS | 元书输入法 | `yuanshu.yaml` |
-| Android | [ZrmTigerGo（自然码 + 虎码）](https://github.com/InsHomePgup/ZrmTigerGo) | 内嵌为 APK，装完即用 |
+| Android | [ZrmTigerGo（自然码 + 虎码）](https://github.com/InsHomePgup/ZrmTigerGo) | `myrime.trime.yaml`（内嵌进 APK，装完即用） |
 
 所有 schema、词典、Lua 脚本、OpenCC 文件全平台通用，各平台前端配置文件互不干扰。
 
@@ -111,16 +113,20 @@ python3 deploy-yuanshu.py 192.168.x.x --dry-run  # 只看要传哪些文件
 
 传完后在元书里先点**重新部署**，再点**同步**，把电脑学到的词合并进来。也可以手动在 WiFi 传输页面上传文件，效果一样。
 
-**键盘皮肤**：`yuanshu-skin/build.py` 生成仿微信输入法布局的皮肤 `MyRime`。字母键不绑划动、点击区域铺满整个格子，不容易误触；底行是 123 / 逗号（上划句号）/ 空格 / 中英 / 回车，Emoji 用 iOS 自带的键盘。加 `--skin` 会生成皮肤并传到手机的 `Skins/MyRime/`，然后在元书的键盘皮肤里选中它：
+**移动端统一键盘皮肤**：`yuanshu-skin/spec.py` 维护统一的键盘布局、配色与尺寸规格：
+- `yuanshu-skin/build.py` 生成 iOS 元书皮肤 `MyRime`：字母键不绑划动、点击区域铺满整个格子、开启边缘按键区域扩展，不容易误触；底行是 `123` / 逗号（上划句号，长按单行弹出包含反查符号 `` ` `` 的 7 键面板）/ 空格 / 中英 / 回车，Emoji 用系统自带键盘。
+- `yuanshu-skin/build_trime.py` 基于同一套规格生成 Android `ZrmTigerGo` 默认主题 `myrime.trime.yaml`（纯色深浅模式，无液态玻璃，布局与交互和 iOS 元书保持一致）。
+
+加 `--skin` 会生成元书皮肤并传到手机的 `Skins/MyRime/`，然后在元书的键盘皮肤里选中它：
 
 ```bash
 python3 deploy-yuanshu.py 192.168.x.x --skin
 python3 yuanshu-skin/demo.py   # 在电脑上画预览图到 yuanshu-skin/build/（需要 Pillow）
 ```
 
-键盘字体在元书的「键盘字体」里设置，皮肤不带字体。配色、尺寸、布局都是 `build.py` 开头的常量。生成结果在 `yuanshu-skin/build/`，不提交；里面的 `MyRime.cskin` 也可以隔空投送到手机导入。目前只做了 iPhone 竖屏，横屏和 iPad 暂时沿用竖屏布局。设计目标、代码结构和元书的坑见 [yuanshu-skin/README.md](yuanshu-skin/README.md)。
+键盘字体在元书的「键盘字体」里设置，皮肤不带字体。生成结果在 `yuanshu-skin/build/`，不提交；里面的 `MyRime.cskin` 也可以隔空投送到手机导入。目前只做了 iPhone 竖屏，横屏和 iPad 暂时沿用竖屏布局。设计目标、代码结构和元书的坑见 [yuanshu-skin/README.md](yuanshu-skin/README.md)。
 
-这是单向的：电脑上新学的词，要先在电脑上同步一次，再运行一次脚本才能到元书；元书学到的词也不会回到电脑，因为元书的同步目录不在 Google Drive 里。
+注意：`deploy-yuanshu.py` 默认通过 WiFi **单向**把电脑上的快照推送到元书；如果需要 iOS 与电脑/安卓之间的全自动双向用户词库同步（通过元书 iCloud 同步目录 + macOS 桥接），请参考 [docs/userdb-sync.md](docs/userdb-sync.md)。
 
 如果元书使用的是独立共享目录，需确保本仓库依赖的所有 schema、dict、lua、opencc 文件一并导入，不能只单独导入某一个方案文件。
 
@@ -144,11 +150,19 @@ git push
 git pull && ./deploy.sh          # macOS / Linux / Windows（Git Bash）
 ```
 
-iOS（元书）：运行 `python3 deploy-yuanshu.py <手机地址>`。
+iOS（元书）：运行 `python3 deploy-yuanshu.py <手机地址>`；Android（`ZrmTigerGo`）：更新 submodule 后发版构建 APK。
+
+版本与更新日志使用全局安装的 `release-it`（配置见 `.release-it.json`，日志见 [CHANGELOG.md](CHANGELOG.md)）管理：
+
+```bash
+release-it --ci
+```
 
 ### 用户词库同步（各设备学到的词）
 
-git 只同步配置和词库文件。输入法根据选词学到的词和词频（`*.userdb`）每台设备各一份，用 Rime 自带的「同步用户数据」合并，经由 Google Drive 的 `RimeSync` 文件夹中转。用户词库带个人输入习惯，**不要放进本仓库**。
+> 四平台完整同步指南（覆盖 macOS / Windows / Android `ZrmTigerGo` / iOS 元书双向闭环、FolderSync 与 iCloud 桥接脚本）：见 [docs/userdb-sync.md](docs/userdb-sync.md)。
+
+git 只同步配置和词库文件。输入法根据选词学到的词和词频（`*.userdb`，本仓库中双拼与虎码反查共享 `rime_ice.userdb`）每台设备各一份，用 Rime 自带的「同步用户数据」合并，经由 Google Drive 的 `RimeSync` 文件夹中转（iOS 可经 macOS + iCloud 自动桥接）。用户词库带个人输入习惯，**不要放进本仓库**。
 
 每台设备在 Rime 用户目录的 `installation.yaml` 里设置（这个文件不进仓库，部署脚本也不会覆盖）：
 
@@ -157,10 +171,12 @@ installation_id: "macos"   # 每台设备取不同的名字，同步目录下会
 sync_dir: "<Google Drive 路径>/RimeSync"
 ```
 
-| 平台 | `installation_id` | `sync_dir` |
+| 平台 | `installation_id` | `sync_dir` / 同步方式 |
 |------|------|------|
 | macOS | `macos` | `/Users/<用户名>/Library/CloudStorage/GoogleDrive-<邮箱>/我的云端硬盘/RimeSync` |
 | Windows | `windows` | `G:\\我的云端硬盘\\RimeSync`（盘符以 Google Drive 实际挂载的为准） |
+| Android | `android` | `/sdcard/rime/sync`（由 FolderSync 与 Google Drive `RimeSync` 双向同步 `*.userdb.txt`） |
+| iOS | `ios` | 元书指向 iCloud `RimeSync`，由 Mac `rsync` + `launchd` 定时桥接（或用 `deploy-yuanshu.py` 单向推送） |
 
 改完后重新部署一次让设置生效。之后：
 
@@ -177,20 +193,22 @@ sync_dir: "<Google Drive 路径>/RimeSync"
 MyRimeConfig/
 ├── cn_dicts/          # 中文词典
 ├── en_dicts/          # 英文词典
-├── lua/               # Lua 脚本（雾凇 + 虎码）
+├── docs/              # 文档（词库清单 dict-catalog.md、四平台词库同步方案 userdb-sync.md）
+├── lua/               # Lua 脚本（雾凇 + 虎码 + 连字符英文/双拼反查）
 ├── opencc/            # OpenCC 转换文件（含虎码拆分 hu_cf）
 ├── default.yaml       # 全局配置（方案列表、快捷键等）
 ├── rime.lua           # 虎码 Lua 入口
 ├── squirrel.yaml      # macOS 前端配置
 ├── weasel.yaml        # Windows 前端配置
 ├── yuanshu.yaml       # iOS 元书输入法前端配置
+├── myrime.trime.yaml  # Android ZrmTigerGo 主题（由 yuanshu-skin/build_trime.py 生成）
 ├── tiger.schema.yaml          # 虎码单字方案
 ├── double_pinyin.schema.yaml  # 自然码双拼方案
 ├── double_pinyin_{trad,hk,tw}.schema.yaml  # 自然码双拼的繁体版（继承 double_pinyin，只换 OpenCC 配置）
-├── rime_ice.schema.yaml       # 雾凇拼音词库（自然码双拼的词库来源）
+├── rime_ice.schema.yaml       # 雾凇拼音词库（自然码双拼与虎码反查的词库来源）
 ├── deploy.sh          # 部署脚本（macOS / Linux / Windows Git Bash）
 ├── deploy-yuanshu.py  # 部署脚本（iOS 元书，经 WiFi 传输）
-└── yuanshu-skin/      # 元书键盘皮肤生成脚本
+└── yuanshu-skin/      # 移动端皮肤共享规格与生成脚本（iOS 元书 build.py + Android build_trime.py）
 ```
 
 ## 常用快捷键
@@ -198,6 +216,7 @@ MyRimeConfig/
 | 按键 | 功能 |
 |------|------|
 | `F4` / `Ctrl+\`` / `Ctrl+F8` | 切换输入方案 |
-| `` ` `` | 虎码中切换自然码双拼反查 |
+| `` ` `` | 虎码中切换自然码双拼反查（移动端可长按逗号键） |
+| `-` / `=` | 候选翻页（`-` 仅在已翻页 `paging` 时上翻，避免拦截 `form-item` 等连字符英文） |
 | `Shift` | 临时切换中/英文，上屏已输入内容 |
 | `Caps Lock` | 清空输入并切换英文 |
