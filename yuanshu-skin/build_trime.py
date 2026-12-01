@@ -196,6 +196,7 @@ def build_preset_keys():
         "?": "question",
         "!": "exclam",
         "`": "grave",
+        "]": "bracketright",
     }
     for suf, label, kind, val, _ in PUNCT_LONG_ITEMS:
         pid = "punct_" + suf
@@ -233,7 +234,7 @@ def build_preset_keys():
 
 def build_preset_keyboards():
     # PopupKeyboardUi 从中心(focusColumn=1)先右后左排布：
-    # [。, ？, 换行, ！, @, …, `] -> 屏幕从左到右显示：换行 | 。(默认) | ？ | ！ | @ | … | `
+    # [。, ？, 换行, ！, @, ], `] -> 屏幕从左到右显示：换行 | 。(默认) | ？ | ！ | @ | ] | `
     punct_by_suf = {suf: "punct_" + suf for suf, _, _, _, _ in PUNCT_LONG_ITEMS}
     punct_popup = [
         punct_by_suf["period"],
@@ -241,7 +242,7 @@ def build_preset_keyboards():
         punct_by_suf["newline"],
         punct_by_suf["exclam"],
         punct_by_suf["at"],
-        punct_by_suf["ellipsis"],
+        punct_by_suf["rbracket"],
         punct_by_suf["backtick"],
     ]
 

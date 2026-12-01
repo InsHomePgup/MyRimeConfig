@@ -324,9 +324,9 @@ preset_keys:
   punct_at:
     label: "@"
     commit: "@"
-  punct_ellipsis:
-    label: "…"
-    commit: "…"
+  punct_rbracket:
+    label: "]"
+    send: "bracketright"
   punct_backtick:
     label: "`"
     send: "grave"
@@ -872,7 +872,7 @@ preset_keyboards:
         width: 10
         label_symbol: "。"
         swipe_up: "punct_period"
-        popup: ["punct_period", "punct_question", "punct_newline", "punct_exclam", "punct_at", "punct_ellipsis", "punct_backtick"]
+        popup: ["punct_period", "punct_question", "punct_newline", "punct_exclam", "punct_at", "punct_rbracket", "punct_backtick"]
       - click: "space"
         width: 42
       - click: "Mode_switch"

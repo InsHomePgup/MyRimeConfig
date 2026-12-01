@@ -64,7 +64,7 @@ EDGE_VISUAL = 0.13
 # 逗号长按横滑菜单：(id_suffix, label, action_kind, value, yuanshu_font_size)
 # action_kind:
 #   "enter"  -> 回车
-#   "char"   -> 走 Rime 引擎的 ASCII 按键（如 ` 触发双拼反查）
+#   "char"   -> 走 Rime 引擎的 ASCII 按键（如 ` 触发双拼反查、] 触发虎码重复上屏）
 #   "symbol" -> 直接上屏字符
 PUNCT_LONG_ITEMS = [
     ("newline", "换行", "enter", "Return", 14),
@@ -72,7 +72,7 @@ PUNCT_LONG_ITEMS = [
     ("question", "？", "char", "?", 22),
     ("exclam", "！", "char", "!", 22),
     ("at", "@", "symbol", "@", 22),
-    ("ellipsis", "…", "symbol", "…", 22),
+    ("rbracket", "]", "char", "]", 22),
     ("backtick", "`", "char", "`", 22),
 ]
 
