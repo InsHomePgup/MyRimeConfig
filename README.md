@@ -8,6 +8,7 @@
 |------|------|
 | 虎码单字 (`tiger`) | 虎码形码，纯单字模式 |
 | 自然码双拼 (`double_pinyin`) | 自然码双拼，词库基于雾凇拼音 |
+| 雾凇全拼 (`rime_ice`) | 雾凇全拼（与自然码双拼共用 `rime_ice` 词库与用户词典） |
 | 自然码双拼·繁 / ·港 / ·台 (`double_pinyin_trad` / `_hk` / `_tw`) | 打简出繁：通用繁体 / 港澳繁体 / 台湾繁体（含用词转换），用 Ctrl+` 方案选单切换 |
 
 在虎码方案中：
@@ -208,7 +209,7 @@ MyRimeConfig/
 │   ├── tiger.schema.yaml          # 虎码单字方案
 │   ├── double_pinyin.schema.yaml  # 自然码双拼方案
 │   ├── double_pinyin_{trad,hk,tw}.schema.yaml  # 自然码双拼的繁体版
-│   └── rime_ice.schema.yaml       # 雾凇拼音词库（自然码双拼与虎码反查的词库来源）
+│   └── rime_ice.schema.yaml       # 雾凇全拼方案（同时作为自然码双拼与虎码反查的词库来源）
 ├── scripts/
 │   ├── deploy.py                  # 全平台桌面端部署脚本（Python 标准库，macOS / Linux / Windows / WSL）
 │   ├── deploy.sh                  # 部署脚本（macOS / Linux / Windows Git Bash）
