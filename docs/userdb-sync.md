@@ -10,7 +10,7 @@
 
 | 词库类型 | 本仓库对应内容 | 同步方式 | 说明 |
 |---|---|---|---|
-| **静态配置 / 固定短语** | `default.yaml`、各 `*.schema.yaml`、`cn_dicts/`、`en_dicts/`、`custom_phrase_double.txt` 等 | **Git 仓库 + 部署脚本**（以及 Android `ZrmTigerGo` 发版 APK） | 只读配置，统一版本管理 |
+| **静态配置 / 固定短语** | `rime/` 下的 `default.yaml`、各 `*.schema.yaml`、`cn_dicts/`、`en_dicts/`、`custom_phrase_double.txt` 等 | **Git 仓库 + 部署脚本**（以及 Android `ZrmTigerGo` 发版 APK） | 只读配置，统一版本管理 |
 | **动态用户词库** | `rime_ice.userdb/`（选词记录、自造词、动态调频） | **Rime 原生 `sync_dir` 机制**（导出 `*.userdb.txt` 文本快照交叉合并） | 每台设备独立产生，双向融合 |
 
 > **本仓库启用了动态用户词库的方案**：
@@ -39,7 +39,7 @@ Rime 引擎自带了天然防冲突的分布式同步设计：
 | 方案 | 同步拓扑 | 自动化与双向性 | 所需工具 | 优缺点 |
 |---|---|---|---|---|
 | **方案 A（推荐主方案）：Google Drive + Mac iCloud 桥接** | macOS / Windows / Android 共用 Google Drive `RimeSync/`；iOS 元书用 iCloud Drive，由 macOS 自动桥接 | **全自动真双向闭环**（Android 与 Mac/Win 全自动，iOS 经 Mac 秒级/定时中转） | Google Drive 桌面端（已有）、Android 端 FolderSync（或 Autosync）、macOS 自带 `rsync` + `launchd` | 零额外费用，沿用现有 Google Drive 架构，不用在 iOS 折腾第三方 WebDAV/Syncthing 客户端 |
-| **方案 A2（轻量折中）：Google Drive + WiFi 局域网按需同步** | macOS / Windows / Android 同上；iOS 通过本仓库 `deploy-yuanshu.py` 传输快照 | **Mac/Win/Android 双向，iOS 默认单向推送**（需反向时可从元书导出） | 无需在手机安装同步插件 | 最简单、零后台进程，适合几乎只在手机上打字、很少需要把 iOS 新词回流到电脑的场景 |
+| **方案 A2（轻量折中）：Google Drive + WiFi 局域网按需同步** | macOS / Windows / Android 同上；iOS 通过本仓库 `scripts/deploy-yuanshu.py` 传输快照 | **Mac/Win/Android 双向，iOS 默认单向推送**（需反向时可从元书导出） | 无需在手机安装同步插件 | 最简单、零后台进程，适合几乎只在手机上打字、很少需要把 iOS 新词回流到电脑的场景 |
 | **方案 B（去商业网盘 / 局域网 P2P）：Syncthing** | macOS / Windows / Android 直连 Syncthing；iOS 用 Möbius Sync 或仍经 Mac iCloud 桥接 | 四端双向实时/定时 | 各端安装 Syncthing | 不依赖 Google Drive 梯子/网络环境，但国内外网络配置及 iOS 付费软件略繁琐 |
 | **方案 C（WebDAV）：坚果云 / 自建 AList** | macOS / Windows（Rclone / 同步盘）+ Android（FolderSync）+ iOS 元书内置网络存储 | **Mac/Win/Android 自动双向；iOS 手动点击上传/下载** | WebDAV 服务（坚果云 / AList） | 元书 v1.10+ 原生支持 WebDAV，但官方提示网盘主要适合文件上传/下载，**无法自动定时合并**，不如方案 A 省心 |
 
@@ -71,7 +71,7 @@ Rime 引擎自带了天然防冲突的分布式同步设计：
 
 2. 确保 Google Drive 客户端将该 `RimeSync` 目录设为 **「离线可用 / Make available offline」**（防止文件停留在云端占位状态导致 Rime 读不到快照）。
 3. 触发同步：
-   - 平时跑仓库根目录的 `./deploy.sh`，部署完成后会自动执行 `"$SQUIRREL" --sync`。
+   - 平时跑 `./scripts/deploy.sh`，部署完成后会自动执行 `"$SQUIRREL" --sync`。
    - 日常仅同步词库可执行：
      ```bash
      "/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel" --sync
@@ -92,7 +92,7 @@ Rime 引擎自带了天然防冲突的分布式同步设计：
 
 2. 同理，在 Google Drive 桌面端右键 `RimeSync` 文件夹 → **离线访问 → 离线可用**。
 3. 触发同步：
-   - Git Bash 运行 `./deploy.sh` 会在部署后自动调用 `WeaselDeployer.exe /sync`。
+   - Git Bash 运行 `./scripts/deploy.sh` 会在部署后自动调用 `WeaselDeployer.exe /sync`。
    - 手动同步可右键系统托盘小狼毫图标 → **同步用户数据**，或执行：
      ```powershell
      & "C:\Program Files\Rime\weasel-0.17.4\WeaselDeployer.exe" /sync
@@ -210,14 +210,14 @@ launchctl start com.myrime.sync-bridge
 
 ---
 
-#### 方式 A2：使用 `deploy-yuanshu.py`（无需 Mac 常驻桥接，按需单向推送）
+#### 方式 A2：使用 `scripts/deploy-yuanshu.py`（无需 Mac 常驻桥接，按需单向推送）
 
 如果你暂时不想开 iCloud 桥接，且日常主要是电脑向手机同步词库，可以直接用仓库自带的 WiFi 传输脚本：
 
 1. 在元书内打开 **WiFi 传输**，手机与电脑在同一局域网。
 2. 电脑上先同步一次本地用户数据（让 `RimeSync/` 拥有最新的 `macos/`、`windows/`、`android/` 快照），然后运行：
    ```bash
-   python3 deploy-yuanshu.py 192.168.x.x
+   python3 scripts/deploy-yuanshu.py 192.168.x.x
    ```
    脚本会自动读取本机 `installation.yaml` 中的 `sync_dir`（在 WSL 下若路径为 Windows 盘符会自动调用 PowerShell 读取），将其他设备的 `*.userdb.txt` 传到手机 `RimeUserData/sync/<设备名>/` 中。
 3. 传完后在元书内点击 **「重新部署」→「同步」** 即可合并电脑与安卓学到的词。
@@ -256,7 +256,7 @@ launchctl start com.myrime.sync-bridge
    四台设备必须用不同的 `installation_id`。如果重装系统或换新手机后恢复备份，记得检查 `installation.yaml` 里的 `installation_id` 是否和现有设备冲突；同台设备重装后保留旧 ID 或更换新 ID 均可，更换新 ID 时旧目录快照仍可保留在 `RimeSync/` 中供继续合并。
 3. **元书三个同步入口不要混用**：
    - **RIME 同步（同步文件路径设置）**：合并 `*.userdb.txt` 自造词（本方案核心）。
-   - **iCloud 方案复制**：用于在「更新方案/配置文件」时把整套 yaml 覆盖到手机（若平时改配置用 `deploy-yuanshu.py`，建议关闭「部署前自动从 iCloud 复制」，防止旧配置盖掉 WiFi 刚传的新配置）。
+   - **iCloud 方案复制**：用于在「更新方案/配置文件」时把整套 yaml 覆盖到手机（若平时改配置用 `scripts/deploy-yuanshu.py`，建议关闭「部署前自动从 iCloud 复制」，防止旧配置盖掉 WiFi 刚传的新配置）。
    - **网络存储（WebDAV）**：手动备份与上传/下载整个目录，和 RIME 自造词合并不是同一回事。
 4. **Google Drive / iCloud 里的 `.yaml` 备份文件属于正常现象**：
    Rime 每次执行 `sync` 都会顺便把本地生效的 `.yaml` 配置文件抄一份到 `<sync_dir>/<id>/` 做备份（不会影响别的设备）。建议 Android FolderSync 和 Mac `rsync` 桥接只同步 `*.userdb.txt`，能避免无效大文件来回传输。

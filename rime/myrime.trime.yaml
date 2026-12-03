@@ -1,4 +1,4 @@
-# Trime 主题（由 yuanshu-skin/build_trime.py 从 spec.py 自动生成，请勿手改）
+# Trime 主题（由 skins/build_trime.py 从 spec.py 自动生成，请勿手改）
 # encoding: utf-8
 
 config_version: "3.0"

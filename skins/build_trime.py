@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""从共享规格 yuanshu-skin/spec.py 生成 Android Trime 主题文件 myrime.trime.yaml。
+"""从共享规格 skins/spec.py 生成 Android Trime 主题文件 rime/myrime.trime.yaml。
 
 用法:
-    python3 yuanshu-skin/build_trime.py
+    python3 skins/build_trime.py
 """
 
 import math
@@ -27,7 +27,7 @@ from spec import (
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(HERE)
-OUT_PATH = os.path.join(REPO_ROOT, "myrime.trime.yaml")
+OUT_PATH = os.path.join(REPO_ROOT, "rime", "myrime.trime.yaml")
 
 COMMON_COLORS = {
     "accent_back_color",
@@ -644,7 +644,7 @@ def build():
     doc = build_trime_doc()
     check_trime_theme(doc)
     header = (
-        "# Trime 主题（由 yuanshu-skin/build_trime.py 从 spec.py 自动生成，请勿手改）\n"
+        "# Trime 主题（由 skins/build_trime.py 从 spec.py 自动生成，请勿手改）\n"
         "# encoding: utf-8\n\n"
     )
     with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as fh:

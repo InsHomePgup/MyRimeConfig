@@ -2,10 +2,10 @@
 """生成元书输入法（iOS）键盘皮肤「MyRime」。
 
 用法:
-    python3 yuanshu-skin/build.py
+    python3 skins/build.py
 
-输出到 yuanshu-skin/build/（已被 .gitignore 忽略）：
-    build/MyRime/        皮肤目录，deploy-yuanshu.py --skin 会把它传到手机 Skins/MyRime/
+输出到 skins/build/（已被 .gitignore 忽略）：
+    build/MyRime/        皮肤目录，scripts/deploy-yuanshu.py --skin 会把它传到手机 Skins/MyRime/
     build/MyRime.cskin   皮肤包，也可以 AirDrop / 隔空投送到手机，用元书打开导入
 
 设计目标（仿微信输入法的手感）：
@@ -688,7 +688,7 @@ README = """MyRime：仿微信输入法布局、iOS 原生外观的简洁皮肤�
 - 符号键盘的「符号」键进入更多符号，底部一排分类（常用 / 中 / 英 / 括号 / 货币 / 数学 / 序号）
 - 工具栏：方案切换 / 常用语 / 剪贴板 / 收起键盘
 
-此皮肤由 MyRimeConfig 仓库的 yuanshu-skin/build.py 生成，请勿直接修改 YAML。
+此皮肤由 MyRimeConfig 仓库的 skins/build.py 生成，请勿直接修改 YAML。
 """
 
 

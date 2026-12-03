@@ -2,7 +2,7 @@
 
 只是近似预览：按 iPhone 393pt 宽度计算布局，SF Symbols 图标画不出来，用图标名缩写代替。
 也可以单独运行，输出到 build/preview-<键盘>.png，在电脑上检查布局：
-    python3 yuanshu-skin/demo.py
+    python3 skins/demo.py
 """
 
 import os

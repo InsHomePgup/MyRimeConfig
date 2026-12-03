@@ -2,19 +2,19 @@
 """通过元书输入法的「WiFi 传输」把本仓库配置和电脑的用户词库推到 iPhone。
 
 用法:
-    python3 deploy-yuanshu.py <手机地址> [--dry-run] [--no-userdb] [--sync-dir 路径] [--skin]
+    python3 scripts/deploy-yuanshu.py <手机地址> [--dry-run] [--no-userdb] [--sync-dir 路径] [--skin]
 
     <手机地址>   元书 WiFi 传输页面显示的地址，如 192.168.1.23 或 http://192.168.1.23:80
                  也可以用环境变量 YUANSHU_HOST 提供。
 
 做两件事：
-1. 配置：比对仓库里已跟踪的文件和手机 RimeUserData/ 下的同名文件，只上传有变化的。
+1. 配置：比对仓库 rime/ 下已跟踪的文件和手机 RimeUserData/ 下的同名文件，只上传有变化的。
    手机上的 *.userdb、user.yaml、installation.yaml、build/ 不会被动到；
    手机上多出来的文件只列出来，不删除。
 2. 用户词库：把电脑同步目录（Google Drive 的 RimeSync）里各设备导出的 *.userdb.txt
    快照传到手机的 RimeUserData/sync/<设备名>/。传完在元书里点「同步」才会合并。
    同步目录默认从本机 Rime 的 installation.yaml 里的 sync_dir 读取。
-3. 加 --skin 时：用 yuanshu-skin/build.py 生成键盘皮肤，传到手机的 Skins/<皮肤名>/，
+3. 加 --skin 时：用 skins/build.py 生成键盘皮肤，传到手机的 Skins/<皮肤名>/，
    传完在元书的「键盘皮肤」里选中它（已选中的要重新点一下才会重新加载）。
 
 传完后要在元书里先「重新部署」，再「同步」。
@@ -38,14 +38,13 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-REPO_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RIME_DIR = os.path.join(REPO_DIR, "rime")
+SKINS_DIR = os.path.join(REPO_DIR, "skins")
 REMOTE_ROOT = "RimeUserData"
 
-# 和 deploy.sh 一致：这些不是 Rime 配置，不传到手机
-EXCLUDES = [".gitignore", ".release-it.json", "deploy.sh", "deploy.ps1",
-            "deploy-yuanshu.py", "LICENSE", "*.md", "*.trime.yaml"]
-# 这些目录不是 Rime 配置（键盘皮肤单独用 --skin 上传）
-EXCLUDE_DIRS = ["yuanshu-skin/"]
+# rime/ 下只有 Android 主题不传到 iOS
+EXCLUDES = ["*.trime.yaml"]
 SKIN_ROOT = "Skins"
 
 
@@ -100,11 +99,10 @@ class FileBrowser:
 
 
 def tracked_files():
-    out = subprocess.check_output(["git", "-C", REPO_DIR, "ls-files", "-z"])
+    out = subprocess.check_output(["git", "-C", RIME_DIR, "ls-files", "-z"])
     files = []
     for f in out.decode("utf-8").split("\0"):
-        if (f and not any(fnmatch.fnmatch(os.path.basename(f), p) for p in EXCLUDES)
-                and not any(f.startswith(d) for d in EXCLUDE_DIRS)):
+        if f and not any(fnmatch.fnmatch(os.path.basename(f), p) for p in EXCLUDES):
             files.append(f)
     return files
 
@@ -120,7 +118,7 @@ def sync_config(fb, dry_run):
 
     changed = []
     for f in files:
-        local = os.path.join(REPO_DIR, f)
+        local = os.path.join(RIME_DIR, f)
         size = os.path.getsize(local)
         if remote.get(f) != size:
             changed.append(f)
@@ -140,7 +138,7 @@ def sync_config(fb, dry_run):
         if dry_run:
             print("    [dry-run] 将上传 %s" % f)
         else:
-            with open(os.path.join(REPO_DIR, f), "rb") as fh:
+            with open(os.path.join(RIME_DIR, f), "rb") as fh:
                 fb.write(f, fh.read())
             print("    已上传 %s" % f)
     if extra:
@@ -283,7 +281,7 @@ def sync_userdb(fb, sync_dir, dry_run):
 # ---------- 键盘皮肤 ----------
 
 def sync_skin(fb, dry_run):
-    sys.path.insert(0, os.path.join(REPO_DIR, "yuanshu-skin"))
+    sys.path.insert(0, SKINS_DIR)
     import build
     skin_dir, _ = build.build()
     name = os.path.basename(skin_dir)
@@ -311,7 +309,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="只列出要上传的文件，不实际上传")
     ap.add_argument("--no-userdb", action="store_true", help="只同步配置，不传用户词库")
     ap.add_argument("--sync-dir", help="用户词库同步目录（默认读本机 installation.yaml 的 sync_dir）")
-    ap.add_argument("--skin", action="store_true", help="同时生成并上传键盘皮肤（yuanshu-skin/）")
+    ap.add_argument("--skin", action="store_true", help="同时生成并上传键盘皮肤（skins/）")
     args = ap.parse_args()
     if not args.host:
         ap.error("请提供元书 WiFi 传输地址，或设置环境变量 YUANSHU_HOST")

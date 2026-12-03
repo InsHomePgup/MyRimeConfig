@@ -32,18 +32,18 @@ iOS 元书输入法的键盘皮肤，配合本仓库的简体自然码双拼使�
 | --- | --- |
 | `spec.py` | 共享皮肤规格：浅/深色配色、逗号长按项、数字与符号键盘、7 个更多符号页（元书与 Trime 共用） |
 | `build.py` | 生成元书皮肤，生成前会自动检查（见下文）；只用标准库 |
-| `build_trime.py` | 从 `spec.py` 生成仓库根目录的 `myrime.trime.yaml`（供 Android Trime 使用） |
+| `build_trime.py` | 从 `spec.py` 生成 `rime/myrime.trime.yaml`（供 Android Trime 使用） |
 | `demo.py` | 把键盘画成示意图，左浅色右深色；需要 Pillow |
 | `build/`（不提交） | 生成结果：`MyRime/` 皮肤目录、`MyRime.cskin` 皮肤包、`preview-*.png` 预览图 |
 
 ```bash
-python3 yuanshu-skin/build.py        # 生成元书皮肤 + 检查
-python3 yuanshu-skin/build_trime.py  # 生成 myrime.trime.yaml + 检查
-python3 yuanshu-skin/demo.py         # 画预览图到 yuanshu-skin/build/preview-<键盘>.png
-python3 deploy-yuanshu.py <手机地址> --skin --no-userdb   # 同步 Rime 配置并上传皮肤
+python3 skins/build.py        # 生成元书皮肤 + 检查
+python3 skins/build_trime.py  # 生成 rime/myrime.trime.yaml + 检查
+python3 skins/demo.py         # 画预览图到 skins/build/preview-<键盘>.png
+python3 scripts/deploy-yuanshu.py <手机地址> --skin --no-userdb   # 同步 Rime 配置并上传皮肤
 ```
 
-- 只想传皮肤、不动 Rime 配置时，可以直接调 `deploy-yuanshu.py` 里的 `sync_skin(FileBrowser(地址), False)`。
+- 只想传皮肤、不动 Rime 配置时，可以直接调 `scripts/deploy-yuanshu.py` 里的 `sync_skin(FileBrowser(地址), False)`。
 - 上传后要在元书「键盘皮肤」里**重新点一下 MyRime** 才会加载。**不需要**重新部署 Rime。
 - 元书的 WiFi 传输过一会儿就会自动关闭，连接被拒绝时请用户重新打开。手机地址会变，要问用户。
 - 上传只会覆盖文件，不会删除手机上多出来的文件。删掉某个键盘或资源后，要用 File Browser 的 `DELETE /api/resources/Skins/MyRime/<路径>` 手动删。

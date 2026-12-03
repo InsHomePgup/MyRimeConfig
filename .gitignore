@@ -18,5 +18,5 @@ node_modules/
 # 系统文件
 .DS_Store
 
-# Python 缓存（yuanshu-skin/build.py 被 import 时产生）
+# Python 缓存（skins/build.py 被 import 时产生）
 __pycache__/

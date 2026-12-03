@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 架构
 
+- 所有 Rime 运行时配置文件都放在 `rime/` 目录下（如 `rime/default.yaml`、`rime/double_pinyin.schema.yaml`、`rime/rime.lua`、`rime/cn_dicts/`、`rime/lua/`、`rime/opencc/` 等），部署脚本会将其内容平铺同步到各平台 Rime 配置目录。
 - `default.yaml` 的 `schema_list` 依次启用 `double_pinyin`（自然码双拼，即雾凇方案，主力，排第一所以是默认方案）、`tiger`（虎码单字，偶尔用）和双拼的三个繁体版 `double_pinyin_trad` / `_hk` / `_tw`。其余 schema 都是被借用的依赖，不直接出现在方案列表里。
 - 繁体版用 `__include: double_pinyin.schema:/` 整份继承，只 `__patch` 掉 `traditionalize/opencc_config`（s2t / s2hk / s2twp）和简繁开关的 `reset`。`schema:` 段必须原样写在文件里，部署时读原始文件找 `schema_id`，不展开 `__include`。简繁开关在 `double_pinyin` 里隐藏且 `reset: 0`，这样从繁体方案切回来时会恢复简体。
 - 两个方案来自不同上游，写法不同，不要混用：
@@ -18,16 +19,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   - **雾凇**（`double_pinyin`、`rime_ice`、`melt_eng`、`radical_pinyin`、`cn_dicts/`、`en_dicts/`）：写 `lua_filter@*name`，直接按模块名 require，不经过 `rime.lua`。
 - 虎码借用了别的方案的词库：`` ` `` 双拼反查用 `rime_ice` 词库 + `double_pinyin` prism；无前缀英文用 `melt_eng`（优先，拼写运算自带大写派生）和 `easy_english`。被借用的方案必须写进 `schema/dependencies`，否则它的 prism 不会被编译，翻译器查不到东西。
 - 虎码的英文逻辑：关掉了 4 码顶屏，`auto_clear: none`。`lua/tiger_english_filter.lua` 负责在 4 码以内有虎码候选时隐藏英文，然后交给雾凇的 `autocap_filter` 处理大小写。
-- `squirrel.yaml` / `weasel.yaml` / `yuanshu.yaml` 是各前端的外观配置，互不影响。元书的**键盘皮肤**另在 `yuanshu-skin/`（`build.py` 生成），改皮肤前先读 `yuanshu-skin/README.md`。Android 端以 submodule 形式打包进 [InsHomePgup/ZrmTigerGo](https://github.com/InsHomePgup/ZrmTigerGo)（同源主题 `myrime.trime.yaml` 由 `yuanshu-skin/build_trime.py` 生成），不走部署脚本。
+- `squirrel.yaml` / `weasel.yaml` / `yuanshu.yaml` 是各前端的外观配置，互不影响。元书的**键盘皮肤**另在 `skins/`（`build.py` 生成），改皮肤前先读 `skins/README.md`。Android 端以 submodule 形式打包进 [InsHomePgup/ZrmTigerGo](https://github.com/InsHomePgup/ZrmTigerGo)（同源主题 `rime/myrime.trime.yaml` 由 `skins/build_trime.py` 生成），不走部署脚本。
 
 ## 部署与验证
 
 没有构建或测试命令，“构建”就是 Rime 的重新部署：
 
-- macOS / Linux：`./deploy.sh`（自动判断平台，也可传 `macos` / `linux-ibus` / `linux-fcitx5`）
-- Windows：在 Git Bash 里 `./deploy.sh`（自动识别为 `windows`）。在 WSL 里要借 Git Bash 跑，WSL 自己的 bash 会被识别成 Linux：`"/mnt/c/Program Files/Git/bin/bash.exe" -c "cd '$(wslpath -w .)' && ./deploy.sh windows"`。
-- `deploy.sh` 调用 Windows 程序（`reg`、`WeaselDeployer.exe`）时靠 `MSYS_NO_PATHCONV=1` 防止 Git Bash 把 `/deploy` 这类参数改写成路径；`.gitattributes` 强制 `*.sh` 用 LF，否则 Windows 检出成 CRLF 后 bash 跑不起来。
-- iOS 元书：`python3 deploy-yuanshu.py <手机地址>`，走元书 WiFi 传输（File Browser，无需登录），只传有变化的配置，再把电脑同步目录里的 `*.userdb.txt` 快照传到手机 `sync/<设备名>/`。这个 File Browser 的 raw 接口会把单个文件打成 zip 返回，比对前要先解压。
+- macOS / Linux：`./scripts/deploy.sh`（自动判断平台，也可传 `macos` / `linux-ibus` / `linux-fcitx5`）
+- Windows：在 Git Bash 里 `./scripts/deploy.sh`（自动识别为 `windows`）。在 WSL 里要借 Git Bash 跑，WSL 自己的 bash 会被识别成 Linux：`"/mnt/c/Program Files/Git/bin/bash.exe" -c "cd '$(wslpath -w .)' && ./scripts/deploy.sh windows"`。
+- `scripts/deploy.sh` 调用 Windows 程序（`reg`、`WeaselDeployer.exe`）时靠 `MSYS_NO_PATHCONV=1` 防止 Git Bash 把 `/deploy` 这类参数改写成路径；`.gitattributes` 强制 `*.sh` 用 LF，否则 Windows 检出成 CRLF 后 bash 跑不起来。
+- iOS 元书：`python3 scripts/deploy-yuanshu.py <手机地址>`，走元书 WiFi 传输（File Browser，无需登录），只传有变化的配置，再把电脑同步目录里的 `*.userdb.txt` 快照传到手机 `sync/<设备名>/`。这个 File Browser 的 raw 接口会把单个文件打成 zip 返回，比对前要先解压。
 - 部署是否成功以 Rime 日志为准，要看到 `finished updating schemas: N success, 0 failure`。小狼毫的日志在 `%TEMP%\rime.weasel\`。
 - 想不装输入法就验证行为或性能：可以下载 Debian 的 librime、librime-dev、librime-plugin-lua、rime-prelude 包解压到本地，写个几十行的 C 程序调用 `rime_api.h` 的 `simulate_key_sequence` 和 `get_context` 打印候选。
 

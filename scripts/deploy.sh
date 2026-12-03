@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
 # 将此 repo 的配置部署到当前平台的 Rime 配置目录
-# 用法: ./deploy.sh [macos|linux-ibus|linux-fcitx5|windows]
+# 用法: ./scripts/deploy.sh [macos|linux-ibus|linux-fcitx5|windows]
 # Windows 在 Git Bash 里运行
 
 set -e
 
-REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+RIME_SRC="$REPO_DIR/rime"
+
+if [ ! -d "$RIME_SRC" ]; then
+    echo "找不到 Rime 配置目录: $RIME_SRC"
+    exit 1
+fi
 
 # 自动检测平台（也可手动传参）
 detect_platform() {
@@ -60,37 +66,21 @@ mkdir -p "$RIME_DIR"
 # 但被 exclude 的路径不会被删，用户词库、同步目录等都靠这里保住
 if command -v rsync &>/dev/null; then
     rsync -a --delete \
-        --exclude='.git/' \
-        --exclude='.gitignore' \
-        --exclude='.release-it.json' \
-        --exclude='deploy.sh' \
-        --exclude='deploy-yuanshu.py' \
-        --exclude='LICENSE' \
-        --exclude='*.md' \
-        --exclude='build/' \
-        --exclude='yuanshu-skin/' \
         --exclude='*.trime.yaml' \
+        --exclude='build/' \
         --exclude='sync/' \
         --exclude='*.userdb/' \
         --exclude='*.userdb.txt' \
         --exclude='user.yaml' \
         --exclude='installation.yaml' \
         --exclude='weasel.custom.yaml' \
-        "$REPO_DIR/" "$RIME_DIR/"
+        "$RIME_SRC/" "$RIME_DIR/"
 else
     # 没有 rsync 时只覆盖、不删除
     echo ">>> 未找到 rsync，改用 tar 直接复制（repo 中已删除的文件不会从目标目录移除）"
-    tar -C "$REPO_DIR" -cf - \
-        --exclude='./.git' \
-        --exclude='./.gitignore' \
-        --exclude='./.release-it.json' \
-        --exclude='./deploy.sh' \
-        --exclude='./deploy-yuanshu.py' \
-        --exclude='./LICENSE' \
-        --exclude='*.md' \
-        --exclude='./build' \
-        --exclude='./yuanshu-skin' \
+    tar -C "$RIME_SRC" -cf - \
         --exclude='*.trime.yaml' \
+        --exclude='./build' \
         --exclude='./sync' \
         --exclude='*.userdb' \
         --exclude='*.userdb.txt' \

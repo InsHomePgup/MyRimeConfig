@@ -27,7 +27,7 @@
 
 所有 schema、词典、Lua 脚本、OpenCC 文件全平台通用，各平台前端配置文件互不干扰。
 
-Android 端不走 `deploy.sh` 这套流程：本仓库以 git submodule 的形式接入个人定制版
+Android 端不走 `scripts/deploy.sh` 这套流程：本仓库以 git submodule 的形式接入个人定制版
 [InsHomePgup/ZrmTigerGo](https://github.com/InsHomePgup/ZrmTigerGo)，随 APK 一起编译打包。改了配置后，
 在 ZrmTigerGo 仓库执行 `git submodule update --remote` 并用 `release-it` 发版推 tag，GitHub Actions 会自动出新 APK，
 发布在 [ZrmTigerGo 仓库的 Releases 页面](https://github.com/InsHomePgup/ZrmTigerGo/releases)。仅供个人
@@ -42,7 +42,7 @@ Android 端不走 `deploy.sh` 这套流程：本仓库以 git submodule 的形�
 ```bash
 git clone https://github.com/InsHomePgup/MyRimeConfig.git
 cd MyRimeConfig
-./deploy.sh
+./scripts/deploy.sh
 ```
 
 脚本会自动同步到 `~/Library/Rime/` 并触发重新部署。
@@ -58,12 +58,12 @@ cd MyRimeConfig
 ```bash
 git clone https://github.com/InsHomePgup/MyRimeConfig.git
 cd MyRimeConfig
-./deploy.sh linux-ibus
+./scripts/deploy.sh linux-ibus
 ```
 
 脚本同步到 `~/.config/ibus/rime/` 并执行 `ibus restart`（ibus-rime 启动时会重新部署有变动的文件）。
 
-如果用的是 fcitx5-rime，执行 `./deploy.sh linux-fcitx5`，同步到 `~/.local/share/fcitx5/rime/` 并执行 `fcitx5-remote -r`。
+如果用的是 fcitx5-rime，执行 `./scripts/deploy.sh linux-fcitx5`，同步到 `~/.local/share/fcitx5/rime/` 并执行 `fcitx5-remote -r`。
 不带参数时脚本会自动判断（fcitx5 在运行就用 fcitx5，否则用 ibus）。不确定自己用的是哪个，可以执行：
 
 ```bash
@@ -91,7 +91,7 @@ rm -rf ~/.config/ibus/rime/build && ibus restart
 ```bash
 git clone https://github.com/InsHomePgup/MyRimeConfig.git
 cd MyRimeConfig
-./deploy.sh
+./scripts/deploy.sh
 ```
 
 脚本同步到 `%APPDATA%\Rime\` 并调用 `WeaselDeployer.exe /deploy` 重新部署。Git Bash 没有 rsync，脚本会改用 tar 复制：只覆盖不删除，repo 里删掉的文件要自己到 `%APPDATA%\Rime\` 里清理；找不到小狼毫安装目录时，请右键系统托盘小狼毫图标 → **重新部署**。
@@ -103,8 +103,8 @@ cd MyRimeConfig
 在元书里打开 **WiFi 传输**，记下页面上显示的地址，然后在电脑上运行（电脑和手机要在同一个局域网）：
 
 ```bash
-python3 deploy-yuanshu.py 192.168.x.x            # 地址换成 WiFi 传输页面上显示的
-python3 deploy-yuanshu.py 192.168.x.x --dry-run  # 只看要传哪些文件
+python3 scripts/deploy-yuanshu.py 192.168.x.x            # 地址换成 WiFi 传输页面上显示的
+python3 scripts/deploy-yuanshu.py 192.168.x.x --dry-run  # 只看要传哪些文件
 ```
 
 脚本只用 Python 标准库，macOS、Linux、Windows、WSL 都能跑。它会：
@@ -114,20 +114,20 @@ python3 deploy-yuanshu.py 192.168.x.x --dry-run  # 只看要传哪些文件
 
 传完后在元书里先点**重新部署**，再点**同步**，把电脑学到的词合并进来。也可以手动在 WiFi 传输页面上传文件，效果一样。
 
-**移动端统一键盘皮肤**：`yuanshu-skin/spec.py` 维护统一的键盘布局、配色与尺寸规格：
-- `yuanshu-skin/build.py` 生成 iOS 元书皮肤 `MyRime`：字母键不绑划动、点击区域铺满整个格子、开启边缘按键区域扩展，不容易误触；底行是 `123` / 逗号（上划句号，长按单行弹出包含重复上屏符号 `]` 与反查符号 `` ` `` 的 7 键面板）/ 空格 / 中英 / 回车，Emoji 用系统自带键盘。
-- `yuanshu-skin/build_trime.py` 基于同一套规格生成 Android `ZrmTigerGo` 默认主题 `myrime.trime.yaml`（纯色深浅模式，无液态玻璃，布局与交互和 iOS 元书保持一致）。
+**移动端统一键盘皮肤**：`skins/spec.py` 维护统一的键盘布局、配色与尺寸规格：
+- `skins/build.py` 生成 iOS 元书皮肤 `MyRime`：字母键不绑划动、点击区域铺满整个格子、开启边缘按键区域扩展，不容易误触；底行是 `123` / 逗号（上划句号，长按单行弹出包含重复上屏符号 `]` 与反查符号 `` ` `` 的 7 键面板）/ 空格 / 中英 / 回车，Emoji 用系统自带键盘。
+- `skins/build_trime.py` 基于同一套规格生成 Android `ZrmTigerGo` 默认主题 `rime/myrime.trime.yaml`（纯色深浅模式，无液态玻璃，布局与交互和 iOS 元书保持一致）。
 
 加 `--skin` 会生成元书皮肤并传到手机的 `Skins/MyRime/`，然后在元书的键盘皮肤里选中它：
 
 ```bash
-python3 deploy-yuanshu.py 192.168.x.x --skin
-python3 yuanshu-skin/demo.py   # 在电脑上画预览图到 yuanshu-skin/build/（需要 Pillow）
+python3 scripts/deploy-yuanshu.py 192.168.x.x --skin
+python3 skins/demo.py   # 在电脑上画预览图到 skins/build/（需要 Pillow）
 ```
 
-键盘字体在元书的「键盘字体」里设置，皮肤不带字体。生成结果在 `yuanshu-skin/build/`，不提交；里面的 `MyRime.cskin` 也可以隔空投送到手机导入。目前只做了 iPhone 竖屏，横屏和 iPad 暂时沿用竖屏布局。设计目标、代码结构和元书的坑见 [yuanshu-skin/README.md](yuanshu-skin/README.md)。
+键盘字体在元书的「键盘字体」里设置，皮肤不带字体。生成结果在 `skins/build/`，不提交；里面的 `MyRime.cskin` 也可以隔空投送到手机导入。目前只做了 iPhone 竖屏，横屏和 iPad 暂时沿用竖屏布局。设计目标、代码结构和元书的坑见 [skins/README.md](skins/README.md)。
 
-注意：`deploy-yuanshu.py` 默认通过 WiFi **单向**把电脑上的快照推送到元书；如果需要 iOS 与电脑/安卓之间的全自动双向用户词库同步（通过元书 iCloud 同步目录 + macOS 桥接），请参考 [docs/userdb-sync.md](docs/userdb-sync.md)。
+注意：`scripts/deploy-yuanshu.py` 默认通过 WiFi **单向**把电脑上的快照推送到元书；如果需要 iOS 与电脑/安卓之间的全自动双向用户词库同步（通过元书 iCloud 同步目录 + macOS 桥接），请参考 [docs/userdb-sync.md](docs/userdb-sync.md)。
 
 如果元书使用的是独立共享目录，需确保本仓库依赖的所有 schema、dict、lua、opencc 文件一并导入，不能只单独导入某一个方案文件。
 
@@ -148,10 +148,10 @@ git push
 其他平台同步：
 
 ```bash
-git pull && ./deploy.sh          # macOS / Linux / Windows（Git Bash）
+git pull && ./scripts/deploy.sh          # macOS / Linux / Windows（Git Bash）
 ```
 
-iOS（元书）：运行 `python3 deploy-yuanshu.py <手机地址>`；Android（`ZrmTigerGo`）：更新 submodule 后发版构建 APK。
+iOS（元书）：运行 `python3 scripts/deploy-yuanshu.py <手机地址>`；Android（`ZrmTigerGo`）：更新 submodule 后发版构建 APK。
 
 版本与更新日志使用全局安装的 `release-it`（配置见 `.release-it.json`，日志见 [CHANGELOG.md](CHANGELOG.md)）管理：
 
@@ -177,11 +177,11 @@ sync_dir: "<Google Drive 路径>/RimeSync"
 | macOS | `macos` | `/Users/<用户名>/Library/CloudStorage/GoogleDrive-<邮箱>/我的云端硬盘/RimeSync` |
 | Windows | `windows` | `G:\\我的云端硬盘\\RimeSync`（盘符以 Google Drive 实际挂载的为准） |
 | Android | `android` | `/sdcard/rime/sync`（由 FolderSync 与 Google Drive `RimeSync` 双向同步 `*.userdb.txt`） |
-| iOS | `ios` | 元书指向 iCloud `RimeSync`，由 Mac `rsync` + `launchd` 定时桥接（或用 `deploy-yuanshu.py` 单向推送） |
+| iOS | `ios` | 元书指向 iCloud `RimeSync`，由 Mac `rsync` + `launchd` 定时桥接（或用 `scripts/deploy-yuanshu.py` 单向推送） |
 
 改完后重新部署一次让设置生效。之后：
 
-- `deploy.sh` 在 macOS 和 Windows 上部署后会自动同步一次（只在设置了 `sync_dir` 时）。
+- `scripts/deploy.sh` 在 macOS 和 Windows 上部署后会自动同步一次（只在设置了 `sync_dir` 时）。
 - 手动同步：鼠须管菜单栏 / 小狼毫托盘 → **同步用户数据**；macOS 命令行是 `"/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel" --sync`。
 - 每次同步会导出本机学到的词，并合并其他设备的词。在一台设备上用了一段时间后同步一次，再到另一台设备同步，两边就一致了。
 - 同步时 Rime 也会把配置文件备份到自己的子文件夹，这是正常的；本机删掉的方案文件，备份里不会自动删除，可以手动清理。
@@ -192,24 +192,26 @@ sync_dir: "<Google Drive 路径>/RimeSync"
 
 ```
 MyRimeConfig/
-├── cn_dicts/          # 中文词典
-├── en_dicts/          # 英文词典
-├── docs/              # 文档（词库清单 dict-catalog.md、四平台词库同步方案 userdb-sync.md）
-├── lua/               # Lua 脚本（雾凇 + 虎码 + 连字符英文/双拼反查）
-├── opencc/            # OpenCC 转换文件（含虎码拆分 hu_cf）
-├── default.yaml       # 全局配置（方案列表、快捷键等）
-├── rime.lua           # 虎码 Lua 入口
-├── squirrel.yaml      # macOS 前端配置
-├── weasel.yaml        # Windows 前端配置
-├── yuanshu.yaml       # iOS 元书输入法前端配置
-├── myrime.trime.yaml  # Android ZrmTigerGo 主题（由 yuanshu-skin/build_trime.py 生成）
-├── tiger.schema.yaml          # 虎码单字方案
-├── double_pinyin.schema.yaml  # 自然码双拼方案
-├── double_pinyin_{trad,hk,tw}.schema.yaml  # 自然码双拼的繁体版（继承 double_pinyin，只换 OpenCC 配置）
-├── rime_ice.schema.yaml       # 雾凇拼音词库（自然码双拼与虎码反查的词库来源）
-├── deploy.sh          # 部署脚本（macOS / Linux / Windows Git Bash）
-├── deploy-yuanshu.py  # 部署脚本（iOS 元书，经 WiFi 传输）
-└── yuanshu-skin/      # 移动端皮肤共享规格与生成脚本（iOS 元书 build.py + Android build_trime.py）
+├── rime/                          # Rime 运行时配置（唯一同步源，部署后平铺到各平台 Rime 目录）
+│   ├── cn_dicts/                  # 中文词典
+│   ├── en_dicts/                  # 英文词典
+│   ├── lua/                       # Lua 脚本（雾凇 + 虎码 + 连字符英文/双拼反查）
+│   ├── opencc/                    # OpenCC 转换文件（含虎码拆分 hu_cf）
+│   ├── default.yaml               # 全局配置（方案列表、快捷键等）
+│   ├── rime.lua                   # 虎码 Lua 入口
+│   ├── squirrel.yaml              # macOS 前端配置
+│   ├── weasel.yaml                # Windows 前端配置
+│   ├── yuanshu.yaml               # iOS 元书输入法前端配置
+│   ├── myrime.trime.yaml          # Android ZrmTigerGo 主题（由 skins/build_trime.py 生成）
+│   ├── tiger.schema.yaml          # 虎码单字方案
+│   ├── double_pinyin.schema.yaml  # 自然码双拼方案
+│   ├── double_pinyin_{trad,hk,tw}.schema.yaml  # 自然码双拼的繁体版
+│   └── rime_ice.schema.yaml       # 雾凇拼音词库（自然码双拼与虎码反查的词库来源）
+├── scripts/
+│   ├── deploy.sh                  # 部署脚本（macOS / Linux / Windows Git Bash）
+│   └── deploy-yuanshu.py          # 部署脚本（iOS 元书，经 WiFi 传输）
+├── skins/                         # 移动端皮肤共享规格与生成脚本（iOS 元书 build.py + Android build_trime.py）
+└── docs/                          # 文档（词库清单 dict-catalog.md、四平台词库同步方案 userdb-sync.md）
 ```
 
 ## 常用快捷键
