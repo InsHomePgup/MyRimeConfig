@@ -27,7 +27,7 @@
 
 所有 schema、词典、Lua 脚本、OpenCC 文件全平台通用，各平台前端配置文件互不干扰。
 
-Android 端不走 `scripts/deploy.sh` 这套流程：本仓库以 git submodule 的形式接入个人定制版
+Android 端不走桌面端的 `scripts/deploy.py` / `scripts/deploy.sh` 这套流程：本仓库以 git submodule 的形式接入个人定制版
 [InsHomePgup/ZrmTigerGo](https://github.com/InsHomePgup/ZrmTigerGo)，随 APK 一起编译打包。改了配置后，
 在 ZrmTigerGo 仓库执行 `git submodule update --remote` 并用 `release-it` 发版推 tag，GitHub Actions 会自动出新 APK，
 发布在 [ZrmTigerGo 仓库的 Releases 页面](https://github.com/InsHomePgup/ZrmTigerGo/releases)。仅供个人
@@ -42,10 +42,10 @@ Android 端不走 `scripts/deploy.sh` 这套流程：本仓库以 git submodule 
 ```bash
 git clone https://github.com/InsHomePgup/MyRimeConfig.git
 cd MyRimeConfig
-./scripts/deploy.sh
+python3 scripts/deploy.py      # 或 ./scripts/deploy.sh
 ```
 
-脚本会自动同步到 `~/Library/Rime/` 并触发重新部署。
+支持 `python3 scripts/deploy.py --dry-run` 预览变更。脚本会自动同步到 `~/Library/Rime/` 并触发重新部署。
 
 如未自动部署，点击菜单栏鼠须管图标 → **重新部署**。
 
@@ -58,12 +58,12 @@ cd MyRimeConfig
 ```bash
 git clone https://github.com/InsHomePgup/MyRimeConfig.git
 cd MyRimeConfig
-./scripts/deploy.sh linux-ibus
+python3 scripts/deploy.py linux-ibus   # 或 ./scripts/deploy.sh linux-ibus
 ```
 
 脚本同步到 `~/.config/ibus/rime/` 并执行 `ibus restart`（ibus-rime 启动时会重新部署有变动的文件）。
 
-如果用的是 fcitx5-rime，执行 `./scripts/deploy.sh linux-fcitx5`，同步到 `~/.local/share/fcitx5/rime/` 并执行 `fcitx5-remote -r`。
+如果用的是 fcitx5-rime，执行 `python3 scripts/deploy.py linux-fcitx5`（或 `./scripts/deploy.sh linux-fcitx5`），同步到 `~/.local/share/fcitx5/rime/` 并执行 `fcitx5-remote -r`。
 不带参数时脚本会自动判断（fcitx5 在运行就用 fcitx5，否则用 ibus）。不确定自己用的是哪个，可以执行：
 
 ```bash
@@ -81,20 +81,22 @@ rm -rf ~/.config/ibus/rime/build && ibus restart
 **前置条件**（新装的 Windows 先准备好）：
 
 - [小狼毫](https://rime.im/download/)
-- [Git for Windows](https://git-scm.com/download/win)（或 `winget install Git.Git`），自带 Git Bash，部署脚本在 Git Bash 里运行
+- Python 3（用 `scripts/deploy.py`，PowerShell / CMD 直接跑，无需 Git Bash）或 [Git for Windows](https://git-scm.com/download/win)（在 Git Bash 里跑 `scripts/deploy.sh`）
 - 字体：`weasel.yaml` 用的是 Maple Mono（英文）+ MiSans（中文），没装会退回其他字体，但不影响部署。
   - Maple Mono：从 [GitHub Releases](https://github.com/subframe7536/maple-font/releases) 下载安装（开源 OFL）
   - MiSans：从 [小米官网](https://hyperos.mi.com/font) 下载安装
 
-**部署**：在 Git Bash 中执行：
+**部署**：在 PowerShell / CMD 中执行：
 
-```bash
+```powershell
 git clone https://github.com/InsHomePgup/MyRimeConfig.git
 cd MyRimeConfig
-./scripts/deploy.sh
+python scripts/deploy.py           # 支持 --dry-run 预览变更
 ```
 
-脚本同步到 `%APPDATA%\Rime\` 并调用 `WeaselDeployer.exe /deploy` 重新部署。Git Bash 没有 rsync，脚本会改用 tar 复制：只覆盖不删除，repo 里删掉的文件要自己到 `%APPDATA%\Rime\` 里清理；找不到小狼毫安装目录时，请右键系统托盘小狼毫图标 → **重新部署**。
+或使用 Git Bash 执行 `./scripts/deploy.sh`（Git Bash 没有 rsync 时会改用 tar 复制，只覆盖不删除旧文件）。
+
+`scripts/deploy.py` 会将配置同步到 `%APPDATA%\Rime\`（同时清理仓库已删除的旧文件），并调用 `WeaselDeployer.exe /deploy` 重新部署；找不到小狼毫安装目录时，请右键系统托盘小狼毫图标 → **重新部署**。
 
 部署是否成功看 `%TEMP%\rime.weasel\` 下的日志，出现 `finished updating schemas: N success, 0 failure` 即可。
 
@@ -148,7 +150,7 @@ git push
 其他平台同步：
 
 ```bash
-git pull && ./scripts/deploy.sh          # macOS / Linux / Windows（Git Bash）
+git pull && python3 scripts/deploy.py    # macOS / Linux / Windows / WSL（或 ./scripts/deploy.sh）
 ```
 
 iOS（元书）：运行 `python3 scripts/deploy-yuanshu.py <手机地址>`；Android（`ZrmTigerGo`）：更新 submodule 后发版构建 APK。
@@ -181,7 +183,7 @@ sync_dir: "<Google Drive 路径>/RimeSync"
 
 改完后重新部署一次让设置生效。之后：
 
-- `scripts/deploy.sh` 在 macOS 和 Windows 上部署后会自动同步一次（只在设置了 `sync_dir` 时）。
+- `scripts/deploy.py` / `scripts/deploy.sh` 在 macOS 和 Windows 上部署后会自动同步一次（只在设置了 `sync_dir` 时）。
 - 手动同步：鼠须管菜单栏 / 小狼毫托盘 → **同步用户数据**；macOS 命令行是 `"/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel" --sync`。
 - 每次同步会导出本机学到的词，并合并其他设备的词。在一台设备上用了一段时间后同步一次，再到另一台设备同步，两边就一致了。
 - 同步时 Rime 也会把配置文件备份到自己的子文件夹，这是正常的；本机删掉的方案文件，备份里不会自动删除，可以手动清理。
@@ -208,6 +210,7 @@ MyRimeConfig/
 │   ├── double_pinyin_{trad,hk,tw}.schema.yaml  # 自然码双拼的繁体版
 │   └── rime_ice.schema.yaml       # 雾凇拼音词库（自然码双拼与虎码反查的词库来源）
 ├── scripts/
+│   ├── deploy.py                  # 全平台桌面端部署脚本（Python 标准库，macOS / Linux / Windows / WSL）
 │   ├── deploy.sh                  # 部署脚本（macOS / Linux / Windows Git Bash）
 │   └── deploy-yuanshu.py          # 部署脚本（iOS 元书，经 WiFi 传输）
 ├── skins/                         # 移动端皮肤共享规格与生成脚本（iOS 元书 build.py + Android build_trime.py）
