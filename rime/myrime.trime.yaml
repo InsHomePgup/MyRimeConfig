@@ -29,10 +29,10 @@ style:
   label_text_size: 20
   keyboard_height: 224
   keyboard_height_land: 184
-  popup_width: 40
-  popup_height: 48
-  popup_key_height: 48
-  popup_bottom_margin: 12
+  popup_width: 44
+  popup_height: 44
+  popup_key_height: 44
+  popup_bottom_margin: 62
   popup_text_size: 20
   reset_ascii_mode_on_focus_change: false
   round_corner: 8
