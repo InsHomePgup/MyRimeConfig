@@ -55,6 +55,7 @@ engine:
     - recognizer
     - key_binder
     - lua_processor@*hyphen_processor
+    - lua_processor@*digit_punct_processor  # 数字后 : / . 自动半角（兼容旧版 librime 与小键盘）
     - speller
     - punctuator
     - selector
@@ -197,7 +198,8 @@ traditionalize:
 #   symbols    Rime 的预设配置是以 '/' 前缀开头输出一系列字符，自定义的 symbols_caps_v.yaml 修改成了 'V' 开头。
 # 以及新版 digit_separators 相关的属性
 punctuator:
-  __include: default:/punctuator               # 从 default.yaml 导入 punctuator 的所有配置，为了引用 digit_separators 等属性
+  __include: default:/punctuator               # 从 default.yaml 导入 punctuator 的所有配置
+  digit_separators: ""                         # 关闭数字后标点候选框，改由 digit_punct_processor 直接上屏
   full_shape:
     __include: default:/punctuator/full_shape  # 从 default.yaml 导入配置
   half_shape:

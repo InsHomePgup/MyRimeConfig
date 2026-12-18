@@ -59,6 +59,7 @@ engine:
     - recognizer
     - key_binder
     - lua_processor@hyphen_processor #连字符英文串（form-item 等）
+    - lua_processor@digit_punct_processor #数字后 : / . 直接上屏半角
     - speller
     - punctuator
     # - lua_processor@exe_processor #exe启动器
@@ -112,11 +113,11 @@ engine:
 
 speller:
   auto_clear: none # 4种选择， none|manual|auto|max_length 不清屏|空码按下一键确认清屏|空码自动清|达到最长码时后码顶上清屏；超过4码要继续打英文，所以不清屏
-  auto_select: true
+  auto_select: false
   # max_code_length: 4 # 4码顶屏，关掉以便超过4码继续打英文
-  alphabet: "[;'zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA]" # 大写字母用于直接打英文
+  alphabet: "['zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA]" # 大写字母用于直接打英文
   # initials: "abcdefghijklmnopqrstuvwxyz;'"
-  auto_select_pattern: ^;\w+ #自动上屏规则  对 [;] 引导的编码实行候选唯一自动上屏
+  # auto_select_pattern: ^;\w+ #自动上屏规则  对 [;] 引导的编码实行候选唯一自动上屏
   # 若要添加四码上屏功能，在  ^;\w+ 后面 加上  |^\w{4}$  即可
 
 menu:
@@ -299,3 +300,6 @@ chaifen:
 
 punctuator:
   import_preset: symbols
+  digit_separators: ""
+  half_shape:
+    __include: default:/punctuator/half_shape
