@@ -56,6 +56,7 @@ engine:
     - key_binder
     - lua_processor@*hyphen_processor
     - lua_processor@*digit_punct_processor  # 数字后 : / . 自动半角（兼容旧版 librime 与小键盘）
+    - lua_processor@*trad_commit_processor   # 繁体方案候选保持简体、上屏时转繁体
     - speller
     - punctuator
     - selector
@@ -88,9 +89,8 @@ engine:
   filters:
     - reverse_lookup_filter@radical_reverse_lookup  # 部件拆字滤镜
     - lua_filter@*autocap_filter                    # 英文自动大写
-    - lua_filter@*pin_cand_filter                   # 置顶候选项（顺序要求：置顶候选项 > Emoji > 简繁切换）
+    - lua_filter@*pin_cand_filter                   # 置顶候选项（顺序要求：置顶候选项 > Emoji）
     - simplifier@emoji                              # Emoji
-    - simplifier@traditionalize                     # 简繁切换
     - lua_filter@*search@radical_pinyin             # 部件拆字辅码
     - uniquifier                                    # 去重
 
@@ -183,7 +183,7 @@ emoji:
   inherit_comment: false     # 在反查中，emoji 的 comment 显示为空
 
 
-# 简繁切换
+# 简繁切换（由 trad_commit_processor 读取，在繁体方案上屏时转换，候选保持简体）
 traditionalize:
   option_name: traditionalization  # 对应 switches 中的 name；本方案里恒为关，繁体方案里恒为开
   opencc_config: s2t.json          # 繁体方案各自覆盖：s2t.json 通用 | s2hk.json 港澳 | s2twp.json 台湾（含用词）
