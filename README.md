@@ -193,7 +193,9 @@ sync_dir: "<Google Drive 路径>/RimeSync"
 
 ## 词库
 
-当前各层词库的条目数、体积、权重与各方案的接线关系，见 [docs/dict-inventory.md](docs/dict-inventory.md)；后续优化路线与验收门见 [docs/dict-optimization-plan.md](docs/dict-optimization-plan.md)。
+当前各层词库的条目数、体积、权重与各方案的接线关系，见 [docs/dict-inventory.md](docs/dict-inventory.md)；优化方案与实施结果见 [docs/dict-optimization-plan.md](docs/dict-optimization-plan.md)。
+
+`ext`/`tencent` 的权重由 `scripts/reweight_tail.py` 按词长生成（3 字 9 / 4 字 5 / ≥5 字 1），≥9 字长词放在 `rime/optional/long-terms.dict.yaml` 且默认不挂载：需要时 `python3 scripts/deploy.py --long-terms`，移动端精简部署用 `--minimal`。改完词库跑 `python3 scripts/validate_dicts.py`。
 
 ## 目录结构
 
@@ -215,9 +217,17 @@ MyRimeConfig/
 │   ├── double_pinyin_{trad,hk,tw}.schema.yaml  # 自然码双拼的繁体版
 │   └── rime_ice.schema.yaml       # 雾凇全拼方案（同时作为自然码双拼与虎码反查的词库来源）
 ├── scripts/
-│   ├── deploy.py                  # 全平台桌面端部署脚本（Python 标准库，macOS / Linux / Windows / WSL）
+│   ├── deploy.py                  # 全平台桌面端部署脚本（--long-terms 挂载长词库 / --minimal 跳过 optional/）
 │   ├── deploy.sh                  # 部署脚本（macOS / Linux / Windows Git Bash）
-│   └── deploy-yuanshu.py          # 部署脚本（iOS 元书，经 WiFi 传输）
+│   ├── deploy-yuanshu.py          # 部署脚本（iOS 元书，经 WiFi 传输）
+│   ├── dictlib.py                 # 词库脚本共用工具（8105 字表、自然码编码、词典解析）
+│   ├── dict_report.py             # 词库现状报告
+│   ├── probe_rank.py              # 候选排序探针（改动前后 top-5 对比）
+│   ├── reweight_tail.py           # 长尾词库按词长重权（9/5/1）
+│   ├── split_long_terms.py        # 拆分 ≥9 字长词到 optional/
+│   ├── gen_cn_en.py               # 生成中英混输词库编码
+│   ├── user_vocab_candidates.py   # 用户词库回灌候选清单
+│   └── validate_dicts.py          # 词库结构与不变量校验
 ├── skins/                         # 移动端皮肤共享规格与生成脚本（iOS 元书 build.py + Android build_trime.py）
 └── docs/                          # 文档（词库现状 dict-inventory.md、优化路线 dict-optimization-plan.md、外部词库候选 dict-catalog.md、四平台词库同步方案 userdb-sync.md）
 ```
