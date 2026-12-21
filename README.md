@@ -108,6 +108,7 @@ python scripts/deploy.py           # 支持 --dry-run 预览变更
 ```bash
 python3 scripts/deploy-yuanshu.py 192.168.x.x            # 地址换成 WiFi 传输页面上显示的
 python3 scripts/deploy-yuanshu.py 192.168.x.x --dry-run  # 只看要传哪些文件
+python3 scripts/deploy-yuanshu.py 192.168.x.x --prune    # 顺带删掉已从仓库移除的文件（如废弃词库）
 ```
 
 脚本只用 Python 标准库，macOS、Linux、Windows、WSL 都能跑。它会：

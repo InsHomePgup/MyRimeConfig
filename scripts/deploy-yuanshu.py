@@ -68,11 +68,16 @@ class FileBrowser:
                                       urllib.parse.quote(path), query)
 
     def list_dir(self, path):
-        """返回 {相对路径: 大小}，子目录的值为 None。目录不存在返回 None。"""
+        """返回 {相对路径: 大小}，子目录的值为 None。目录不存在返回 None。
+
+        这台元书的 File Browser 对不存在的路径返回 500（空响应体）而不是 404：
+        实测 `/api/resources/RimeUserData/zzz_nope/` 与新增的 `optional/` 都是 500，
+        所以两种状态码都按「目录缺失」处理；真正出错会在随后的上传阶段暴露。
+        """
         try:
             data = self._open("GET", self._url("resources", path + "/" if path else ""))
         except urllib.error.HTTPError as e:
-            if e.code == 404:
+            if e.code in (404, 500):
                 return None
             raise
         out = {}
@@ -97,6 +102,9 @@ class FileBrowser:
     def write(self, path, data, root=REMOTE_ROOT):
         self._open("POST", self._url("resources", path, "?override=true", root), data)
 
+    def delete(self, path, root=REMOTE_ROOT):
+        self._open("DELETE", self._url("resources", path, "", root))
+
 
 def tracked_files():
     out = subprocess.check_output(["git", "-C", RIME_DIR, "ls-files", "-z"])
@@ -107,7 +115,18 @@ def tracked_files():
     return files
 
 
-def sync_config(fb, dry_run):
+def removed_files():
+    """仓库历史里出现过、但当前已被删除的路径（用于判断手机上哪些文件已过期）。"""
+    out = subprocess.check_output(
+        ["git", "-C", RIME_DIR, "log", "--diff-filter=D", "--name-only",
+         "--pretty=format:", "-z", "--", "."])
+    # git 输出的是仓库根相对路径（rime/...），这里统一成 rime/ 下的相对路径
+    return {p[len("rime/"):] for p in out.decode("utf-8").split("\0")
+            if p.startswith("rime/")}
+
+
+def sync_config(fb, dry_run, prune=False):
+    """上传有变化的配置；prune 时删掉手机上的、已从仓库删除的文件。"""
     print(">>> 比对配置文件...")
     files = tracked_files()
     remote = {}
@@ -128,9 +147,11 @@ def sync_config(fb, dry_run):
                 changed.append(f)
 
     tracked = set(files)
-    subdirs = {f.split("/")[0] for f in files if "/" in f}
-    extra = sorted(p for p, size in remote.items()
-                   if size is not None and p not in tracked and p.split("/")[0] in subdirs)
+    # 只清理「仓库里确实删过」的路径：手机上 Rime 自己生成的 installation.yaml、user.yaml、
+    # recipe.yaml 等从未进过仓库，绝不能被当成多余文件删掉。
+    removed = removed_files() - tracked
+    stale = sorted(p for p, size in remote.items()
+                   if size is not None and p in removed)
 
     if not changed:
         print(">>> 配置已是最新")
@@ -141,10 +162,18 @@ def sync_config(fb, dry_run):
             with open(os.path.join(RIME_DIR, f), "rb") as fh:
                 fb.write(f, fh.read())
             print("    已上传 %s" % f)
-    if extra:
-        print(">>> 手机上有仓库里没有的文件（未删除，需要的话在 WiFi 传输页面手动删）:")
-        for p in extra:
-            print("    %s" % p)
+    if stale:
+        if prune:
+            for p in stale:
+                if dry_run:
+                    print("    [dry-run] 将删除 %s" % p)
+                else:
+                    fb.delete(p)
+                    print("    已删除 %s" % p)
+        else:
+            print(">>> 手机上有仓库里已移除的文件（加 --prune 删除，或在 WiFi 传输页面手动删）:")
+            for p in stale:
+                print("    %s" % p)
     return len(changed)
 
 
@@ -310,6 +339,8 @@ def main():
     ap.add_argument("--no-userdb", action="store_true", help="只同步配置，不传用户词库")
     ap.add_argument("--sync-dir", help="用户词库同步目录（默认读本机 installation.yaml 的 sync_dir）")
     ap.add_argument("--skin", action="store_true", help="同时生成并上传键盘皮肤（skins/）")
+    ap.add_argument("--prune", action="store_true",
+                    help="删除手机上已从仓库移除的文件（只删 .yaml/.lua/.txt/.json/.db，不动目录与用户词库）")
     args = ap.parse_args()
     if not args.host:
         ap.error("请提供元书 WiFi 传输地址，或设置环境变量 YUANSHU_HOST")
@@ -321,7 +352,7 @@ def main():
         sys.exit("!!! 连不上 %s：%s\n    确认手机和电脑在同一网络，且元书的 WiFi 传输页面开着" % (args.host, e))
 
     print(">>> 目标: %s/%s" % (fb.base, REMOTE_ROOT))
-    changed = sync_config(fb, args.dry_run)
+    changed = sync_config(fb, args.dry_run, prune=args.prune)
     uploaded = 0 if args.no_userdb else sync_userdb(fb, args.sync_dir, args.dry_run)
     skin = sync_skin(fb, args.dry_run) if args.skin else 0
 
