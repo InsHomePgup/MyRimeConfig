@@ -191,6 +191,10 @@ sync_dir: "<Google Drive 路径>/RimeSync"
 
 ---
 
+## 词库
+
+当前各层词库的条目数、体积、权重与各方案的接线关系，见 [docs/dict-inventory.md](docs/dict-inventory.md)；后续优化路线与验收门见 [docs/dict-optimization-plan.md](docs/dict-optimization-plan.md)。
+
 ## 目录结构
 
 ```
@@ -215,7 +219,7 @@ MyRimeConfig/
 │   ├── deploy.sh                  # 部署脚本（macOS / Linux / Windows Git Bash）
 │   └── deploy-yuanshu.py          # 部署脚本（iOS 元书，经 WiFi 传输）
 ├── skins/                         # 移动端皮肤共享规格与生成脚本（iOS 元书 build.py + Android build_trime.py）
-└── docs/                          # 文档（词库清单 dict-catalog.md、四平台词库同步方案 userdb-sync.md）
+└── docs/                          # 文档（词库现状 dict-inventory.md、优化路线 dict-optimization-plan.md、外部词库候选 dict-catalog.md、四平台词库同步方案 userdb-sync.md）
 ```
 
 ## 常用快捷键

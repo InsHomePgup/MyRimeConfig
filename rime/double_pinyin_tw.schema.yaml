@@ -17,6 +17,7 @@ schema:
   dependencies:
     - double_pinyin   # 共用 double_pinyin 的 prism
     - melt_eng
+    - en_full         # 全量英文词海（仅精确匹配），engine 继承自 double_pinyin
     - radical_pinyin
 
 __patch:

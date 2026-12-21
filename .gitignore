@@ -12,6 +12,9 @@ sync/
 # Rime 编译产物
 build/
 
+# 本地生成的词库分析/候选清单（P3 回灌用，不入库）
+data/
+
 # release-it / Node
 node_modules/
 

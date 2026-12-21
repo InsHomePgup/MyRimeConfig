@@ -11,6 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 架构
 
+- 词库的分层、条目数、权重与各方案接线见 `docs/dict-inventory.md`；优化路线与验收门见 `docs/dict-optimization-plan.md`；外部候选词库见 `docs/dict-catalog.md`。改词库后两处表格要同步。
 - 所有 Rime 运行时配置文件都放在 `rime/` 目录下（如 `rime/default.yaml`、`rime/double_pinyin.schema.yaml`、`rime/rime.lua`、`rime/cn_dicts/`、`rime/lua/`、`rime/opencc/` 等），部署脚本会将其内容平铺同步到各平台 Rime 配置目录。
 - `default.yaml` 的 `schema_list` 依次启用 `double_pinyin`（自然码双拼，即雾凇方案，主力，排第一所以是默认方案）、`tiger`（虎码单字，偶尔用）、`rime_ice`（雾凇全拼）和双拼的三个繁体版 `double_pinyin_trad` / `_hk` / `_tw`。其余 schema 都是被借用的依赖，不直接出现在方案列表里。
 - 繁体版用 `__include: double_pinyin.schema:/` 整份继承，只 `__patch` 掉 `traditionalize/opencc_config`（s2t / s2hk / s2twp）和简繁开关的 `reset`。`schema:` 段必须原样写在文件里，部署时读原始文件找 `schema_id`，不展开 `__include`。简繁开关在 `double_pinyin` 里隐藏且 `reset: 0`，这样从繁体方案切回来时会恢复简体。

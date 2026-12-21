@@ -2,6 +2,8 @@
 
 这里列出可以导入本配置的公开词库，供挑选。**在要导入的条目前打 `[x]`**，然后让 Claude 按勾选结果下载、转换、挂进 `rime/rime_ice.dict.yaml`。
 
+> 本文件只记录**外部候选**词库的取舍；仓库里实际在用的词库分层与规模见 [dict-inventory.md](dict-inventory.md)。
+
 数据抓取于 2026-11-11。搜狗每个分类只列下载量前 10（细分类前 10），完整列表点链接看：`https://pinyin.sogou.com/dict/cate/index/<分类号>`，单个词库详情：`https://pinyin.sogou.com/dict/detail/index/<编号>`。
 
 ## 当前架构（2026-12 方案 A 升级后）
@@ -12,7 +14,7 @@
   - 既有垂类：`invest`、`c_finance`、`c_stock`
 - **英文双层架构（约 32 万唯一词，6.2 MB）**：
   - **Tier 1 热词补全层 `melt_eng`**：`en_ext`（含补充的 400+ AI/开发/外设/户外/消费品牌）+ `en`（4.6 万高频词，全部附带 `wordfreq` 真实词频权重，开启前缀补全）。
-  - **Tier 2 冷词精确层 `en_full`**：27.3 万纯英文字词（与 Tier 1 大小写不敏感零重叠），独立 `en_full.schema.yaml` 仅 3 条大小写派生规则且 `enable_completion: false`，仅做精确查表、零卡顿。`double_pinyin` 与 `tiger`（无前缀英文）共用 `melt_eng` + `en_full`。
+  - **Tier 2 冷词精确层 `en_full`**：27.3 万纯英文字词（与 Tier 1 大小写不敏感零重叠），独立 `en_full.schema.yaml` 仅 3 条大小写派生规则且 `enable_completion: false`，仅做精确查表、零卡顿。`double_pinyin`（含 `_trad` / `_hk` / `_tw`）、`rime_ice` 与 `tiger`（无前缀英文）共用 `melt_eng` + `en_full`；四者的 `schema/dependencies` 都必须列出 `en_full`。分层细节见 [dict-inventory.md](dict-inventory.md)。
 - **中英混输**：`en_dicts/cn_en_double_pinyin.txt` 已扩充 200 条开发/外设/户外/日常中英混输词。
 
 ## TODO：语法模型（`wanxiang-lts-zh-hans.gram`）

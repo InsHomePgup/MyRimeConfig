@@ -3,7 +3,7 @@
 #
 # ------- 英文热词主词库（Tier 1，开启前缀补全）-------
 # 保留原 rime-ice en.dict.yaml 精选大小写，并用 wordfreq 扩充至 ~45k 高频词且全部赋予真实词频权重。
-# 完整英文词海（~220k 仅精确匹配）见 en_dicts/en_full.dict.yaml。
+# 完整英文词海（273,756 条，仅精确匹配）见 en_dicts/en_full.dict.yaml。
 ---
 name: en
 version: "2026-12-21"
