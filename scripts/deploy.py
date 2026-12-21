@@ -125,12 +125,17 @@ def _same_file(src_path, dst_path):
     return filecmp.cmp(src_path, dst_path, shallow=False)
 
 
-def _collect_source(src_dir):
+def _is_excluded_rel(rel, excludes):
+    return any(fnmatch.fnmatch(rel.as_posix(), pat) for pat in excludes)
+
+
+def _collect_source(src_dir, excludes=()):
     src_files = {}
     src_dirs = set()
     for root, dirnames, filenames in os.walk(src_dir):
         dirnames[:] = sorted(d for d in dirnames if not is_protected_dir(d))
         rel_root = Path(root).relative_to(src_dir)
+        dirnames[:] = [d for d in dirnames if not _is_excluded_rel(rel_root / d, excludes)]
         if rel_root != Path("."):
             src_dirs.add(rel_root)
         for name in sorted(filenames):
@@ -150,9 +155,9 @@ def _apply_copy(src_path, dst_path):
     shutil.copy2(src_path, dst_path)
 
 
-def sync_files(src_dir, dst_dir, dry_run=False):
+def sync_files(src_dir, dst_dir, dry_run=False, excludes=()):
     """将 src_dir 同步到 dst_dir，排除并保留用户数据及平台特有文件。"""
-    src_files, src_dirs = _collect_source(src_dir)
+    src_files, src_dirs = _collect_source(src_dir, excludes)
     added = []
     updated = []
     unchanged = 0
@@ -180,6 +185,7 @@ def sync_files(src_dir, dst_dir, dry_run=False):
         for root, dirnames, filenames in os.walk(dst_dir, topdown=True):
             dirnames[:] = sorted(d for d in dirnames if not is_protected_dir(d))
             rel_root = Path(root).relative_to(dst_dir)
+            dirnames[:] = [d for d in dirnames if not _is_excluded_rel(rel_root / d, excludes)]
             if rel_root != Path("."):
                 visited_dirs.append((rel_root, Path(root)))
             for name in sorted(filenames):
@@ -208,6 +214,36 @@ def sync_files(src_dir, dst_dir, dry_run=False):
     for rel in deleted:
         print(f"    {prefix}- {rel.as_posix()}")
     print(f">>> {prefix}同步统计: 新增 {len(added)}，更新 {len(updated)}，删除 {len(deleted)}，未变 {unchanged}")
+
+
+LONG_TERMS_LINE = "  - optional/long-terms"
+
+
+def set_long_terms(rime_dir, enabled):
+    """在部署目录的 rime_ice.dict.yaml 里挂载/取消挂载可选长词库。"""
+    path = rime_dir / "rime_ice.dict.yaml"
+    if not path.is_file():
+        print(">>> 未找到 rime_ice.dict.yaml，跳过长词库挂载")
+        return
+    text = path.read_text(encoding="utf-8")
+    mounted = "\n" + LONG_TERMS_LINE
+    commented = "\n  # " + LONG_TERMS_LINE.strip()
+    if enabled:
+        if mounted in text:
+            print(">>> 长词库已挂载")
+            return
+        if commented in text:
+            path.write_text(text.replace(commented, mounted, 1), encoding="utf-8")
+            print(">>> 已挂载 optional/long-terms")
+        else:
+            print(">>> !!! rime_ice.dict.yaml 里找不到 `# - optional/long-terms`，请手动挂载")
+    else:
+        if commented in text:
+            print(">>> 长词库未挂载")
+            return
+        if mounted in text:
+            path.write_text(text.replace(mounted, commented, 1), encoding="utf-8")
+            print(">>> 已取消挂载 optional/long-terms")
 
 
 def has_sync_dir(rime_dir):
@@ -309,6 +345,8 @@ def main():
     )
     parser.add_argument("--dry-run", action="store_true", help="仅预览文件变更，不写入也不触发部署")
     parser.add_argument("--no-reload", action="store_true", help="仅同步文件，不触发重新部署与词库同步")
+    parser.add_argument("--long-terms", action="store_true", help="在目标目录挂载可选长词库 optional/long-terms")
+    parser.add_argument("--minimal", action="store_true", help="不部署 optional/ 目录（长词库等可选词库）")
     parser.add_argument("--no-sync", action="store_true", help="重新部署后跳过用户词库同步")
     args = parser.parse_args()
 
@@ -323,12 +361,14 @@ def main():
     print(f">>> 部署平台: {plat}")
     print(f">>> 目标目录: {rime_dir}")
 
-    sync_files(RIME_SRC, rime_dir, dry_run=args.dry_run)
+    excludes = ("optional", "optional/*") if args.minimal else ()
+    sync_files(RIME_SRC, rime_dir, dry_run=args.dry_run, excludes=excludes)
     if args.dry_run:
         print(">>> [dry-run] 完成（未修改任何文件，也未触发重新部署）")
         return
 
     print(">>> 文件同步完成")
+    set_long_terms(rime_dir, enabled=args.long_terms and not args.minimal)
     if not args.no_reload:
         trigger_deploy(plat, rime_dir, no_sync=args.no_sync)
     print(">>> 完成！")

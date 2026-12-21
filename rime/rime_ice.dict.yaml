@@ -16,6 +16,10 @@ import_tables:
   - cn_dicts/tencent  # 腾讯词向量（大词库，部署时间较长）
   - cn_dicts/others   # 一些杂项
 
+  # 长词库（>=9 字：机构全称、法律条文标题等），默认不挂载。
+  # 需要时用 `python3 scripts/deploy.py --long-terms`，或取消下一行注释后重新部署。
+  # - optional/long-terms
+
   # 建议把扩展词库放到下面，有重复词条时，最上面的权重生效
   # - mydict1           # 挂载配置目录下的 mydict1.dict.yaml 词库文件
   # - cn_dicts/mydict2  # 挂载 cn_dicts 目录里的 mydict2.dict.yaml 词库文件

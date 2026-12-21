@@ -1,0 +1,261 @@
+# 探针码集：scripts/probe_rank.py --gen 生成，勿手改
+# 码	类别
+gan shang qu	random-base
+jue ce shu suan fa	random-base
+zi ji lv	random-base
+bu ru shi zhi shen ye	random-base
+yu xi tan	random-base
+di yi bai ba shi er	random-base
+nei bu wei xie	random-base
+hua feng dan	random-base
+jiao xue su cai	random-base
+zhi he yuan bao	random-base
+zi yuan chong zu	random-base
+ke qi	random-base
+chang yang yu	random-base
+si ge jian chi	random-base
+shi jie fa xue jia xie hui	random-base
+sang dui	random-base
+yi ge hang ye	random-base
+zuo bu chu	random-base
+qi wei zhao yi mou	random-base
+cai gou jing li	random-base
+yi shu ti cao	random-base
+hua liu rou pian	random-base
+hu tou jin su ying	random-base
+qi dong juan	random-base
+nan fan	random-base
+zhao xiao hui	random-base
+bu he wo men	random-base
+xi ran she bei	random-base
+xiao ruan	random-base
+yu ba mu tian zhong	random-base
+zuo ci tu	random-base
+bang shui	random-base
+an quan biao shi fu	random-base
+yue kan yue ke ai	random-base
+jing fei jin zhang	random-base
+zui wan qiang	random-base
+dong ao meng	random-base
+lian he kai fa	random-base
+mou zhong wu	random-base
+shuang bao mo gu guan tou	random-base
+fen ban cong ju shu	random-base
+kai qie	random-base
+wang shang gong bu	random-base
+nuo ya fang zhou	random-base
+ren di	random-base
+zhao tuo	random-base
+ze ke neng	random-base
+yang zi hua	random-base
+an ling jun	random-base
+lve xiu	random-base
+fei chang kai xin xiu	random-base
+da lan zi	random-base
+wu bu ru lao pu	random-base
+jing qian ping ke li	random-base
+la ge	random-base
+gao zi biao biao	random-base
+yao wu dai xie dong li xue	random-base
+zhe yi zhen	random-base
+ya er xia niu	random-base
+duan wu jie hao	random-base
+ce shen shang xia sui you yu	random-base
+cha lu er	random-base
+mo wei wu ren qi yi wu	random-base
+kong qi zhi liang jing hua qu	random-base
+xing cheng chang	random-base
+shen chao chu	random-base
+a si mi xing	random-base
+shen pan shi	random-base
+jin yuan qiao dong	random-base
+kai jin qu	random-base
+shi qi hao	random-base
+kai zhi	random-base
+chu ke qi hai	random-base
+gen gu	random-base
+yuan tian fang xiong	random-base
+qiu niao	random-base
+yi shi wang lei	random-base
+fei qi lai le	random-base
+fang shi gu	random-base
+kang ju xiao qu	random-base
+xia kan	random-base
+xia jia le	random-base
+nei cun pin lv	random-base
+duo de fen	random-base
+ban jia ai ge	random-base
+sheng huo shi bao	random-base
+bei chu fa	random-base
+chang jiao da qiao xing chong	random-base
+shi nei she bei	random-base
+zhang li yi	random-base
+fu zong si ling	random-base
+jian xing	random-base
+wang ji xie yi di zhi	random-base
+tong ming tou liang	random-base
+qiu xiao hua	random-base
+xi yi zong he	random-base
+bu ai guo	random-base
+hao duo ren wu	random-base
+yuan qin jin lin	random-base
+zhu xiao zhang hao	random-base
+bian yu jing	random-base
+feng tai bei lu dong	random-base
+yi bai si shi qi liang	random-base
+wu ge yue	random-base
+gua la po xie jia cao	random-base
+bei hua hang tian	random-base
+bian shuo bian da	random-base
+bian de huang hua	random-base
+yi chuan xing ji bing	random-base
+dian nao shu	random-base
+li jing tian xia da jiu dian	random-base
+duo zhe wo	random-base
+qian bao xian gang xia bu	random-base
+sa la wei ya	random-base
+pa jin sen	random-base
+shuo ge hua er	random-base
+fan yi hao de	random-base
+fu lu san	random-base
+wei qu ci wai geng he qiu	random-base
+sheng de bi	random-base
+yu jia zai	selfbuilt
+xi wan ji	selfbuilt
+zhong xing che	selfbuilt
+leng tou	selfbuilt
+shuang ban	selfbuilt
+er tong suo	selfbuilt
+rong wei	selfbuilt
+yang wang	selfbuilt
+cai ji ka	selfbuilt
+jia man	selfbuilt
+xi shu	selfbuilt
+ru jia	selfbuilt
+chao chong	selfbuilt
+jiao fu	selfbuilt
+zuo yi tong feng	selfbuilt
+deng che	selfbuilt
+ruan bao	selfbuilt
+ge zha	selfbuilt
+wan ba	selfbuilt
+jian guang jing	selfbuilt
+la qu qing qiu	selfbuilt
+ni xiang gong cheng	selfbuilt
+mai fu xun	selfbuilt
+fang hua tie	selfbuilt
+gan huo man man	selfbuilt
+shan mo shi	selfbuilt
+ma lan shi	selfbuilt
+zai bao	selfbuilt
+ju jue fu wu	selfbuilt
+pai li de	selfbuilt
+ou la	selfbuilt
+ai bi ying	selfbuilt
+shu cang	selfbuilt
+hua shuo	selfbuilt
+da dian	selfbuilt
+zhua rong yi	selfbuilt
+ji jia su	selfbuilt
+jiao se yi	selfbuilt
+zhi jie	selfbuilt
+lan ping ka fei	selfbuilt
+huang niu	selfbuilt
+yong ci tong bu	selfbuilt
+dong tai gui hua	selfbuilt
+wu mian	selfbuilt
+dun gan li	selfbuilt
+hong hei shu	selfbuilt
+xing ge	selfbuilt
+shi shi shu cang	selfbuilt
+bai bi	selfbuilt
+tong zhou	selfbuilt
+tai wen	selfbuilt
+hui tui	selfbuilt
+song tuo	selfbuilt
+ding pei	selfbuilt
+zhou ju	selfbuilt
+dian chi	selfbuilt
+chong rong liang	selfbuilt
+ka fei ji	selfbuilt
+fang shai	selfbuilt
+fu che jia	selfbuilt
+wei ji yuan	shadowed
+zhuang le ge	shadowed
+zhi ji yu	shadowed
+heng gang jie dao	shadowed
+bao xian zhong	shadowed
+jian rong xing hao	shadowed
+shang fang cun	shadowed
+guo yue hua	shadowed
+shi jian qu	shadowed
+ying cong yun ji	shadowed
+ping gu qi	shadowed
+wen bu wen	shadowed
+bei li mian	shadowed
+yin wei hong	shadowed
+chen han sheng	shadowed
+ling xiao lu	shadowed
+lu mu zhen	shadowed
+sha wo cun	shadowed
+zhong zhuang cun	shadowed
+jiao yu xin	shadowed
+shi ji jia yuan	shadowed
+qing yuan xiang	shadowed
+cai piao dian	shadowed
+zhao shi re fei	shadowed
+duo shao ke	shadowed
+dong bei wang	shadowed
+liu lian bu she	shadowed
+bao tuan gu	shadowed
+wang guang hua	shadowed
+xi tong shang	shadowed
+ling yi jie	shadowed
+wang hai jun	shadowed
+chu li ji	shadowed
+ji ge ban	shadowed
+ha ni ke zi	shadowed
+kan dao na	shadowed
+zhen zhu bei mu	shadowed
+xiao mao jiao	shadowed
+wu li dui	shadowed
+shi ye lu	shadowed
+man shen xia gui	shadowed
+da ge tou	shadowed
+xuan yu qiu shou	shadowed
+zhu mo ji	shadowed
+nai li zhi	shadowed
+na jia yin hang	shadowed
+long zhou lu	shadowed
+zi ji ban	shadowed
+ke luo na	shadowed
+zhang xue dong	shadowed
+zuo yi kuai	shadowed
+hou zhuang cun	shadowed
+gu jia ren	shadowed
+you xian mu biao	shadowed
+cheng tian you	shadowed
+guan zi li	shadowed
+yuan gong ka	shadowed
+yan zheng hua	shadowed
+long tang cun	shadowed
+zuo tian de shi qing	tailonly
+zhi hui jian kang yang lao	tailonly
+bu di chu	tailonly
+fang che zi jia	tailonly
+wu zhi zhui qiu	tailonly
+xi xin ge zhi	tailonly
+zhen zong zhi ban	tailonly
+yi chang xiu xing	tailonly
+jian jun jie zuo wen	tailonly
+ai qu bu qu	tailonly
+chu xing qi ye	tailonly
+huo ren mu	tailonly
+ai qing qing	tailonly
+zhi de zuo mo	tailonly
+you shang cheng pin	tailonly
+jin rong xin tuo	tailonly
+qi bai jiu shi qi	tailonly
+ma xie yi yuan	tailonly
+tai kang zi chan	tailonly
+fan long duan zhi nan	tailonly

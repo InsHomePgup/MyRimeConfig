@@ -14,6 +14,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dictlib import CN_DIR as LIB_CN_DIR, CharTable, dict_fields, has_pinyin  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 CN_DIR = REPO / "rime" / "cn_dicts"
 EN_DIR = REPO / "rime" / "en_dicts"
@@ -166,11 +169,84 @@ def check_en_dicts(errors: list, stats: list):
         stats.append(f"  en_dicts/{'cn_en_double_pinyin.txt':25s} {count:5d} 条")
 
 
+def check_invariants(errors: list, stats: list):
+    """优化方案（docs/dict-optimization-plan.md P4）锁死的四类不变量。"""
+    table = CharTable(LIB_CN_DIR / "8105.dict.yaml")
+
+    # 1) 长尾库不得是单一恒定权重
+    for name in ("ext", "tencent"):
+        weights = {int(p[-1]) for _, p in dict_fields(LIB_CN_DIR / f"{name}.dict.yaml") if p[-1].isdigit()}
+        if len(weights) == 1:
+            errors.append(f"{name}.dict.yaml 权重恒为 {weights.pop()}，应为分级权重（P1a 规则 9/5/1）")
+
+    # 2) >=9 字词条不得留在默认挂载的三库里
+    long_home = LIB_CN_DIR.parent / "optional" / "long-terms.dict.yaml"
+    stray = 0
+    for name in ("base", "ext", "tencent"):
+        stray += sum(1 for _, p in dict_fields(LIB_CN_DIR / f"{name}.dict.yaml") if len(p[0]) >= 9)
+    if stray and long_home.exists():
+        errors.append(f"仍有 {stray} 条 >=9 字词条在 base/ext/tencent，应移到 optional/long-terms.dict.yaml")
+    stats.append(f"  >=9 字词条（默认挂载）: {stray}；可选包: {'有' if long_home.exists() else '无'}")
+
+    # 3) 跨库重复必须为 0
+    owner = {}
+    dups = 0
+    for name in ("base", "ext", "tencent"):
+        for _, p in dict_fields(LIB_CN_DIR / f"{name}.dict.yaml"):
+            word = p[0]
+            if word in owner and owner[word] != name:
+                dups += 1
+            owner[word] = name
+    if dups:
+        errors.append(f"base/ext/tencent 跨库重复 {dups} 条")
+    stats.append(f"  跨库重复: {dups}")
+
+    # 4) cn_en 编码必须能由 8105 字表 + 自然码映射生成（多音字/数字词条跳过）
+    cn_en = EN_DIR / "cn_en_double_pinyin.txt"
+    if cn_en.exists():
+        checked = failed = skipped = 0
+        in_body = False
+        for lineno, raw in enumerate(cn_en.read_text(encoding="utf-8").splitlines(), 1):
+            if not in_body:
+                if "此行之后不能写注释" in raw:
+                    in_body = True
+                continue
+            if not raw:
+                continue
+            parts = raw.split("\t")
+            if len(parts) != 2:
+                continue
+            word, code = parts
+            unknown = [ch for ch in word if ch not in table.chars and ch not in table.drop and not ch.isascii()]
+            if unknown or any(ch in table.polyphonic for ch in word) or any(ch.isdigit() for ch in word):
+                skipped += 1
+                continue
+            codes = table.codes(word)
+            checked += 1
+            if not codes or code.lower() not in {c.lower() for c in codes}:
+                failed += 1
+                if failed <= 5:
+                    errors.append(f"cn_en_double_pinyin.txt:{lineno} 编码无法生成: {word} -> {code}")
+        if failed:
+            errors.append(f"cn_en 编码校验失败 {failed}/{checked} 条")
+        stats.append(f"  cn_en 编码可复现: {checked - failed}/{checked}（跳过多音/数字 {skipped}）")
+
+    # 5) 无拼音列的词条，字必须在 8105 字表内（否则 Rime 无法注音）
+    for name in ("others", "web-slang", "invest"):
+        bad = sum(
+            1 for _, p in dict_fields(LIB_CN_DIR / f"{name}.dict.yaml")
+            if not has_pinyin(p) and any(ch not in table.chars for ch in p[0])
+        )
+        if bad:
+            errors.append(f"{name}.dict.yaml 有 {bad} 条词含 8105 外字符且无拼音，Rime 无法注音")
+
+
 def main():
     errors = []
     stats = []
     check_cn_dicts(errors, stats)
     check_en_dicts(errors, stats)
+    check_invariants(errors, stats)
 
     print("=== 词库统计 ===")
     for s in stats:
