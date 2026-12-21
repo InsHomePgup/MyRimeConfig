@@ -7,6 +7,9 @@ version: "2026-01-26"
 import_tables:
   - cn_dicts/8105     # 字表
   - cn_dicts/auto     # 汽车词库（自建），放在 base 前面以覆盖其中过低的权重
+  - cn_dicts/modern   # 现代高频新词（自建）：摄影修图、社交消费、电商、职场等 2-4 字词
+  - cn_dicts/brands   # 现代品牌与垂类词库（自建）：3C外设、桌搭、音频、户外露营骑行、AI、茶饮商超家电
+  - cn_dicts/dev      # 计算机开发与 AI 工程词库（自建）：架构并发、存储、前端、运维安全、LLM工程
   # - cn_dicts/41448  # 大字表（按需启用）（启用时和 8105 同时启用并放在 8105 下面）
   - cn_dicts/base     # 基础词库
   - cn_dicts/ext      # 扩展词库
@@ -16,7 +19,6 @@ import_tables:
   # 建议把扩展词库放到下面，有重复词条时，最上面的权重生效
   # - mydict1           # 挂载配置目录下的 mydict1.dict.yaml 词库文件
   # - cn_dicts/mydict2  # 挂载 cn_dicts 目录里的 mydict2.dict.yaml 词库文件
-  - cn_dicts/zhwiki       # 中文 Wikipedia 词条（地名、人名、IT专有名词等）
   - cn_dicts/web-slang    # 网络用语（来自 Wikipedia web-slang 项目）
   - cn_dicts/invest       # 投资相关词库（自建）
   - cn_dicts/c_finance    # 金融词汇（来自搜狗细胞词库，约12000条）

@@ -1,0 +1,62 @@
+# Rime schema
+# encoding: utf-8
+#
+# 全量英文词海方案（Tier 2，仅被 double_pinyin 借用为精确匹配次翻译器）
+# 关闭前缀补全并使用极简 3 条大小写规则，避免状态爆炸与按键卡顿。
+
+schema:
+  schema_id: en_full
+  name: English Full (Exact Only)
+  version: "2026-12-21"
+  description: |
+    全量英文词海（与 melt_eng 严格去重），仅精确匹配，无前缀补全。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ASCII-OFF, ASCII-ON]
+
+engine:
+  processors:
+    - ascii_composer
+    - key_binder
+    - speller
+    - recognizer
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - matcher
+    - ascii_segmentor
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - table_translator
+    - punct_translator
+  filters:
+    - uniquifier
+
+speller:
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA
+  delimiter: " '"
+  algebra:
+    - derive/^.+$/\L$0/
+    - derive/^./\U$0/
+    - derive/^.+$/\U$0/
+
+translator:
+  dictionary: en_full
+  enable_completion: false
+  enable_sentence: false
+  enable_user_dict: false
+  spelling_hints: 0
+
+key_binder:
+  import_preset: default
+
+punctuator:
+  import_preset: default
+
+recognizer:
+  import_preset: default

@@ -1,0 +1,1278 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 现代商业品牌与垂类词库（自建）：3C数码、外设桌搭、音频摄影、户外露营徒步越野骑行、AI互联网、餐饮茶饮商超家电
+# 挂在 rime_ice.dict.yaml 里 base 之前：重复词条以上面的为准。
+# 权重 = max(base 原权重, 3000)，不会压低常用词。
+# 只允许纯汉字词（>=2 字）；带字母的词放 en_dicts/cn_en_double_pinyin.txt。
+---
+name: brands
+version: "2026-12-21"
+sort: by_weight
+...
+酷态科	ku tai ke	3000
+闪极	shan ji	3000
+安克	an ke	3000
+绿联	lv lian	3000
+毕亚兹	bi ya zi	3000
+倍思	bei si	3000
+品胜	pin sheng	3555
+摩米士	mo mi shi	3000
+奥睿科	ao rui ke	3000
+贝尔金	bei er jin	3000
+图拉斯	tu la si	3000
+邦克仕	bang ke shi	3000
+努比亚	nu bi ya	3000
+红魔	hong mo	15050
+真我	zhen wo	13995
+一加	yi jia	10000
+荣耀	rong yao	76680
+魅族	mei zu	19860
+黑鲨	hei sha	3000
+拯救者	zheng jiu zhe	3000
+机械革命	ji xie ge ming	3000
+机械师	ji xie shi	5160
+雷神	lei shen	13390
+神舟	shen zhou	48395
+天选	tian xuan	9999
+小新	xiao xin	22465
+灵耀	ling yao	3000
+幻系列	huan xi lie	3000
+暗影精灵	an ying jing ling	3000
+惠普	hui pu	154230
+戴尔	dai er	137035
+外星人	wai xing ren	41320
+宏碁	hong qi	5345
+掠夺者	lve duo zhe	3860
+微星	wei xing	50385
+技嘉	ji jia	37155
+华擎	hua qing	3000
+玩家国度	wan jia guo du	3000
+败家之眼	bai jia zhi yan	3000
+华硕	hua shuo	127435
+铭瑄	ming xuan	3000
+影驰	ying chi	3000
+七彩虹	qi cai hong	30055
+耕升	geng sheng	3000
+索泰	suo tai	3000
+万丽	wan li	3000
+映众	ying zhong	3000
+蓝宝石	lan bao shi	30515
+迪兰	di lan	3000
+讯景	xun jing	6190
+盈通	ying tong	3000
+撼讯	han xun	3000
+摩尔线程	mo er xian cheng	3000
+寒武纪	han wu ji	4035
+海光	hai guang	3000
+龙芯	long xin	21985
+景嘉微	jing jia wei	3000
+瑞声	rui sheng	3000
+歌尔	ge er	3000
+立讯	li xun	3000
+蓝思	lan si	3000
+欧菲光	ou fei guang	3000
+韦尔股份	wei er gu fen	3000
+兆易创新	zhao yi chuang xin	3000
+紫光国微	zi guang guo wei	3000
+长江存储	chang jiang cun chu	3000
+长鑫存储	chang xin cun chu	3000
+致态	zhi tai	3000
+铠侠	kai xia	3000
+西数	xi shu	5245
+西部数据	xi bu shu ju	11155
+希捷	xi jie	46195
+闪迪	shan di	3000
+三星	san xing	493910
+美光	mei guang	3000
+英睿达	ying rui da	3000
+海力士	hai li shi	3000
+金士顿	jin shi dun	39645
+雷克沙	lei ke sha	3000
+江波龙	jiang bo long	3000
+宏杉	hong shan	3000
+宏碁掠夺者	hong qi lve duo zhe	3000
+光威	guang wei	3000
+阿斯加特	a si jia te	3000
+芝奇	zhi qi	3000
+科赋	ke fu	3000
+海盗船	hai dao chuan	12785
+酷冷至尊	ku leng zhi zun	3000
+猫头鹰	mao tou ying	13745
+利民	li min	36585
+雅浚	ya jun	3000
+追风者	zhui feng zhe	3000
+联力	lian li	3000
+恩杰	en jie	3000
+先马	xian ma	3000
+航嘉	hang jia	7370
+海韵	hai yun	3000
+振华	zhen hua	3000
+全汉	quan han	3000
+安钛克	an tai ke	3000
+鑫谷	xin gu	3000
+九州风神	jiu zhou feng shen	3000
+瓦尔基里	wa er ji li	3000
+大疆	da jiang	55555
+影石	ying shi	3000
+拓竹	tuo zhu	3000
+创想三维	chuang xiang san wei	3000
+纵维立方	zong wei li fang	3000
+爱乐酷	ai le ku	3000
+智能派	zhi neng pai	3000
+极空间	ji kong jian	3000
+群晖	qun hui	9999
+威联通	wei lian tong	3000
+绿联私有云	lv lian si you yun	3000
+飞牛	fei niu	3000
+铁威马	tie wei ma	3000
+华为	hua wei	13838
+鸿蒙	hong meng	3005
+小米	xiao mi	66345
+米家	mi jia	3000
+红米	hong mi	9180
+澎湃	peng pai	30095
+蓝厂	lan chang	3000
+绿厂	lv chang	9812
+欧加	ou jia	3000
+传音	chuan yin	9825
+锤子	chui zi	22210
+坚果	jian guo	21165
+极米	ji mi	3000
+坚果投影	jian guo tou ying	3000
+当贝	dang bei	3000
+爱普生	ai pu sheng	42490
+明基	ming ji	8672
+优派	you pai	3000
+泰坦军团	tai tan jun tuan	3000
+联合创新	lian he chuang xin	3000
+蚂蚁电竞	ma yi dian jing	3000
+科睿	ke rui	3000
+卓威	zhuo wei	3000
+雷鸟	lei niao	5210
+海信	hai xin	3000
+东芝	dong zhi	89370
+创维	chuang wei	3000
+长虹	chang hong	85160
+康佳	kang jia	38520
+索尼	suo ni	310735
+佳能	jia neng	133305
+尼康	ni kang	66850
+富士	fu shi	5715
+徕卡	lai ka	3000
+哈苏	ha su	3000
+松下	song xia	156375
+奥之心	ao zhi xin	3000
+奥林巴斯	ao lin ba si	30905
+宾得	bin de	12955
+理光	li guang	3000
+适马	shi ma	3000
+腾龙	teng long	15505
+唯卓仕	wei zhuo shi	3000
+铭匠	ming jiang	3000
+老蛙	lao wa	3000
+永诺	yong nuo	3000
+七工匠	qi gong jiang	3000
+中一光学	zhong yi guang xue	3000
+星曜	xing yao	3000
+森养	sen yang	3000
+蔡司	cai si	6035
+福伦达	fu lun da	3000
+神牛	shen niu	3000
+爱图仕	ai tu shi	3000
+南光	nan guang	3000
+智云	zhi yun	3000
+飞宇	fei yu	6585
+浩瀚	hao han	44700
+斯莫格	si mo ge	3000
+马小路	ma xiao lu	3000
+富图宝	fu tu bao	3000
+晟崴	cheng wai	3000
+百诺	bai nuo	3605
+思锐	si rui	3000
+捷信	jie xin	3000
+曼富图	man fu tu	3000
+乐摄宝	le she bao	3000
+巅峰设计	dian feng she ji	3000
+国家地理	guo jia di li	15575
+万得福	wan de fu	3000
+耐司	nai si	3000
+海大	hai da	3000
+卡色	ka se	3000
+肯高	ken gao	3000
+保谷	bao gu	3000
+戈普罗	ge pu luo	3000
+运动相机	yun dong xiang ji	3000
+全景相机	quan jing xiang ji	3000
+口袋相机	kou dai xiang ji	3000
+拍立得	pai li de	3000
+宝丽来	bao li lai	3000
+微单	wei dan	3000
+单反	dan fan	16975
+卡片机	ka pian ji	3000
+旁轴	pang zhou	3000
+黑卡	hei ka	3000
+罗技	luo ji	23685
+雷蛇	lei she	3000
+赛睿	sai rui	3000
+樱桃	ying tao	66995
+斐尔可	fei er ke	3000
+利奥博德	li ao bo de	3000
+阿米洛	a mi luo	3000
+燃风	ran feng	3000
+宁芝	ning zhi	3000
+渴创	ke chuang	3000
+沃汀	wo ting	3000
+毒蝰	du kui	3000
+狗屁王	gou pi wang	3000
+炼狱蝰蛇	lian yu kui she	3000
+巴塞利斯蛇	ba sai li si she	3000
+迈从	mai cong	3000
+黑爵	hei jue	3000
+狼蛛	lang zhu	9909
+腹灵	fu ling	3000
+杜伽	du jia	3000
+洛斐	luo fei	3000
+怒喵	nu miao	3000
+达尔优	da er you	3000
+雷柏	lei bo	3000
+双飞燕	shuang fei yan	6420
+高斯	gao si	3000
+艾石头	ai shi tou	3000
+珂芝	ke zhi	3000
+铝厂	lv chang	3000
+魅魔	mei mo	6666
+凯华	kai hua	3000
+佳达隆	jia da long	3000
+高特	gao te	3000
+环诺	huan nuo	3000
+欧姆龙	ou mu long	15745
+海木	hai mu	3000
+旭华	xu hua	3000
+九紫	jiu zi	3000
+力驰	li chi	3000
+构思者	gou si zhe	3000
+键极客	jian ji ke	3000
+摩豹	mo bao	3000
+多彩	duo cai	73245
+黑寡妇	hei gua fu	3000
+猎魂光蛛	lie hun guang zhu	3000
+赫曼米勒	he man mi lei	3000
+世楷	shi kai	3000
+海沃氏	hai wo shi	3000
+冈村	gang cun	3000
+保友	bao you	3000
+西昊	xi hao	3000
+永艺	yong yi	3000
+黑白调	hei bai diao	3000
+享耀家	xiang yao jia	3000
+有谱	you pu	9999
+傲风	ao feng	3000
+歌德利	ge de li	3000
+乐歌	le ge	3000
+迈德斯特	mai de si te	3000
+北弧	bei hu	3000
+爱格升	ai ge sheng	3000
+松能	song neng	3000
+酷毙灯	ku bi deng	3000
+森海塞尔	sen hai sai er	7555
+拜雅	bai ya	3000
+拜亚动力	bai ya dong li	3000
+铁三角	tie san jiao	9895
+舒尔	shu er	5855
+真力	zhen li	3000
+纽曼	niu man	34285
+爱科技	ai ke ji	3000
+劲浪	jin lang	3000
+歌德	ge de	9950
+天龙	tian long	62980
+马兰士	ma lan shi	3000
+索尼音频	suo ni yin pin	3000
+飞傲	fei ao	3000
+水月雨	shui yue yu	3000
+山灵	shan ling	3000
+海贝	hai bei	5310
+拓品	tuo pin	3000
+双木三林	shuang mu san lin	3000
+达音科	da yin ke	3000
+兴戈	xing ge	3000
+天使吉米	tian shi ji mi	3000
+凯声	kai sheng	3000
+弱水时砂	ruo shui shi sha	3000
+森韵	sen yun	3000
+老人家	lao ren jia	86935
+艾巴索	ai ba suo	3000
+乐图	le tu	3000
+凯音	kai yin	3000
+乾龙盛	qian long sheng	3000
+声擎	sheng qing	3000
+漫步者	man bu zhe	10450
+惠威	hui wei	3000
+麦博	mai bo	3000
+雅马哈	ya ma ha	21295
+普瑞声纳	pu rui sheng na	3000
+福克斯莱特	fu ke si lai te	3000
+罗德	luo de	20685
+森然	sen ran	5230
+马歇尔	ma xie er	15110
+哈曼卡顿	ha man ka dun	3000
+宝华韦健	bao hua wei jian	3000
+帝瓦雷	di wa lei	3000
+博士	bo shi	500316
+声阔	sheng kuo	3000
+韶音	shao yin	3000
+南卡	nan ka	3000
+万魔	wan mo	3000
+声迈	sheng mai	3000
+客制化	ke zhi hua	3000
+客制化键盘	ke zhi hua jian pan	3000
+量产键盘	liang chan jian pan	3000
+磁轴	ci zhou	3000
+光轴	guang zhou	3380
+矮轴	ai zhou	3000
+热插拔	re cha ba	24560
+段落轴	duan luo zhou	3000
+线性轴	xian xing zhou	3000
+静音轴	jing yin zhou	3000
+提前大段落	ti qian da duan luo	3000
+茶轴	cha zhou	3000
+青轴	qing zhou	3000
+红轴	hong zhou	3000
+黑轴	hei zhou	3000
+银轴	yin zhou	3000
+黄轴	huang zhou	3000
+奶白轴	nai bai zhou	3000
+麻将音	ma jiang yin	3000
+石子音	shi zi yin	3000
+木头音	mu tou yin	3000
+闷响	men xiang	3000
+空腔音	kong qiang yin	3000
+弹簧音	tan huang yin	3000
+弹片音	tan pian yin	3000
+钢丝音	gang si yin	3000
+润轴	run zhou	3000
+轴心	zhou xin	18805
+轴座	zhou zuo	3000
+轴下垫	zhou xia dian	3000
+声优垫	sheng you dian	3000
+声音包	sheng yin bao	3000
+夹心棉	jia xin mian	3000
+底棉	di mian	3000
+定位板	ding wei ban	3000
+沉金定位板	chen jin ding wei ban	3000
+碳纤维定位板	tan xian wei ding wei ban	3000
+卫星轴	wei xing zhou	3000
+平衡杆	ping heng gan	3000
+假轴	jia zhou	3000
+拔键器	ba jian qi	3000
+拔轴器	ba zhou qi	3000
+开轴器	kai zhou qi	3000
+润滑脂	run hua zhi	22845
+热升华	re sheng hua	3000
+五面热升华	wu mian re sheng hua	3000
+二色注塑	er se zhu su	3000
+双色注塑	shuang se zhu su	3000
+球帽	qiu mao	3000
+原厂高度	yuan chang gao du	3000
+侧刻	ce ke	3000
+正刻	zheng ke	3000
+无刻	wu ke	3000
+透光键帽	tou guang jian mao	3000
+闭口字符	bi kou zi fu	3000
+铝坨坨	lv tuo tuo	3000
+船壳	chuan ke	3000
+天地盖	tian di gai	3000
+无棉	wu mian	3000
+单键开槽	dan jian kai cao	3000
+小配列	xiao pei lie	3000
+紧凑配列	jin cou pei lie	3000
+下沉方向键	xia chen fang xiang jian	3000
+旋钮	xuan niu	25665
+掌托	zhang tuo	3000
+手托	shou tuo	7780
+航插线	hang cha xian	3000
+卷线	juan xian	3000
+桌搭	zhuo da	3000
+桌面搭配	zhuo mian da pei	3000
+理线	li xian	3333
+理线槽	li xian cao	3000
+理线架	li xian jia	3000
+屏幕挂灯	ping mu gua deng	3000
+显示器支架	xian shi qi zhi jia	3000
+气压臂	qi ya bi	3000
+升降桌	sheng jiang zhuo	3000
+双电机	shuang dian ji	3000
+单电机	dan dian ji	3000
+人体工学椅	ren ti gong xue yi	3000
+腰靠	yao kao	3000
+头枕	tou zhen	21990
+网布	wang bu	6375
+海绵坐垫	hai mian zuo dian	3000
+逍遥功能	xiao yao gong neng	3000
+坐深	zuo shen	3000
+倾仰	qing yang	3000
+微动	wei dong	6395
+光学微动	guang xue wei dong	3000
+滚轮	gun lun	33915
+编码器	bian ma qi	33805
+脚贴	jiao tie	3000
+玻璃脚贴	bo li jiao tie	3000
+鼠标垫	shu biao dian	14160
+布垫	bu dian	3000
+树脂垫	shu zhi dian	3000
+玻璃垫	bo li dian	3000
+细面垫	xi mian dian	3000
+粗面垫	cu mian dian	3000
+控制垫	kong zhi dian	3000
+速度垫	su du dian	3000
+防滑贴	fang hua tie	3000
+回报率	hui bao lv	39430
+急停	ji ting	6445
+抓握	zhua wo	3695
+趴握	pa wo	3000
+指握	zhi wo	3000
+对称鼠	dui chen shu	3000
+人体工学鼠	ren ti gong xue shu	3000
+右手鼠	you shou shu	3000
+轻量化鼠标	qing liang hua shu biao	3000
+镁合金	mei he jin	13525
+碳纤维鼠标	tan xian wei shu biao	3000
+打孔鼠标	da kong shu biao	3000
+接收器	jie shou qi	30510
+伞绳线	san sheng xian	3000
+静电容	jing dian rong	3000
+剪刀脚	jian dao jiao	3000
+蝶式键盘	die shi jian pan	3000
+薄膜键盘	bo mo jian pan	3000
+数位板	shu wei ban	3000
+数位屏	shu wei ping	3000
+压感	ya gan	3000
+倾斜识别	qing xie shi bie	3000
+读取速率	du qu su lv	3000
+霍尔摇杆	huo er yao gan	3000
+碳膜摇杆	tan mo yao gan	3000
+霍尔扳机	huo er ban ji	3000
+线性扳机	xian xing ban ji	3000
+微动扳机	wei dong ban ji	3000
+背键	bei jian	3000
+肩键	jian jian	3000
+连发	lian fa	13055
+陀螺仪	tuo luo yi	3000
+死区	si qu	3000
+摇杆帽	yao gan mao	3000
+高刷新率	gao shua xin lv	3000
+响应时间	xiang ying shi jian	43070
+拖影	tuo ying	3000
+过冲	guo chong	3000
+背光分区	bei guang fen qu	3000
+控光	kong guang	3000
+烧屏	shao ping	3000
+抗眩光	kang xuan guang	3000
+雾面屏	wu mian ping	3000
+镜面屏	jing mian ping	3000
+带鱼屏	dai yu ping	3000
+曲面屏	qu mian ping	3000
+直面屏	zhi mian ping	3000
+副屏	fu ping	3333
+便携屏	bian xie ping	3000
+竖屏	shu ping	7598
+双屏	shuang ping	7785
+护眼	hu yan	6395
+频闪	pin shan	5170
+低蓝光	di lan guang	3000
+硬件低蓝光	ying jian di lan guang	3000
+校色仪	jiao se yi	3000
+海景房	hai jing fang	11505
+背插	bei cha	3000
+背插主板	bei cha zhu ban	3000
+一体式水冷	yi ti shi shui leng	3000
+分体水	fen ti shui	3000
+冷排	leng pai	3000
+冷头	leng tou	3000
+热管	re guan	21520
+均热板	jun re ban	3000
+硅脂	gui zhi	3340
+相变片	xiang bian pian	3000
+液金	ye jin	3000
+积木风扇	ji mu feng shan	3000
+反叶风扇	fan ye feng shan	3000
+机箱风扇	ji xiang feng shan	3000
+风道	feng dao	3777
+正压	zheng ya	8855
+负压	fu ya	22985
+防尘网	fang chen wang	3000
+全模组	quan mo zu	3000
+半模组	ban mo zu	3000
+定制线	ding zhi xian	3000
+压纹线	ya wen xian	3000
+包网线	bao wang xian	3000
+金牌电源	jin pai dian yuan	3000
+白金电源	bai jin dian yuan	3000
+钛金电源	tai jin dian yuan	3000
+显卡支架	xian ka zhi jia	3000
+显卡延长线	xian ka yan chang xian	3000
+竖装显卡	shu zhuang xian ka	3000
+小主机	xiao zhu ji	3000
+迷你主机	mi ni zhu ji	3000
+氮化镓	dan hua jia	3000
+扩展坞	kuo zhan wu	3000
+雷电扩展坞	lei dian kuo zhan wu	3000
+采集卡	cai ji ka	10180
+声卡	sheng ka	112425
+调音台	tiao yin tai	11805
+电容麦	dian rong mai	3000
+动圈麦	dong quan mai	3000
+领夹麦	ling jia mai	3000
+枪麦	qiang mai	3000
+悬臂支架	xuan bi zhi jia	3000
+防喷罩	fang pen zhao	3000
+监听音箱	jian ting yin xiang	3000
+监听耳机	jian ting er ji	3000
+书架箱	shu jia xiang	3000
+落地箱	luo di xiang	3000
+低音炮	di yin pao	11625
+功放	gong fang	8240
+前级	qian ji	3000
+后级	hou ji	3000
+合并机	he bing ji	3000
+平衡线	ping heng xian	3000
+圈铁	quan tie	3000
+动圈	dong quan	3000
+动铁	dong tie	3000
+单动圈	dan dong quan	3000
+静电耳机	jing dian er ji	3000
+平板耳机	ping ban er ji	3000
+耳塞	er sai	31915
+耳罩	er zhao	3000
+压耳	ya er	3000
+包耳	bao er	3000
+挂耳	gua er	3000
+绕耳	rao er	3000
+耳放	er fang	3000
+胆机	dan ji	3000
+解码器	jie ma qi	48255
+解码耳放	jie ma er fang	3000
+数播	shu bo	3000
+台机	tai ji	18240
+小尾巴	xiao wei ba	5940
+发烧友	fa shao you	42320
+软路由	ruan lu you	3000
+旁路由	pang lu you	3000
+硬路由	ying lu you	3000
+主路由	zhu lu you	3000
+子母路由	zi mu lu you	3000
+光猫	guang mao	3000
+光猫桥接	guang mao qiao jie	3000
+桥接模式	qiao jie mo shi	4012
+万兆交换机	wan zhao jiao huan ji	3000
+万兆网卡	wan zhao wang ka	3000
+千兆	qian zhao	64580
+万兆	wan zhao	9999
+内网穿透	nei wang chuan tou	3000
+异地组网	yi di zu wang	3000
+端口转发	duan kou zhuan fa	3000
+动态域名	dong tai yu ming	3000
+虚拟局域网	xu ni ju yu wang	3440
+家庭影院	jia ting ying yuan	27450
+私有云	si you yun	3000
+盘位	pan wei	3000
+企业盘	qi ye pan	3000
+氦气盘	hai qi pan	3000
+监控盘	jian kong pan	3000
+叠瓦盘	die wa pan	3000
+垂直盘	chui zhi pan	3000
+固态硬盘	gu tai ying pan	3000
+机械硬盘	ji xie ying pan	3000
+移动硬盘	yi dong ying pan	38185
+硬盘盒	ying pan he	6340
+硬盘底座	ying pan di zuo	3000
+读卡器	du ka qi	54730
+充电头	chong dian tou	3000
+充电宝	chong dian bao	9999
+移动电源	yi dong dian yuan	9999
+户外电源	hu wai dian yuan	3000
+磁吸充电宝	ci xi chong dian bao	3000
+数据线	shu ju xian	125570
+编织线	bian zhi xian	3000
+快充线	kuai chong xian	3000
+数显线	shu xian xian	3000
+数显	shu xian	4557
+插线板	cha xian ban	3000
+排插	pai cha	3000
+防雷插座	fang lei cha zuo	3000
+电力猫	dian li mao	3000
+智能插座	zhi neng cha zuo	3000
+功率插座	gong lv cha zuo	3000
+单模	dan mo	15085
+双模	shuang mo	20760
+三模	san mo	3000
+始祖鸟	shi zu niao	3000
+萨洛蒙	sa luo meng	3000
+巴塔哥尼亚	ba ta ge ni ya	3000
+猛犸象	meng ma xiang	3000
+火柴棍	huo chai gun	3000
+老人头	lao ren tou	3245
+攀山鼠	pan shan shu	3000
+北面	bei mian	43855
+哥伦比亚	ge lun bi ya	45410
+土拨鼠	tu bo shu	9999
+山浩	shan hao	3000
+黑钻	hei zuan	3000
+迪卡侬	di ka nong	3000
+凯乐石	kai le shi	3000
+伯希和	bo xi he	3000
+探路者	tan lu zhe	8480
+骆驼	luo tuo	70735
+可隆	ke long	3000
+迪桑特	di sang te	3000
+狼爪	lang zhao	3000
+北极狐	bei ji hu	3000
+添柏岚	tian bai lan	3000
+迈乐	mai le	3000
+斯卡帕	si ka pa	3000
+拉思珀蒂瓦	la si po di wa	3000
+洛瓦	luo wa	3000
+霍卡	huo ka	3000
+昂跑	ang pao	3000
+布鲁克斯	bu lu ke si	3240
+索康尼	suo kang ni	3000
+亚瑟士	ya se shi	3000
+美津浓	mei jin nong	3000
+奥创	ao chuang	3333
+必迈	bi mai	3000
+特步	te bu	3000
+安踏	an ta	9999
+李宁	li ning	34335
+匹克	pi ke	7300
+乔丹	qiao dan	46790
+鸿星尔克	hong xing er ke	3000
+三六一度	san liu yi du	3000
+中乔	zhong qiao	3000
+露露乐蒙	lu lu le meng	3000
+蕉下	jiao xia	3000
+蕉内	jiao nei	3000
+高梵	gao fan	3000
+波司登	bo si deng	7590
+雪中飞	xue zhong fei	3000
+坦博尔	tan bo er	3000
+天石	tian shi	3000
+黑冰	hei bing	3055
+君羽	jun yu	3000
+牧高笛	mu gao di	3000
+挪客	nuo ke	3000
+黑鹿	hei lu	3000
+火枫	huo feng	3000
+静星	jing xing	3000
+三峰出	san feng chu	3000
+自由之魂	zi you zhi hun	3000
+雪峰	xue feng	3000
+科尔曼	ke er man	3000
+尼莫	ni mo	3000
+大阿格尼斯	da a ge ni si	3000
+海到山峰	hai dao shan feng	3000
+小鹰	xiao ying	3000
+格里高利	ge li gao li	3000
+多特	duo te	3000
+神秘农场	shen mi nong chang	3000
+花岗岩	hua gang yan	40140
+强氧	qiang yang	3000
+凯图巅峰	kai tu dian feng	3000
+佳明	jia ming	3000
+高驰	gao chi	3000
+颂拓	song tuo	3000
+博能	bo neng	3000
+迈金	mai jin	3000
+行者	xing zhe	86865
+黑鸟	hei niao	3790
+捷安特	jie an te	4075
+美利达	mei li da	3000
+闪电	shan dian	113565
+崔克	cui ke	3000
+皮纳雷洛	pi na lei luo	3000
+瑞豹	rui bao	3000
+喜德盛	xi de sheng	3000
+佳能戴尔	jia neng dai er	3000
+比安奇	bi an qi	3000
+梅花	mei hua	100045
+塞维洛	sai wei luo	3000
+禧玛诺	xi ma nuo	3000
+速联	su lian	3000
+坎帕尼奥洛	kan pa ni ao luo	3000
+洛克兄弟	luo ke xiong di	3000
+迪兰特	di lan te	3000
+拉法	la fa	4390
+阿索斯	a suo si	3000
+卡斯特利	ka si te li	3000
+欧克利	ou ke li	3000
+一百	yi bai	161880
+乐飞叶	le fei ye	3000
+猛龙	meng long	16340
+诺诗兰	nuo shi lan	3000
+思凯乐	si kai le	3000
+山力士	shan li shi	3000
+奈特科尔	nai te ke er	3000
+菲尼克斯	fei ni ke si	7045
+傲雷	ao lei	3000
+纳丽德	na li de	3000
+火之舞	huo zhi wu	3000
+黑曼巴	hei man ba	3000
+爱路客	ai lu ke	3000
+卡斯路	ka si lu	3000
+岩谷	yan gu	3000
+千石阿拉丁	qian shi a la ding	3000
+史丹利	shi dan li	3000
+耶蒂	ye di	3000
+膳魔师	shan mo shi	3000
+象印	xiang yin	3000
+虎牌	hu pai	3000
+孔雀	kong que	57440
+希乐	xi le	3000
+富光	fu guang	3000
+两步路	liang bu lu	3000
+六只脚	liu zhi jiao	3000
+硬壳	ying ke	9210
+软壳	ruan ke	3000
+外壳	wai ke	159710
+硬壳冲锋衣	ying ke chong feng yi	3000
+软壳衣	ruan ke yi	3000
+软壳裤	ruan ke ku	3000
+冲锋衣	chong feng yi	10760
+冲锋裤	chong feng ku	3000
+抓绒	zhua rong	3000
+抓绒衣	zhua rong yi	3000
+棉服	mian fu	4740
+排骨羽绒	pai gu yu rong	3000
+拒水羽绒	ju shui yu rong	3000
+拒水	ju shui	3000
+充绒量	chong rong liang	3000
+含绒量	han rong liang	3000
+蓬松度	peng song du	3000
+速干	su gan	5555
+速干衣	su gan yi	3000
+速干裤	su gan ku	3000
+打底衫	da di shan	3000
+美利奴	mei li nu	3000
+美利奴羊毛	mei li nu yang mao	3000
+皮肤衣	pi fu yi	3000
+防晒衣	fang shai yi	3000
+雪服	xue fu	3000
+雪裤	xue ku	3000
+雪镜	xue jing	3000
+雪鞋	xue xie	3000
+雪板	xue ban	3000
+单板	dan ban	21790
+双板	shuang ban	3000
+雪套	xue tao	3000
+冰爪	bing zhua	3000
+冰镐	bing gao	6685
+冰锥	bing zhui	4165
+压胶	ya jiao	3000
+全压胶	quan ya jiao	3000
+半压胶	ban ya jiao	3000
+静水压	jing shui ya	3000
+透湿率	tou shi lv	3000
+防水透气	fang shui tou qi	3000
+上升器	shang sheng qi	3000
+下降器	xia jiang qi	3000
+快挂	kuai gua	3000
+扁带	bian dai	3000
+绳索	sheng suo	43775
+攀岩鞋	pan yan xie	3000
+抱石	bao shi	3000
+先锋攀	xian feng pan	3000
+顶绳	ding sheng	3000
+镁粉	mei fen	3692
+粉袋	fen dai	3000
+头灯	tou deng	19725
+营地灯	ying di deng	3000
+行军床	xing jun chuang	3000
+蛋卷桌	dan juan zhuo	3000
+克米特椅	ke mi te yi	3000
+月亮椅	yue liang yi	3000
+蝶形天幕	die xing tian mu	3000
+六角天幕	liu jiao tian mu	3000
+风绳	feng sheng	3000
+地钉	di ding	3000
+地布	di bu	3000
+帐篷	zhang peng	128725
+金字塔帐	jin zi ta zhang	3000
+隧道帐	sui dao zhang	3000
+鱼脊帐	yu ji zhang	3000
+自立帐	zi li zhang	3000
+非自立帐	fei zi li zhang	3000
+双人帐	shuang ren zhang	3000
+单人帐	dan ren zhang	3000
+四季帐	si ji zhang	3000
+三季帐	san ji zhang	3000
+外帐	wai zhang	3000
+内帐	nei zhang	3000
+帐杆	zhang gan	3000
+防潮垫	fang chao dian	12705
+蛋槽垫	dan cao dian	3000
+蛋壳垫	dan ke dian	3000
+充气垫	chong qi dian	3000
+自充垫	zi chong dian	3000
+木乃伊睡袋	mu nai yi shui dai	3000
+信封睡袋	xin feng shui dai	3000
+舒适温标	shu shi wen biao	3000
+极限温标	ji xian wen biao	3000
+下限温标	xia xian wen biao	3000
+露营车	lu ying che	3000
+收纳箱	shou na xiang	3000
+高山气	gao shan qi	3000
+卡式炉	ka shi lu	3000
+气罐	qi guan	3000
+炉头	lu tou	3000
+防风圈	fang feng quan	3000
+套锅	tao guo	3000
+钛锅	tai guo	3000
+钛杯	tai bei	3000
+钛勺	tai shao	3000
+焖烧罐	men shao guan	3000
+水袋	shui dai	9530
+软水壶	ruan shui hu	3000
+滤水吸管	lv shui xi guan	3000
+救生毯	jiu sheng tan	3000
+保温毯	bao wen tan	3000
+急救包	ji jiu bao	3255
+指南针	zhi nan zhen	26845
+海拔表	hai ba biao	3000
+轨迹	gui ji	95250
+等高线	deng gao xian	7510
+垭口	ya kou	3000
+碎石坡	sui shi po	3000
+绝望坡	jue wang po	3000
+草甸	cao dian	3000
+箭竹林	jian zhu lin	3000
+溯溪	su xi	3000
+溯溪鞋	su xi xie	3000
+正穿	zheng chuan	3000
+反穿	fan chuan	3000
+小环线	xiao huan xian	3000
+大环线	da huan xian	3000
+徒步鞋	tu bu xie	3000
+登山鞋	deng shan xie	16105
+越野跑鞋	yue ye pao xie	3000
+低帮	di bang	3000
+中帮	zhong bang	3000
+高帮	gao bang	3000
+登山杖	deng shan zhang	7795
+碳杖	tan zhang	3000
+护膝	hu xi	5125
+肌贴	ji tie	3000
+压缩裤	ya suo ku	3000
+压缩袜	ya suo wa	3000
+越野包	yue ye bao	3000
+水袋包	shui dai bao	3000
+冲锋包	chong feng bao	3000
+徒步包	tu bu bao	3000
+登山包	deng shan bao	6080
+骑行包	qi xing bao	3000
+背负	bei fu	46100
+背负系统	bei fu xi tong	3000
+高反	gao fan	3000
+高原反应	gao yuan fan ying	20790
+失温	shi wen	5389
+中暑	zhong shu	26135
+横纹肌溶解	heng wen ji rong jie	3000
+轻量化	qing liang hua	7825
+重装	zhong zhuang	46820
+重装徒步	zhong zhuang tu bu	3000
+冲顶	chong ding	6020
+冲坡	chong po	3000
+乳酸阈	ru suan yu	3000
+乳酸阈值	ru suan yu zhi	3000
+最大摄氧量	zui da she yang liang	3000
+静息心率	jing xi xin lv	3000
+储备心率	chu bei xin lv	3000
+心率区间	xin lv qu jian	3000
+配速	pei su	3000
+步频	bu pin	3000
+步幅	bu fu	3715
+垂直振幅	chui zhi zhen fu	3000
+触地时间	chu di shi jian	3000
+跑力	pao li	3000
+碳板	tan ban	3000
+碳板跑鞋	tan ban pao xie	3000
+竞速鞋	jing su xie	3000
+慢跑鞋	man pao xie	3000
+缓震	huan zhen	3000
+回弹	hui tan	11570
+抗扭	kang niu	3000
+内旋	nei xuan	3000
+足弓	zu gong	3000
+足底筋膜炎	zu di jin mo yan	3000
+髂胫束	qia jing shu	3000
+跑者膝	pao zhe xi	3000
+黑指甲	hei zhi jia	3000
+排酸跑	pai suan pao	3000
+间歇跑	jian xie pao	3000
+节奏跑	jie zou pao	3000
+长距离慢跑	chang ju li man pao	3000
+半马	ban ma	3000
+全马	quan ma	3000
+越野跑	yue ye pao	3000
+百公里	bai gong li	3000
+累计爬升	lei ji pa sheng	3000
+累计下降	lei ji xia jiang	3000
+关门时间	guan men shi jian	3000
+补给站	bu ji zhan	3000
+完赛	wan sai	3000
+领物	ling wu	3000
+定妆照	ding zhuang zhao	3000
+盐丸	yan wan	3000
+能量胶	neng liang jiao	3000
+电解质	dian jie zhi	24305
+运动饮料	yun dong yin liao	4750
+筋膜枪	jin mo qiang	3000
+泡沫轴	pao mo zhou	3000
+公路车	gong lu che	3000
+山地车	shan di che	14312
+砾石车	li shi che	3000
+折叠车	zhe die che	3000
+瓜车	gua che	3000
+气动车	qi dong che	3000
+爬坡车	pa po che	3000
+综合车	zong he che	3000
+弯把	wan ba	3000
+平把	ping ba	3000
+把立	ba li	3000
+把带	ba dai	3000
+座管	zuo guan	3000
+坐垫	zuo dian	13920
+碗组	wan zu	3000
+中轴	zhong zhou	15260
+牙盘	ya pan	3000
+曲柄	qu bing	5930
+链条	lian tiao	68650
+前拨	qian bo	3000
+后拨	hou bo	3000
+手变	shou bian	3000
+电变	dian bian	3000
+油碟	you die	3000
+线碟	xian die	3000
+圈刹	quan sha	3000
+桶轴	tong zhou	3000
+快拆	kuai chai	3000
+花鼓	hua gu	6275
+辐条	fu tiao	4485
+框高	kuang gao	3000
+碳刀	tan dao	3000
+真空胎	zhen kong tai	3000
+开口胎	kai kou tai	3000
+管胎	guan tai	3000
+补胎液	bu tai ye	3000
+撬胎棒	qiao tai bang	3000
+气嘴	qi zui	3000
+美嘴	mei zui	3000
+法嘴	fa zui	3000
+打气筒	da qi tong	3045
+便携打气筒	bian xie da qi tong	3000
+锁鞋	suo xie	3000
+锁踏	suo ta	3000
+锁片	suo pian	3000
+上锁	shang suo	14730
+零速摔	ling su shuai	3000
+拉爆	la bao	3000
+蹭风	ceng feng	3000
+破风	po feng	3000
+领骑	ling qi	3000
+摇车	yao che	3000
+踏频	ta pin	3000
+踏频器	ta pin qi	3000
+速度计	su du ji	3000
+功率计	gong lv ji	4980
+码表	ma biao	8395
+心率带	xin lv dai	3000
+骑行台	qi xing tai	3000
+骑行服	qi xing fu	3000
+骑行裤	qi xing ku	3000
+背带裤	bei dai ku	3000
+风镜	feng jing	3000
+骑行帽	qi xing mao	3000
+锁鞋套	suo xie tao	3000
+车前灯	che qian deng	3000
+雷达尾灯	lei da wei deng	3000
+水壶架	shui hu jia	3000
+尾包	wei bao	3000
+梁包	liang bao	3000
+车把包	che ba bao	3000
+链条油	lian tiao you	3000
+干性链条油	gan xing lian tiao you	3000
+湿性链条油	shi xing lian tiao you	3000
+链条蜡	lian tiao la	3000
+洗链器	xi lian qi	3000
+除油剂	chu you ji	3000
+扭力扳手	niu li ban shou	3000
+修车架	xiu che jia	3000
+绿道	lv dao	3111
+骑游	qi you	3000
+夜骑	ye qi	3000
+晨骑	chen qi	3000
+拉练	la lian	12485
+休闲骑	xiu xian qi	3000
+飞盘	fei pan	3000
+桨板	jiang ban	3000
+皮划艇	pi hua ting	6905
+浮潜	fu qian	3000
+自由潜	zi you qian	3000
+水肺	shui fei	3000
+冲浪板	chong lang ban	3000
+滑雪板	hua xue ban	12505
+露营	lu ying	35495
+深度求索	shen du qiu suo	3000
+豆包	dou bao	4570
+通义千问	tong yi qian wen	3000
+文心一言	wen xin yi yan	3000
+可灵	ke ling	3000
+混元	hun yuan	3000
+即梦	ji meng	3000
+海螺	hai luo	23320
+智谱	zhi pu	3000
+月之暗面	yue zhi an mian	3000
+阶跃星辰	jie yue xing chen	3000
+百川智能	bai chuan zhi neng	3000
+零一万物	ling yi wan wu	3000
+秘塔	mi ta	3000
+扣子	kou zi	24445
+字节跳动	zi jie tiao dong	3000
+腾讯	teng xun	187330
+阿里	a li	76690
+阿里巴巴	a li ba ba	117400
+百度	bai du	362830
+美团	mei tuan	9999
+京东	jing dong	11290
+拼多多	pin duo duo	3000
+快手	kuai shou	5790
+小红书	xiao hong shu	3000
+哔哩哔哩	bi li bi li	3000
+知乎	zhi hu	9999
+微博	wei bo	9119
+豆瓣	dou ban	17710
+得物	de wu	3000
+闲鱼	xian yu	7777
+转转	zhuan zhuan	29570
+飞书	fei shu	3000
+钉钉	ding ding	3000
+企业微信	qi ye wei xin	3000
+语雀	yu que	3000
+石墨文档	shi mo wen dang	3000
+腾讯文档	teng xun wen dang	3000
+金山办公	jin shan ban gong	3000
+滴答清单	di da qing dan	3000
+印象笔记	yin xiang bi ji	3000
+有道云笔记	you dao yun bi ji	3000
+宇树	yu shu	3000
+强脑	qiang nao	3000
+群核	qun he	3000
+云深处	yun shen chu	3000
+游科	you ke	3000
+游戏科学	you xi ke xue	3000
+米哈游	mi ha you	3000
+鹰角	ying jiao	3000
+库洛	ku luo	3000
+叠纸	die zhi	3000
+莉莉丝	li li si	3000
+西山居	xi shan ju	3000
+网易游戏	wang yi you xi	3000
+腾讯游戏	teng xun you xi	3000
+原神	yuan shen	99999
+黑神话	hei shen hua	3000
+崩铁	beng tie	3000
+绝区零	jue qu ling	3000
+鸣潮	ming chao	3000
+明日方舟	ming ri fang zhou	3000
+恋与深空	lian yu shen kong	3000
+逆水寒	ni shui han	3000
+永劫无间	yong jie wu jian	3000
+蛋仔派对	dan zai pai dui	3000
+和平精英	he ping jing ying	3000
+王者荣耀	wang zhe rong yao	3000
+瑞幸	rui xing	3000
+库迪	ku di	3000
+霸王茶姬	ba wang cha ji	3000
+喜茶	xi cha	3000
+奈雪	nai xue	3000
+茶颜悦色	cha yan yue se	3000
+蜜雪冰城	mi xue bing cheng	3333
+古茗	gu ming	3000
+沪上阿姨	hu shang a yi	3000
+茶百道	cha bai dao	3000
+一点点	yi dian dian	155545
+书亦烧仙草	shu yi shao xian cao	3000
+益禾堂	yi he tang	3000
+爷爷不泡茶	ye ye bu pao cha	3000
+茉莉奶白	mo li nai bai	3000
+去茶山	qu cha shan	3000
+阿嬷手作	a ma shou zuo	3000
+茶理宜世	cha li yi shi	3000
+星巴克	xing ba ke	48600
+皮爷咖啡	pi ye ka fei	3000
+蓝瓶咖啡	lan ping ka fei	3000
+曼咖啡	man ka fei	3000
+幸运咖	xing yun ka	3000
+挪瓦咖啡	nuo wa ka fei	3000
+永璞	yong pu	3000
+三顿半	san dun ban	3000
+隅田川	yu tian chuan	3000
+好利来	hao li lai	3345
+鲍师傅	bao shi fu	3000
+泸溪河	lu xi he	3000
+詹记	zhan ji	3000
+费大厨	fei da chu	3000
+太二	tai er	3000
+海底捞	hai di lao	9999
+巴奴	ba nu	3000
+凑凑	cou cou	3000
+呷哺呷哺	xia bu xia bu	3000
+西贝	xi bei	3000
+老乡鸡	lao xiang ji	3000
+乡村基	xiang cun ji	3000
+大米先生	da mi xian sheng	3000
+米村拌饭	mi cun ban fan	3000
+萨莉亚	sa li ya	3000
+塔斯汀	ta si ting	3000
+华莱士	hua lai shi	13000
+达美乐	da mei le	3000
+必胜客	bi sheng ke	12340
+肯德基	ken de ji	63285
+麦当劳	mai dang lao	109060
+汉堡王	han bao wang	3000
+山姆	shan mu	16710
+胖东来	pang dong lai	3000
+盒马	he ma	3000
+开市客	kai shi ke	3000
+奥乐齐	ao le qi	3000
+永辉	yong hui	3000
+大润发	da run fa	3000
+名创优品	ming chuang you pin	3000
+泡泡玛特	pao pao ma te	3000
+老铺黄金	lao pu huang jin	3000
+周大福	zhou da fu	6220
+周生生	zhou sheng sheng	3000
+六福珠宝	liu fu zhu bao	3000
+老凤祥	lao feng xiang	3000
+优衣库	you yi ku	3000
+无印良品	wu yin liang pin	3450
+宜家	yi jia	26210
+海澜之家	hai lan zhi jia	3000
+拉夫劳伦	la fu lao lun	3000
+爱马仕	ai ma shi	3000
+香奈儿	xiang nai er	8670
+路易威登	lu yi wei deng	4340
+普拉达	pu la da	3000
+古驰	gu chi	3000
+巴宝莉	ba bao li	3000
+迪奥	di ao	3000
+罗意威	luo yi wei	3000
+缪缪	mou mou	3000
+巴黎世家	ba li shi jia	3000
+赛琳	sai lin	3000
+耐克	nai ke	44985
+阿迪达斯	a di da si	18940
+新百伦	xin bai lun	3000
+彪马	biao ma	5885
+锐步	rui bu	6385
+匡威	kuang wei	3000
+万斯	wan si	3000
+安德玛	an de ma	3000
+斯凯奇	si kai qi	3000
+戴森	dai sen	3000
+追觅	zhui mi	3000
+石头科技	shi tou ke ji	3000
+科沃斯	ke wo si	3000
+添可	tian ke	3000
+徕芬	lai fen	3000
+云鲸	yun jing	3000
+美的	mei de	3000
+格力	ge li	4444
+海尔	hai er	3000
+卡萨帝	ka sa di	3000
+小天鹅	xiao tian e	21000
+方太	fang tai	3000
+老板电器	lao ban dian qi	3000
+华帝	hua di	3000
+林内	lin nei	3000
+能率	neng lv	3000
+西门子	xi men zi	149210
+博世	bo shi	3000
+日立	ri li	77940
+三菱电机	san ling dian ji	4530
+大金	da jin	14675
+摩飞	mo fei	3000
+北鼎	bei ding	3000
+小熊	xiao xiong	62875
+九阳	jiu yang	3000
+苏泊尔	su bo er	3000
+格米莱	ge mi lai	3000
+德龙	de long	3000
+百胜图	bai sheng tu	3000
+柏翠	bai cui	3000
+迈拓	mai tuo	21230
+惠家	hui jia	3000
+泰摩	tai mo	3000
+汉匠	han jiang	3000
+海氏	hai shi	3000
+高比克	gao bi ke	3000
+凯度	kai du	3000
+容声	rong sheng	4985
+美菱	mei ling	3000
+澳柯玛	ao ke ma	13905
+飞利浦	fei li pu	104970
+松下剃须刀	song xia ti xu dao	3000
+博朗	bo lang	3000
+极飞	ji fei	3000
+科比特	ke bi te	3000
+顺丰	shun feng	5040
+京东物流	jing dong wu liu	3000
+菜鸟	cai niao	120965
+中通	zhong tong	9999
+圆通	yuan tong	19510
+韵达	yun da	3000
+申通	shen tong	9940
+极兔	ji tu	3000
+德邦	de bang	9999
+邮政	you zheng	234395
+货拉拉	huo la la	3000
+滴滴	di di	43770
+高德	gao de	3000
+哈啰	ha luo	3000
+青桔	qing ju	3000
+美团单车	mei tuan dan che	3000
+神州租车	shen zhou zu che	3000
+一嗨租车	yi hai zu che	3000
+携程	xie cheng	25480
+飞猪	fei zhu	3000
+去哪儿	qu na er	10320
+同程	tong cheng	3000
+马蜂窝	ma feng wo	3170
+爱彼迎	ai bi ying	3000
+途家	tu jia	3000
+亚朵	ya duo	3000
+全季	quan ji	3000
+汉庭	han ting	3000
+桔子	ju zi	3000
+如家	ru jia	3000
+维也纳	wei ye na	43560
+丽枫	li feng	3000
+希尔顿	xi er dun	20785
+万豪	wan hao	3000
+洲际	zhou ji	8666
+凯悦	kai yue	10685
+香格里拉	xiang ge li la	70850
+丽思卡尔顿	li si ka er dun	3000
+四季酒店	si ji jiu dian	3000
+安缦	an man	3000
+悦榕庄	yue rong zhuang	3000
+柏悦	bai yue	3000
+国航	guo hang	8888
+东航	dong hang	3000
+南航	nan hang	45755
+海航	hai hang	24980
+厦航	xia hang	3000
+川航	chuan hang	3000
+深航	shen hang	7885
+春秋航空	chun qiu hang kong	12320
+吉祥航空	ji xiang hang kong	3000
+国泰航空	guo tai hang kong	3000
+新航	xin hang	4170

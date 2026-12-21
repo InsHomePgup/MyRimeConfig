@@ -196,8 +196,8 @@ sync_dir: "<Google Drive 路径>/RimeSync"
 ```
 MyRimeConfig/
 ├── rime/                          # Rime 运行时配置（唯一同步源，部署后平铺到各平台 Rime 目录）
-│   ├── cn_dicts/                  # 中文词典
-│   ├── en_dicts/                  # 英文词典
+│   ├── cn_dicts/                  # 中文词典（精干底座 + auto/modern/brands/dev 自建词库）
+│   ├── en_dicts/                  # 英文双层词典（melt_eng 热词补全 + en_full 全量精确匹配 + cn_en 混输）
 │   ├── lua/                       # Lua 脚本（雾凇 + 虎码 + 连字符英文/双拼反查）
 │   ├── opencc/                    # OpenCC 转换文件（含虎码拆分 hu_cf）
 │   ├── default.yaml               # 全局配置（方案列表、快捷键等）

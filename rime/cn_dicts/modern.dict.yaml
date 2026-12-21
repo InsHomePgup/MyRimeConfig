@@ -1,0 +1,675 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 现代高频新词（自建）：摄影修图、社交消费、电商、职场、数码与生活方式 2-4 字高频词
+# 挂在 rime_ice.dict.yaml 里 base 之前：重复词条以上面的为准。
+# 权重 = max(base 原权重, 3000)，不会压低常用词。
+# 只允许纯汉字词（>=2 字）；带字母的词放 en_dicts/cn_en_double_pinyin.txt。
+---
+name: modern
+version: "2026-12-21"
+sort: by_weight
+...
+返图	fan tu	3000
+出片	chu pian	6160
+直出	zhi chu	6666
+精修	jing xiu	4520
+约拍	yue pai	3000
+修图	xiu tu	9060
+生图	sheng tu	3000
+原图	yuan tu	40895
+废片	fei pian	3000
+原片	yuan pian	5555
+成片	cheng pian	29425
+样片	yang pian	9425
+旅拍	lv pai	3000
+扫街	sao jie	3000
+打鸟	da niao	3480
+摆拍	bai pai	9999
+抓拍	zhua pai	22280
+跟拍	gen pai	3000
+航拍	hang pai	13520
+俯拍	fu pai	3000
+仰拍	yang pai	3000
+慢门	man men	3000
+快门	kuai men	95620
+追焦	zhui jiao	3000
+跑焦	pao jiao	3000
+对焦	dui jiao	49255
+虚焦	xu jiao	3000
+过曝	guo bao	9358
+欠曝	qian bao	9358
+曝光	bao guang	167850
+宽容度	kuan rong du	5210
+动态范围	dong tai fan wei	11415
+直出色彩	zhi chu se cai	3000
+胶片模拟	jiao pian mo ni	3000
+胶片感	jiao pian gan	3000
+电影感	dian ying gan	3000
+氛围感	fen wei gan	3000
+呼吸感	hu xi gan	3000
+故事感	gu shi gan	3000
+松弛感	song chi gan	3000
+高级感	gao ji gan	3000
+网感	wang gan	3000
+通透感	tong tou gan	3000
+颗粒感	ke li gan	3000
+大三元	da san yuan	3000
+小三元	xiao san yuan	3000
+大光圈	da guang quan	3000
+全画幅	quan hua fu	3000
+半画幅	ban hua fu	3000
+中画幅	zhong hua fu	3000
+定焦	ding jiao	3000
+变焦	bian jiao	183040
+长焦	chang jiao	26015
+微距	wei ju	3123
+卡口	ka kou	12490
+转接环	zhuan jie huan	3000
+遮光罩	zhe guang zhao	4965
+快装板	kuai zhuang ban	3000
+三脚架	san jiao jia	19540
+独脚架	du jiao jia	3000
+八爪鱼	ba zhua yu	3000
+补光灯	bu guang deng	3000
+常亮灯	chang liang deng	3000
+棒灯	bang deng	3000
+柔光箱	rou guang xiang	3000
+反光板	fan guang ban	4445
+引闪器	yin shan qi	3000
+偏振镜	pian zhen jing	3000
+减光镜	jian guang jing	3000
+黑柔	hei rou	3000
+兔笼	tu long	3000
+热靴	re xue	3000
+取景器	qu jing qi	26645
+防抖	fang dou	34420
+图传	tu chuan	3000
+气吹	qi chui	3000
+防潮箱	fang chao xiang	3000
+延时摄影	yan shi she ying	3000
+星空摄影	xing kong she ying	3000
+日转夜	ri zhuan ye	3000
+包围曝光	bao wei bao guang	3000
+景深合成	jing shen he cheng	3000
+堆栈	dui zhan	3000
+白平衡	bai ping heng	43140
+色准	se zhun	3000
+色域	se yu	3000
+色差	se cha	34170
+畸变	ji bian	13965
+暗角	an jiao	3000
+眩光	xuan guang	9675
+空镜	kong jing	3000
+转场	zhuan chang	11525
+运镜	yun jing	12193
+分镜	fen jing	9999
+调色	tiao se	15930
+抠图	kou tu	6480
+降噪	jiang zao	22950
+锐化	rui hua	11255
+构图	gou tu	81445
+留白	liu bai	8340
+逆光	ni guang	14970
+侧逆光	ce ni guang	3000
+顺光	shun guang	3000
+补光	bu guang	3000
+人像	ren xiang	71300
+风光	feng guang	267325
+漫展	man zhan	5315
+吃谷	chi gu	3000
+谷子	gu zi	14200
+谷圈	gu quan	3000
+吧唧	ba ji	12760
+立牌	li pai	3000
+色纸	se zhi	5270
+痛车	tong che	3000
+痛包	tong bao	3000
+二创	er chuang	3000
+切片	qie pian	54510
+三连	san lian	8040
+一键三连	yi jian san lian	3000
+催更	cui geng	5555
+鸽了	ge le	3000
+爆更	bao geng	3000
+断更	duan geng	9999
+日更	ri geng	3000
+周更	zhou geng	9999
+弹幕	dan mu	9999
+投币	tou bi	16070
+控评	kong ping	3333
+出物	chu wu	3000
+收物	shou wu	3000
+盲盒	mang he	9912
+端盒	duan he	3000
+隐藏款	yin cang kuan	3000
+景品	jing pin	3000
+手办	shou ban	9999
+雕像	diao xiang	61630
+抽赏	chou shang	3000
+一番赏	yi fan shang	3000
+拼团	pin tuan	3000
+开团	kai tuan	9999
+截团	jie tuan	3000
+种草	zhong cao	19885
+拔草	ba cao	3000
+避雷	bi lei	7475
+踩雷	cai lei	9999
+安利	an li	81620
+平替	ping ti	3333
+国补	guo bu	3000
+百亿补贴	bai yi bu tie	3000
+凑单	cou dan	3000
+满减	man jian	9999
+跨店满减	kua dian man jian	3000
+神价	shen jia	3000
+好价	hao jia	3000
+蹲好价	dun hao jia	3000
+史低	shi di	3000
+史低价	shi di jia	3000
+闭眼入	bi yan ru	3000
+无脑冲	wu nao chong	3000
+冲鸭	chong ya	3000
+真香	zhen xiang	4170
+翻车	fan che	11160
+背刺	bei ci	9999
+大冤种	da yuan zhong	3000
+智商税	zhi shang shui	3000
+割韭菜	ge jiu cai	3000
+回血	hui xue	9999
+回本	hui ben	6275
+血亏	xue kui	3000
+血赚	xue zhuan	3333
+转手	zhuan shou	21565
+转卖	zhuan mai	9905
+闲置	xian zhi	89840
+仅退款	jin tui kuan	3000
+运费险	yun fei xian	3000
+极速退款	ji su tui kuan	3000
+核销	he xiao	59030
+囤券	dun quan	3000
+预售	yu shou	78165
+尾款	wei kuan	5210
+尾款人	wei kuan ren	3000
+定金	ding jin	28980
+订金	ding jin	38055
+现货	xian huo	152495
+首发	shou fa	102760
+抢购	qiang gou	35245
+秒杀	miao sha	9121
+黄牛	huang niu	26685
+溢价	yi jia	6559
+破发	po fa	3000
+捡漏	jian lou	3000
+保价	bao jia	9950
+价保	jia bao	3000
+售后	shou hou	131015
+延保	yan bao	5555
+以换代修	yi huan dai xiu	3000
+探店	tan dian	3000
+打卡	da ka	12930
+排队	pai dui	115920
+出餐	chu can	3000
+堂食	tang shi	3000
+自提	zi ti	12600
+拼单	pin dan	9999
+预制菜	yu zhi cai	3000
+锅气	guo qi	3000
+烟火气	yan huo qi	3000
+宝藏	bao zang	55410
+宝藏店铺	bao zang dian pu	3000
+主理人	zhu li ren	3000
+搭子	da zi	6666
+饭搭子	fan da zi	3000
+旅游搭子	lv you da zi	3000
+运动搭子	yun dong da zi	3000
+拍照搭子	pai zhao da zi	3000
+学习搭子	xue xi da zi	3000
+咖啡搭子	ka fei da zi	3000
+徒步搭子	tu bu da zi	3000
+蹲一个	dun yi ge	3000
+扩列	kuo lie	3000
+互关	hu guan	3000
+回关	hui guan	3000
+取关	qu guan	9999
+拉黑	la hei	9999
+已读乱回	yi du luan hui	3000
+秒回	miao hui	11111
+话痨	hua lao	9999
+社恐	she kong	9999
+社牛	she niu	3000
+淡人	dan ren	3000
+浓人	nong ren	3000
+脆皮年轻人	cui pi nian qing ren	3000
+早八人	zao ba ren	3000
+打工人	da gong ren	3000
+牛马	niu ma	11665
+班味	ban wei	3000
+去班味	qu ban wei	3000
+工位	gong wei	17230
+摸鱼	mo yu	23480
+带薪摸鱼	dai xin mo yu	3000
+划水	hua shui	6519
+开摆	kai bai	3000
+摆烂	bai lan	9999
+躺平	tang ping	9160
+内卷	nei juan	3000
+卷王	juan wang	3000
+内耗	nei hao	9990
+精神内耗	jing shen nei hao	3000
+情绪价值	qing xu jia zhi	3000
+提供情绪价值	ti gong qing xu jia zhi	3000
+祛魅	qu mei	3000
+硬控	ying kong	3333
+显眼包	xian yan bao	3000
+水灵灵	shui ling ling	5180
+红温	hong wen	3000
+破防	po fang	9999
+上头	shang tou	27970
+下头	xia tou	21115
+真爱粉	zhen ai fen	3000
+路人粉	lu ren fen	3000
+黑粉	hei fen	5555
+塌房	ta fang	3000
+人设	ren she	9999
+立人设	li ren she	3000
+反差感	fan cha gan	3000
+边界感	bian jie gan	3000
+钝感力	dun gan li	3000
+自洽	zi qia	3000
+治愈系	zhi yu xi	9999
+小确幸	xiao que xing	3000
+断舍离	duan she li	3000
+极简主义	ji jian zhu yi	3035
+长期主义	chang qi zhu yi	3000
+消费降级	xiao fei jiang ji	3000
+理性消费	li xing xiao fei	6805
+冲动消费	chong dong xiao fei	3000
+特种兵旅游	te zhong bing lv you	3000
+反向旅游	fan xiang lv you	3000
+城市漫步	cheng shi man bu	3000
+轻社交	qing she jiao	3000
+微度假	wei du jia	3000
+露营风	lu ying feng	3000
+山系	shan xi	3000
+机能风	ji neng feng	3000
+老钱风	lao qian feng	3000
+多巴胺	duo ba an	8985
+美拉德	mei la de	3000
+格雷系	ge lei xi	3000
+知识付费	zhi shi fu fei	3000
+信息差	xin xi cha	3000
+省流	sheng liu	3333
+省心	sheng xin	29445
+省钱	sheng qian	84205
+省力	sheng li	31010
+干货	gan huo	7375
+干货满满	gan huo man man	3000
+爆款	bao kuan	9999
+顶流	ding liu	9999
+出圈	chu quan	3000
+破圈	po quan	3000
+冷门	leng men	24990
+小众	xiao zhong	9260
+性价比	xing jia bi	199690
+质价比	zhi jia bi	3000
+心价比	xin jia bi	3000
+情绪消费	qing xu xiao fei	3000
+悦己	yue ji	3000
+悦己消费	yue ji xiao fei	3000
+微醺	wei xun	4200
+早咖晚酒	zao ka wan jiu	3000
+围炉煮茶	wei lu zhu cha	3000
+夜校	ye xiao	9620
+拼豆	pin dou	3000
+手帐	shou zhang	3000
+火漆	huo qi	3000
+滴胶	di jiao	3000
+潮玩	chao wan	3000
+毛绒	mao rong	25105
+挂件	gua jian	28880
+穿搭	chuan da	3333
+着装	zhuo zhuang	59750
+卡点	ka dian	3000
+卡顿	ka dun	9999
+卡关	ka guan	3000
+开荒	kai huang	21635
+逃课	tao ke	15475
+毕业装备	bi ye zhuang bei	3000
+退坑	tui keng	3000
+入坑	ru keng	9999
+入戏	ru xi	9620
+退烧	tui shao	7050
+发烧	fa shao	84085
+好评	hao ping	239925
+差评	cha ping	23265
+追评	zhui ping	3000
+差价	cha jia	78260
+落差	luo cha	46740
+打折	da zhe	142740
+折价	zhe jia	42630
+大件	da jian	28240
+小件	xiao jian	16475
+量产	liang chan	28385
+重磅	zhong bang	9485
+重开	chong kai	17250
+重塑	chong su	34415
+重写	chong xie	30165
+裸机	luo ji	3000
+裸奔	luo ben	17530
+带壳	dai ke	3000
+钢化膜	gang hua mo	3000
+水凝膜	shui ning mo	3000
+防窥膜	fang kui mo	3000
+续航焦虑	xu hang jiao lv	3000
+电量焦虑	dian liang jiao lv	3000
+闪充	shan chong	3000
+无线充	wu xian chong	3000
+反向充电	fan xiang chong dian	3000
+旁路供电	pang lu gong dian	3000
+满血	man xue	3000
+残血	can xue	19850
+阉割版	yan ge ban	3000
+青春版	qing chun ban	3000
+标准版	biao zhun ban	44435
+增强版	zeng qiang ban	19640
+旗舰版	qi jian ban	3385
+至尊版	zhi zun ban	3000
+典藏版	dian cang ban	5335
+联名款	lian ming kuan	3000
+限定款	xian ding kuan	3000
+复刻	fu ke	16625
+平替款	ping ti kuan	3000
+开箱	kai xiang	12315
+上手	shang shou	55965
+评测	ping ce	137090
+横评	heng ping	3000
+对比	dui bi	500277
+体验	ti yan	500407
+深度体验	shen du ti yan	3000
+避坑	bi keng	3000
+避坑指南	bi keng zhi nan	3000
+保姆级	bao mu ji	3000
+保姆级教程	bao mu ji jiao cheng	3000
+喂饭级	wei fan ji	3000
+一站式	yi zhan shi	61680
+沉浸式	chen jin shi	3000
+主打一个	zhu da yi ge	3000
+拿捏	na nie	13060
+稳了	wen le	16666
+妥妥	tuo tuo	9999
+绝绝子	jue jue zi	3000
+天花板	tian hua ban	59260
+性价比之王	xing jia bi zhi wang	3000
+闭环	bi huan	13680
+抓手	zhua shou	32680
+赋能	fu neng	9999
+对齐	dui qi	43310
+拉通	la tong	3000
+沉淀	chen dian	111660
+颗粒度	ke li du	3000
+底层逻辑	di ceng luo ji	3000
+方法论	fang fa lun	60675
+护城河	hu cheng he	9970
+心智	xin zhi	51675
+心智占领	xin zhi zhan ling	3000
+增量	zeng liang	71725
+存量	cun liang	65255
+降本增效	jiang ben zeng xiao	3000
+提质增效	ti zhi zeng xiao	3000
+痛点	tong dian	9999
+爽点	shuang dian	3000
+痒点	yang dian	3000
+槽点	cao dian	9999
+爆点	bao dian	3000
+卖点	mai dian	107505
+链路	lian lu	9617
+私域	si yu	6666
+公域	gong yu	3000
+引流	yin liu	18745
+变现	bian xian	9741
+转化	zhuan hua	281820
+复购	fu gou	5555
+留存	liu cun	56995
+拉新	la xin	3000
+促活	cu huo	3000
+种草机	zhong cao ji	3000
+话术	hua shu	9999
+脚本	jiao ben	271520
+带货	dai huo	9999
+切片带货	qie pian dai huo	3000
+达人	da ren	28160
+博主	bo zhu	9999
+主播	zhu bo	22725
+客服	ke fu	500287
+代购	dai gou	45715
+买手	mai shou	3000
+品控	pin kong	3000
+翻新机	fan xin ji	3000
+官翻	guan fan	3000
+官换	guan huan	3000
+后封	hou feng	3000
+国行	guo hang	9999
+港版	gang ban	7705
+日版	ri ban	11650
+美版	mei ban	10775
+欧版	ou ban	18330
+行货	hang huo	65130
+水货	shui huo	56195
+在保	zai bao	5555
+过保	guo bao	3000
+无拆修	wu chai xiu	3000
+全原	quan yuan	3000
+成色	cheng se	37315
+伊拉克成色	yi la ke cheng se	3000
+充新	chong xin	3000
+准新	zhun xin	3000
+箱说全	xiang shuo quan	3000
+仅拆封	jin chai feng	3000
+全新未拆	quan xin wei chai	3000
+捡垃圾	jian la ji	4470
+垃圾佬	la ji lao	3000
+图吧	tu ba	3000
+传家宝	chuan jia bao	3720
+理财产品	li cai chan pin	33630
+电子榨菜	dian zi zha cai	3000
+数字游民	shu zi you min	3000
+斜杠青年	xie gang qing nian	3000
+独立开发者	du li kai fa zhe	3000
+一人公司	yi ren gong si	9135
+超级个体	chao ji ge ti	3000
+副业	fu ye	12005
+搞钱	gao qian	3000
+攒钱	zan qian	9650
+记账	ji zhang	89675
+定投	ding tou	3000
+止盈	zhi ying	3000
+止损	zhi sun	37780
+回撤	hui che	5530
+分红	fen hong	3000
+高股息	gao gu xi	3000
+红利低波	hong li di bo	3000
+黄金饰品	huang jin shi pin	3585
+金豆	jin dou	3769
+金条	jin tiao	26835
+足金	zu jin	3850
+一口价	yi kou jia	75170
+克重	ke zhong	3000
+工费	gong fei	3000
+水贝	shui bei	3000
+打金	da jin	3000
+二手	er shou	308160
+回收	hui shou	366070
+锁单	suo dan	3000
+大定	da ding	3000
+小定	xiao ding	3000
+盲订	mang ding	3000
+哨兵模式	shao bing mo shi	3000
+露营模式	lu ying mo shi	3000
+宠物模式	chong wu mo shi	3000
+小憩模式	xiao qi mo shi	3000
+外放电	wai fang dian	3000
+家充桩	jia chong zhuang	3000
+达成率	da cheng lv	3000
+智舱	zhi cang	3000
+无感解锁	wu gan jie suo	3000
+钥匙卡片	yao shi ka pian	3000
+防晒	fang shai	81230
+防紫外线	fang zi wai xian	14575
+抗衰	kang shuai	9775
+早晚护肤	zao wan hu fu	3000
+以油养肤	yi you yang fu	3000
+精简护肤	jing jian hu fu	3000
+素颜霜	su yan shuang	3000
+气垫	qi dian	13290
+散粉	san fen	3000
+定妆	ding zhuang	3000
+遮瑕	zhe xia	7580
+修容	xiu rong	3000
+高光	gao guang	9999
+卧蚕	wo can	3000
+氛围妆	fen wei zhuang	3000
+伪素颜	wei su yan	3000
+淡妆	dan zhuang	9100
+浓妆	nong zhuang	7560
+卸妆	xie zhuang	25450
+洁面	jie mian	31425
+爽肤水	shuang fu shui	15990
+精华液	jing hua ye	17615
+乳液	ru ye	74345
+面霜	mian shuang	23055
+眼霜	yan shuang	39055
+面膜	mian mo	125495
+泥膜	ni mo	3000
+身体乳	shen ti ru	3000
+护手霜	hu shou shuang	10640
+润唇膏	run chun gao	9260
+沙龙香	sha long xiang	3000
+木质调	mu zhi diao	3000
+柑橘调	gan ju diao	3000
+花果调	hua guo diao	3000
+扩香	kuo xiang	3000
+香薰蜡烛	xiang xun la zhu	3000
+精油	jing you	80245
+除螨	chu man	9999
+祛痘	qu dou	17960
+敏感肌	min gan ji	3000
+屏障修护	ping zhang xiu hu	3000
+空气炸锅	kong qi zha guo	3000
+破壁机	po bi ji	3000
+咖啡机	ka fei ji	9155
+意式咖啡机	yi shi ka fei ji	3000
+手冲壶	shou chong hu	3000
+磨豆机	mo dou ji	3000
+拉花	la hua	3000
+萃茶机	cui cha ji	3000
+洗碗机	xi wan ji	8220
+蒸烤一体机	zheng kao yi ti ji	3000
+扫地机器人	sao di ji qi ren	3000
+扫拖一体	sao tuo yi ti	3000
+洗地机	xi di ji	3000
+吸尘器	xi chen qi	28260
+除湿机	chu shi ji	18455
+加湿器	jia shi qi	18600
+空气净化器	kong qi jing hua qi	3000
+新风系统	xin feng xi tong	3000
+净水器	jing shui qi	10695
+管线机	guan xian ji	3000
+即热饮水机	ji re yin shui ji	3000
+吹风机	chui feng ji	10660
+高速吹风机	gao su chui feng ji	3000
+电动牙刷	dian dong ya shua	4100
+冲牙器	chong ya qi	5555
+剃须刀	ti xu dao	14560
+按摩仪	an mo yi	3000
+肩颈按摩仪	jian jing an mo yi	3000
+泡脚桶	pao jiao tong	3000
+投影仪	tou ying yi	34765
+回音壁	hui yin bi	3260
+电视墙	dian shi qiang	8350
+智能门锁	zhi neng men suo	3000
+人脸识别锁	ren lian shi bie suo	3000
+猫眼	mao yan	15355
+智能猫眼	zhi neng mao yan	3000
+可视门铃	ke shi men ling	3000
+智能窗帘	zhi neng chuang lian	3000
+电动窗帘	dian dong chuang lian	3000
+智能开关	zhi neng kai guan	3000
+人体传感器	ren ti chuan gan qi	3000
+门窗传感器	men chuang chuan gan qi	3000
+水浸传感器	shui jin chuan gan qi	3000
+燃气报警器	ran qi bao jing qi	3000
+全屋智能	quan wu zhi neng	3000
+无主灯	wu zhu deng	3000
+磁吸轨道灯	ci xi gui dao deng	3000
+射灯	she deng	24115
+筒灯	tong deng	3000
+灯带	deng dai	3000
+见光不见灯	jian guang bu jian deng	3000
+极简风	ji jian feng	3000
+原木风	yuan mu feng	3000
+中古风	zhong gu feng	3000
+奶油风	nai you feng	3000
+侘寂风	cha ji feng	3000
+法式风	fa shi feng	3000
+轻奢风	qing she feng	3000
+工业风	gong ye feng	3000
+岩板	yan ban	3000
+肤感膜	fu gan mo	3000
+微水泥	wei shui ni	3000
+自流平	zi liu ping	3880
+鱼骨拼	yu gu pin	3000
+通铺	tong pu	3000
+柔光砖	rou guang zhuan	3000
+美缝	mei feng	3333
+环氧彩砂	huan yang cai sha	3000
+一门到顶	yi men dao ding	3000
+悬浮柜	xuan fu gui	3000
+洞洞板	dong dong ban	3000
+壁龛	bi kan	3000
+干湿分离	gan shi fen li	3000
+壁挂马桶	bi gua ma tong	3000
+智能马桶	zhi neng ma tong	3000
+恒温花洒	heng wen hua sa	3000
+风暖浴霸	feng nuan yu ba	3000
+烘干机	hong gan ji	13620
+热泵烘干机	re beng hong gan ji	3000
+洗烘套装	xi hong tao zhuang	3000
+母婴	mu ying	43225
+辅食	fu shi	14100
+安全座椅	an quan zuo yi	3000
+婴儿车	ying er che	3425
+遛娃神器	liu wa shen qi	3000
+绘本	hui ben	3000
+点读笔	dian du bi	3000
+猫粮	mao liang	6765
+狗粮	gou liang	9810
+主食罐	zhu shi guan	3000
+零食罐	ling shi guan	3000
+冻干	dong gan	14005
+猫砂	mao sha	3000
+豆腐砂	dou fu sha	3000
+膨润土	peng run tu	11560
+混合砂	hun he sha	3000
+猫抓板	mao zhua ban	3000
+猫爬架	mao pa jia	3000
+自动喂食器	zi dong wei shi qi	3000
+宠物饮水机	chong wu yin shui ji	3000
+智能猫砂盆	zhi neng mao sha pen	3000
+驱虫	qu chong	7777
+绝育	jue yu	6730
+疫苗	yi miao	177195
+铲屎官	chan shi guan	4444
+毛孩子	mao hai zi	3000
+哈基米	ha ji mi	3000
+多肉	duo rou	3535
+龟背竹	gui bei zhu	3000
+琴叶榕	qin ye rong	3000
+天堂鸟	tian tang niao	16050
+绿萝	lv luo	3765
+郁金香	yu jin xiang	27650
+绣球	xiu qiu	12145
+月季	yue ji	26965
+控养	kong yang	3000
+配土	pei tu	3000
+爆盆	bao pen	3000

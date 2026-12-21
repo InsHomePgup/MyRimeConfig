@@ -6,6 +6,7 @@ schema:
     - double_pinyin # 双拼反查
     - easy_english  # 英文
     - melt_eng      # 无前缀英文（支持大写）
+    - en_full       # 无前缀全量英文词海（仅精确匹配）
   description: |
     虎码官方单字
     敲 ` 鍵進入拼音反查
@@ -82,7 +83,7 @@ engine:
     - lua_translator@hyphen_translator #连字符英文串
     - table_translator
     - table_translator@english_auto #无前缀英文，超过4码时出现，支持大写开头
-    - table_translator@english_auto_more #无前缀英文补充词库（只认小写）
+    - table_translator@english_auto_more #无前缀英文补充词库（全量精确匹配，支持大小写）
     - table_translator@easy_english #临时英文
     - history_translator@historyDM # 重复上屏 电脑
     - history_translator@historyDM2 # 重复上屏 电脑2
@@ -253,10 +254,10 @@ english_auto:
   comment_format:
     - "xform/.*//" #去掉补全编码提示
 
-# easy_english 词量大得多，排在 melt_eng 后面补充
+# en_full 词量大得多（与 melt_eng 去重，约 27 万词），仅精确匹配、支持大小写，排在 melt_eng 后面补充
 english_auto_more:
-  dictionary: easy_english
-  enable_completion: true
+  dictionary: en_full
+  enable_completion: false
   enable_sentence: false
   enable_user_dict: false
   initial_quality: -2

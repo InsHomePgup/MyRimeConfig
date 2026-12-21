@@ -1,0 +1,12 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 全量英文词海入口（Tier 2，仅精确匹配）
+#
+
+---
+name: en_full
+version: "2026-12-21"
+import_tables:
+  - en_dicts/en_full
+...

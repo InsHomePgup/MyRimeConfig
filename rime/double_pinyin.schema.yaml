@@ -22,6 +22,7 @@ schema:
     https://github.com/iDvel/rime-ice
   dependencies:
     - melt_eng        # 英文输入，作为次翻译器挂载到拼音方案
+    - en_full         # 全量英文词海（仅精确匹配，关闭补全）
     - radical_pinyin  # 部件拆字，反查及辅码
 
 
@@ -79,6 +80,7 @@ engine:
     - lua_translator@*uuid               # UUID
     - table_translator@custom_phrase     # 自定义短语 custom_phrase_double.txt
     - table_translator@melt_eng          # 英文输入
+    - table_translator@en_full           # 全量英文词海（仅精确匹配）
     - table_translator@cn_en             # 中英混合词汇
     - table_translator@radical_lookup    # 部件拆字反查
     - lua_translator@*unicode            # Unicode
@@ -148,6 +150,17 @@ melt_eng:
   initial_quality: 1.1     # 初始权重
   comment_format:          # 自定义提示码
     - xform/.*//           # 清空提示码
+
+
+# 次翻译器，全量英文词海（仅精确匹配，关闭补全以保证零卡顿）
+en_full:
+  dictionary: en_full      # 挂载词库 en_full.dict.yaml
+  enable_completion: false # 禁用前缀补全，避免拉爆候选流
+  enable_sentence: false   # 禁止造句
+  enable_user_dict: false  # 禁用用户词典
+  initial_quality: 0.9     # 低于 melt_eng，仅补充冷门词/专业词
+  comment_format:          # 清空提示码
+    - xform/.*//
 
 
 # 中英混合词汇

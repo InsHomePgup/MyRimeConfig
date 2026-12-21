@@ -1,0 +1,681 @@
+# Rime dictionary
+# encoding: utf-8
+#
+# 计算机开发与 AI 工程词库（自建）：架构并发、数据库存储、前端工程化、运维安全、大模型工程
+# 挂在 rime_ice.dict.yaml 里 base 之前：重复词条以上面的为准。
+# 权重 = max(base 原权重, 3000)，不会压低常用词。
+# 只允许纯汉字词（>=2 字）；带字母的词放 en_dicts/cn_en_double_pinyin.txt。
+---
+name: dev
+version: "2026-12-21"
+sort: by_weight
+...
+幂等	mi deng	3000
+幂等性	mi deng xing	3000
+可观测	ke guan ce	3000
+可观测性	ke guan ce xing	3000
+链路追踪	lian lu zhui zong	3000
+全链路	quan lian lu	3000
+全链路追踪	quan lian lu zhui zong	3000
+火焰图	huo yan tu	3000
+性能剖析	xing neng pou xi	3000
+性能调优	xing neng tiao you	4146
+内存泄漏	nei cun xie lou	17384
+内存溢出	nei cun yi chu	14471
+内存碎片	nei cun sui pian	7143
+内存对齐	nei cun dui qi	3000
+内存池	nei cun chi	3000
+内存屏障	nei cun ping zhang	3000
+栈溢出	zhan yi chu	4832
+堆栈溢出	dui zhan yi chu	3000
+野指针	ye zhi zhen	5756
+空指针	kong zhi zhen	13994
+悬垂指针	xuan chui zhi zhen	3000
+死锁	si suo	20839
+活锁	huo suo	3000
+饥饿	ji e	63670
+竞态条件	jing tai tiao jian	3000
+数据竞争	shu ju jing zheng	3000
+线程安全	xian cheng an quan	36705
+并发	bing fa	116240
+并行	bing xing	68575
+协程	xie cheng	50000
+纤程	xian cheng	3000
+线程池	xian cheng chi	27127
+连接池	lian jie chi	15454
+对象池	dui xiang chi	3254
+无锁	wu suo	3000
+无锁队列	wu suo dui lie	3000
+自旋锁	zi xuan suo	3562
+互斥锁	hu chi suo	6729
+读写锁	du xie suo	4057
+共享锁	gong xiang suo	3303
+排他锁	pai ta suo	3000
+乐观锁	le guan suo	3232
+悲观锁	bei guan suo	3000
+间隙锁	jian xi suo	3000
+意向锁	yi xiang suo	3000
+临键锁	lin jian suo	3000
+行锁	hang suo	3000
+表锁	biao suo	3000
+分布式锁	fen bu shi suo	3000
+重入锁	chong ru suo	3000
+可重入	ke chong ru	3128
+可重入锁	ke chong ru suo	3000
+锁粒度	suo li du	3000
+锁升级	suo sheng ji	3000
+锁消除	suo xiao chu	3000
+锁粗化	suo cu hua	3000
+伪共享	wei gong xiang	3000
+缓存行	huan cun hang	3000
+分支预测	fen zhi yu ce	3000
+乱序执行	luan xu zhi xing	3000
+指令重排	zhi ling chong pai	3000
+可见性	ke jian xing	11484
+原子性	yuan zi xing	3000
+有序性	you xu xing	3080
+隔离性	ge li xing	3000
+持久性	chi jiu xing	16215
+阻塞	zu se	67335
+非阻塞	fei zu se	17652
+异步	yi bu	31260
+同步	tong bu	498870
+轮询	lun xun	3440
+长轮询	chang lun xun	3000
+短轮询	duan lun xun	3000
+多路复用	duo lu fu yong	5012
+零拷贝	ling kao bei	3000
+事件循环	shi jian xun huan	3895
+事件驱动	shi jian qu dong	9649
+宏任务	hong ren wu	3000
+微任务	wei ren wu	3000
+背压	bei ya	3305
+限流	xian liu	7455
+熔断	rong duan	7825
+熔断器	rong duan qi	11615
+降级	jiang ji	47960
+令牌桶	ling pai tong	3000
+漏桶	lou tong	3000
+滑窗限流	hua chuang xian liu	3000
+削峰填谷	xue feng tian gu	3000
+错峰	cuo feng	9999
+压测	ya ce	3000
+全链路压测	quan lian lu ya ce	3000
+雪崩效应	xue beng xiao ying	3000
+灰度	hui du	24250
+灰度发布	hui du fa bu	3000
+金丝雀发布	jin si que fa bu	3000
+蓝绿部署	lan lv bu shu	3000
+滚动更新	gun dong geng xin	3000
+热更新	re geng xin	3000
+热加载	re jia zai	3000
+热部署	re bu shu	3000
+热迁移	re qian yi	3000
+热备	re bei	3333
+冷备	leng bei	3000
+灾备	zai bei	3000
+异地多活	yi di duo huo	3000
+同城双活	tong cheng shuang huo	3000
+两地三中心	liang di san zhong xin	3000
+主备切换	zhu bei qie huan	3000
+故障转移	gu zhang zhuan yi	3000
+故障注入	gu zhang zhu ru	3000
+混沌工程	hun dun gong cheng	3000
+读写分离	du xie fen li	5110
+分库分表	fen ku fen biao	3000
+主从复制	zhu cong fu zhi	3517
+主从延迟	zhu cong yan chi	3000
+脑裂	nao lie	3000
+选主	xuan zhu	3000
+心跳检测	xin tiao jian ce	3000
+健康检查	jian kang jian cha	3000
+服务注册	fu wu zhu ce	3000
+服务发现	fu wu fa xian	3000
+服务网格	fu wu wang ge	3000
+边车模式	bian che mo shi	3000
+负载均衡	fu zai jun heng	23382
+反向代理	fan xiang dai li	7637
+正向代理	zheng xiang dai li	3000
+网关	wang guan	102245
+配置中心	pei zhi zhong xin	3000
+注册中心	zhu ce zhong xin	3000
+配置漂移	pei zhi piao yi	3000
+声明式	sheng ming shi	3000
+命令式	ming ling shi	3125
+基础设施即代码	ji chu she shi ji dai ma	3000
+微服务	wei fu wu	3000
+单体架构	dan ti jia gou	3000
+模块化单体	mo kuai hua dan ti	3000
+领域驱动设计	ling yu qu dong she ji	3000
+六边形架构	liu bian xing jia gou	3000
+整洁架构	zheng jie jia gou	3000
+事件溯源	shi jian su yuan	3000
+命令查询分离	ming ling cha xun fen li	3000
+分布式事务	fen bu shi shi wu	3367
+两阶段提交	liang jie duan ti jiao	3000
+三阶段提交	san jie duan ti jiao	3000
+最终一致	zui zhong yi zhi	3000
+最终一致性	zui zhong yi zhi xing	3000
+强一致	qiang yi zhi	3000
+强一致性	qiang yi zhi xing	3000
+弱一致	ruo yi zhi	3000
+线性一致	xian xing yi zhi	3000
+因果一致	yin guo yi zhi	3000
+单调读	dan diao du	3000
+解耦	jie ou	16350
+高内聚	gao nei ju	4367
+低耦合	di ou he	5466
+单点故障	dan dian gu zhang	4138
+高可用	gao ke yong	8040
+高并发	gao bing fa	14305
+高性能	gao xing neng	153570
+低延迟	di yan chi	3000
+高吞吐	gao tun tu	3000
+弹性伸缩	tan xing shen suo	3000
+自动扩缩容	zi dong kuo suo rong	3000
+水平扩展	shui ping kuo zhan	3000
+垂直扩展	chui zhi kuo zhan	3000
+无状态	wu zhuang tai	3000
+有状态	you zhuang tai	3000
+多租户	duo zu hu	3000
+租户隔离	zu hu ge li	3000
+优雅停机	you ya ting ji	3000
+优雅降级	you ya jiang ji	3000
+失败重试	shi bai chong shi	3000
+指数退避	zhi shu tui bi	3000
+随机抖动	sui ji dou dong	3000
+死信队列	si xin dui lie	3000
+延迟队列	yan chi dui lie	3000
+消息积压	xiao xi ji ya	3000
+消息队列	xiao xi dui lie	20665
+发布订阅	fa bu ding yue	3000
+点对点	dian dui dian	28710
+重复消费	chong fu xiao fei	3000
+顺序消息	shun xu xiao xi	3000
+事务消息	shi wu xiao xi	3000
+半消息	ban xiao xi	3000
+回溯消费	hui su xiao fei	3000
+广播消费	guang bo xiao fei	3000
+粘包	nian bao	3000
+拆包	chai bao	3250
+长连接	chang lian jie	8170
+短连接	duan lian jie	3000
+握手	wo shou	83930
+挥手	hui shou	61605
+滑动窗口	hua dong chuang kou	3550
+拥塞控制	yong se kong zhi	3000
+慢启动	man qi dong	3000
+快重传	kuai chong chuan	3000
+快恢复	kuai hui fu	3000
+队头阻塞	dui tou zu se	3000
+多路分发	duo lu fen fa	3000
+序列化	xu lie hua	38839
+反序列化	fan xu lie hua	12149
+压缩算法	ya suo suan fa	5560
+校验和	jiao yan he	6751
+哈希	ha xi	4290
+哈希表	ha xi biao	3000
+哈希冲突	ha xi chong tu	3000
+一致性哈希	yi zhi xing ha xi	3000
+散列	san lie	4730
+散列表	san lie biao	5044
+布隆过滤器	bu long guo lv qi	3000
+跳表	tiao biao	3000
+红黑树	hong hei shu	8645
+平衡树	ping heng shu	3000
+字典树	zi dian shu	4289
+前缀树	qian zhui shu	3000
+线段树	xian duan shu	17881
+树状数组	shu zhuang shu zu	8010
+并查集	bing cha ji	12269
+位图	wei tu	34335
+前缀和	qian zhui he	9402
+差分数组	cha fen shu zu	3000
+双指针	shuang zhi zhen	3000
+快慢指针	kuai man zhi zhen	3000
+单调栈	dan diao zhan	3000
+单调队列	dan diao dui lie	3000
+拓扑排序	tuo pu pai xu	4949
+最短路径	zui duan lu jing	11767
+最小生成树	zui xiao sheng cheng shu	8842
+动态规划	dong tai gui hua	18214
+贪心算法	tan xin suan fa	4067
+回溯	hui su	9470
+剪枝	jian zhi	3000
+分治	fen zhi	6315
+递归	di gui	91824
+尾递归	wei di gui	3000
+记忆化	ji yi hua	3000
+时间复杂度	shi jian fu za du	53317
+空间复杂度	kong jian fu za du	14805
+垃圾回收	la ji hui shou	21903
+逃逸分析	tao yi fen xi	3000
+引用计数	yin yong ji shu	16363
+标记清除	biao ji qing chu	3000
+分代回收	fen dai hui shou	3000
+系统调用	xi tong diao yong	32015
+上下文切换	shang xia wen qie huan	6636
+用户态	yong hu tai	9920
+内核态	nei he tai	5728
+软中断	ruan zhong duan	3583
+硬中断	ying zhong duan	3000
+缺页中断	que ye zhong duan	3000
+页表	ye biao	4806
+虚拟内存	xu ni nei cun	30080
+物理内存	wu li nei cun	17489
+写时复制	xie shi fu zhi	3000
+管道	guan dao	334400
+信号量	xin hao liang	14337
+条件变量	tiao jian bian liang	4123
+共享内存	gong xiang nei cun	15801
+套接字	tao jie zi	24868
+容器化	rong qi hua	3000
+容器编排	rong qi bian pai	3000
+无服务器	wu fu wu qi	3000
+冷启动	leng qi dong	4605
+热启动	re qi dong	3355
+云原生	yun yuan sheng	3000
+沙箱	sha xiang	3000
+隔离	ge li	205455
+资源配额	zi yuan pei e	3000
+亲和性	qin he xing	3720
+反亲和性	fan qin he xing	3000
+污点容忍	wu dian rong ren	3000
+倒排索引	dao pai suo yin	3000
+正排索引	zheng pai suo yin	3000
+聚簇索引	ju cu suo yin	3000
+非聚簇索引	fei ju cu suo yin	3000
+覆盖索引	fu gai suo yin	3000
+联合索引	lian he suo yin	3000
+唯一索引	wei yi suo yin	3000
+索引失效	suo yin shi xiao	3000
+索引下推	suo yin xia tui	3000
+最左前缀	zui zuo qian zhui	3000
+回表	hui biao	3000
+慢查询	man cha xun	3000
+执行计划	zhi xing ji hua	7664
+全表扫描	quan biao sao miao	3000
+脏读	zang du	3000
+幻读	huan du	3000
+不可重复读	bu ke chong fu du	3000
+读未提交	du wei ti jiao	3000
+读已提交	du yi ti jiao	3000
+可重复读	ke chong fu du	3000
+串行化	chuan xing hua	5490
+可串行化	ke chuan xing hua	3000
+双写一致	shuang xie yi zhi	3000
+旁路缓存	pang lu huan cun	3000
+缓存穿透	huan cun chuan tou	3000
+缓存击穿	huan cun ji chuan	3000
+缓存雪崩	huan cun xue beng	3000
+缓存预热	huan cun yu re	3000
+缓存淘汰	huan cun tao tai	3000
+热点数据	re dian shu ju	3000
+大键	da jian	3000
+热键	re jian	35330
+冷热分离	leng re fen li	3000
+落盘	luo pan	3000
+刷盘	shua pan	3000
+日志结构	ri zhi jie gou	3000
+预写日志	yu xie ri zhi	3000
+重做日志	chong zuo ri zhi	3000
+回滚日志	hui gun ri zhi	3000
+二进制日志	er jin zhi ri zhi	3000
+检查点	jian cha dian	6365
+快照	kuai zhao	23215
+多版本并发控制	duo ban ben bing fa kong zhi	3000
+表空间	biao kong jian	10336
+分片	fen pian	14765
+分区表	fen qu biao	22580
+冷数据	leng shu ju	3000
+温数据	wen shu ju	3000
+热数据	re shu ju	3000
+归档	gui dang	108925
+回填	hui tian	9640
+数据迁移	shu ju qian yi	3800
+双写	shuang xie	3000
+影子表	ying zi biao	3000
+数仓	shu cang	3000
+数据湖	shu ju hu	3000
+湖仓一体	hu cang yi ti	3000
+实时数仓	shi shi shu cang	3000
+离线数仓	li xian shu cang	3000
+宽表	kuan biao	3000
+事实表	shi shi biao	3000
+维度表	wei du biao	3000
+拉链表	la lian biao	3000
+星型模型	xing xing mo xing	3000
+雪花模型	xue hua mo xing	3000
+数据血缘	shu ju xue yuan	3000
+调度器	diao du qi	3000
+抢占式	qiang zhan shi	3000
+非抢占	fei qiang zhan	3000
+列式存储	lie shi cun chu	3000
+行式存储	hang shi cun chu	3000
+向量化执行	xiang liang hua zhi xing	3000
+物化视图	wu hua shi tu	3000
+游标	you biao	19145
+触发器	chu fa qi	22770
+存储过程	cun chu guo cheng	30890
+事务隔离	shi wu ge li	3000
+范式	fan shi	3030
+反范式	fan fan shi	3000
+外键	wai jian	14380
+主键	zhu jian	36266
+自增主键	zi zeng zhu jian	3000
+雪花算法	xue hua suan fa	3000
+脚手架	jiao shou jia	20725
+摇树优化	yao shu you hua	3000
+代码分割	dai ma fen ge	3000
+懒加载	lan jia zai	5460
+预加载	yu jia zai	4308
+预渲染	yu xuan ran	3000
+服务端渲染	fu wu duan xuan ran	3000
+客户端渲染	ke hu duan xuan ran	3000
+静态生成	jing tai sheng cheng	3000
+增量静态生成	zeng liang jing tai sheng cheng	3000
+水合	shui he	5820
+脱水	tuo shui	59990
+注水	zhu shui	18300
+虚拟列表	xu ni lie biao	3000
+骨架屏	gu jia ping	3000
+首屏	shou ping	3000
+首屏时间	shou ping shi jian	3000
+白屏	bai ping	3490
+重排	chong pai	4915
+重绘	chong hui	11631
+合成层	he cheng ceng	3000
+节流	jie liu	14630
+事件委托	shi jian wei tuo	3000
+事件冒泡	shi jian mao pao	3000
+事件捕获	shi jian bu huo	3000
+跨域	kua yu	6277
+预检请求	yu jian qing qiu	3000
+同源策略	tong yuan ce lve	3000
+微前端	wei qian duan	3000
+低代码	di dai ma	3000
+无代码	wu dai ma	3000
+响应式布局	xiang ying shi bu ju	3000
+流式布局	liu shi bu ju	3000
+弹性布局	tan xing bu ju	3000
+网格布局	wang ge bu ju	3000
+暗黑模式	an hei mo shi	3000
+无障碍	wu zhang ai	38495
+国际化	guo ji hua	290280
+本地化	ben di hua	57425
+组件库	zu jian ku	3000
+设计系统	she ji xi tong	3000
+状态管理	zhuang tai guan li	3000
+路由守卫	lu you shou wei	3000
+请求拦截	qing qiu lan jie	3000
+响应拦截	xiang ying lan jie	3000
+单页应用	dan ye ying yong	3000
+多页应用	duo ye ying yong	3000
+热模块替换	re mo kuai ti huan	3000
+增量编译	zeng liang bian yi	3000
+编译产物	bian yi chan wu	3000
+构建产物	gou jian chan wu	3000
+包管理器	bao guan li qi	3514
+依赖注入	yi lai zhu ru	12049
+控制反转	kong zhi fan zhuan	4849
+面向切面	mian xiang qie mian	3000
+面向对象	mian xiang dui xiang	50950
+函数式编程	han shu shi bian cheng	5062
+泛型	fan xing	25331
+多态	duo tai	28648
+封装	feng zhuang	183832
+继承	ji cheng	280045
+抽象	chou xiang	122345
+接口隔离	jie kou ge li	3000
+单一职责	dan yi zhi ze	3000
+开闭原则	kai bi yuan ze	4940
+里氏替换	li shi ti huan	3000
+依赖倒置	yi lai dao zhi	3000
+代码审查	dai ma shen cha	3000
+代码评审	dai ma ping shen	3000
+代码异味	dai ma yi wei	3000
+重构	chong gou	31315
+技术债	ji shu zhai	3000
+技术债务	ji shu zhai wu	3000
+变基	bian ji	3333
+合并请求	he bing qing qiu	3000
+拉取请求	la qu qing qiu	3000
+挑拣提交	tiao jian ti jiao	3000
+冲突解决	chong tu jie jue	3000
+分支保护	fen zhi bao hu	3000
+持续集成	chi xu ji cheng	4388
+持续部署	chi xu bu shu	3000
+持续交付	chi xu jiao fu	3000
+流水线	liu shui xian	43095
+制品库	zhi pin ku	3000
+镜像仓库	jing xiang cang ku	3000
+语义化版本	yu yi hua ban ben	3000
+变更日志	bian geng ri zhi	3000
+回滚	hui gun	21163
+回退	hui tui	3630
+回源	hui yuan	3000
+回放	hui fang	71585
+回显	hui xian	3000
+传参	chuan can	9999
+透传	tou chuan	3000
+重试	chong shi	28500
+重连	chong lian	3333
+重入	chong ru	3000
+重放	chong fang	14845
+校验	jiao yan	61435
+埋点	mai dian	3000
+无痕埋点	wu hen mai dian	3000
+全埋点	quan mai dian	3000
+告警	gao jing	3000
+监控告警	jian kong gao jing	3000
+排障	pai zhang	3000
+复盘	fu pan	3140
+值班	zhi ban	180605
+封板	feng ban	3000
+提测	ti ce	3000
+冒烟测试	mao yan ce shi	3000
+回归测试	hui gui ce shi	3000
+单元测试	dan yuan ce shi	22677
+集成测试	ji cheng ce shi	3699
+端到端测试	duan dao duan ce shi	3000
+基准测试	ji zhun ce shi	3000
+混沌测试	hun dun ce shi	3000
+渗透测试	shen tou ce shi	3000
+覆盖率	fu gai lv	55210
+断言	duan yan	36785
+桩函数	zhuang han shu	3000
+模拟对象	mo ni dui xiang	3000
+抓包	zhua bao	7893
+调优	tiao you	9999
+调参	tiao can	3000
+瓶颈	ping jing	153730
+容错	rong cuo	16560
+鲁棒性	lu bang xing	3000
+可扩展性	ke kuo zhan xing	19331
+可维护性	ke wei hu xing	11476
+可读性	ke du xing	24450
+复用性	fu yong xing	3000
+兼容性	jian rong xing	96335
+向后兼容	xiang hou jian rong	3000
+向前兼容	xiang qian jian rong	3000
+弃用	qi yong	5555
+废弃	fei qi	74645
+分页	fen ye	209995
+游标分页	you biao fen ye	3000
+深分页	shen fen ye	3000
+防重	fang chong	3000
+去重	qu chong	9999
+脱敏	tuo min	13585
+加盐	jia yan	19395
+零信任	ling xin ren	3000
+单点登录	dan dian deng lu	3000
+多因素认证	duo yin su ren zheng	3000
+双因素认证	shuang yin su ren zheng	3000
+最小权限	zui xiao quan xian	3000
+提权	ti quan	5555
+越权	yue quan	18935
+水平越权	shui ping yue quan	3000
+垂直越权	chui zhi yue quan	3000
+数据脱敏	shu ju tuo min	3000
+防重放	fang chong fang	3000
+重放攻击	chong fang gong ji	3000
+防刷	fang shua	3000
+风控	feng kong	3000
+蜜罐	mi guan	3265
+堡垒机	bao lei ji	3000
+跳板机	tiao ban ji	3000
+零日漏洞	ling ri lou dong	3000
+跨站脚本	kua zhan jiao ben	3000
+跨站请求伪造	kua zhan qing qiu wei zao	3000
+注入攻击	zhu ru gong ji	3000
+供应链攻击	gong ying lian gong ji	3000
+中间人攻击	zhong jian ren gong ji	3000
+拒绝服务	ju jue fu wu	15355
+分布式拒绝服务	fen bu shi ju jue fu wu	3000
+暴力破解	bao li po jie	4005
+撞库	zhuang ku	3000
+脱库	tuo ku	3000
+钓鱼攻击	diao yu gong ji	3000
+木马	mu ma	283425
+勒索软件	le suo ruan jian	3000
+后门	hou men	75480
+逆向工程	ni xiang gong cheng	4815
+反编译	fan bian yi	10644
+混淆	hun xiao	72665
+加壳	jia ke	3000
+脱壳	tuo ke	15075
+签名验签	qian ming yan qian	3000
+非对称加密	fei dui chen jia mi	3249
+对称加密	dui chen jia mi	3943
+公钥	gong yao	9850
+私钥	si yao	6345
+数字证书	shu zi zheng shu	19860
+证书链	zheng shu lian	3000
+密钥轮换	mi yao lun huan	3000
+安全审计	an quan shen ji	3000
+合规	he gui	25715
+隐私计算	yin si ji suan	3000
+同态加密	tong tai jia mi	3000
+联邦学习	lian bang xue xi	3000
+差分隐私	cha fen yin si	3000
+大语言模型	da yu yan mo xing	3000
+小模型	xiao mo xing	3000
+基座模型	ji zuo mo xing	3000
+开源模型	kai yuan mo xing	3000
+闭源模型	bi yuan mo xing	3000
+多模态	duo mo tai	3000
+提示词	ti shi ci	9999
+提示工程	ti shi gong cheng	3000
+上下文工程	shang xia wen gong cheng	3000
+上下文窗口	shang xia wen chuang kou	3000
+长上下文	chang shang xia wen	3000
+词元	ci yuan	3000
+词嵌入	ci qian ru	3000
+向量库	xiang liang ku	3000
+向量数据库	xiang liang shu ju ku	3000
+检索增强	jian suo zeng qiang	3000
+检索增强生成	jian suo zeng qiang sheng cheng	3000
+重排序	chong pai xu	3000
+重排模型	chong pai mo xing	3000
+召回率	zhao hui lv	3000
+准确率	zhun que lv	35505
+精确率	jing que lv	3000
+粗排	cu pai	3000
+精排	jing pai	3000
+混排	hun pai	3000
+分块	fen kuai	25870
+语料	yu liao	3000
+语料库	yu liao ku	3000
+预训练	yu xun lian	3000
+后训练	hou xun lian	3000
+微调	wei tiao	32355
+指令微调	zhi ling wei tiao	3000
+全参微调	quan can wei tiao	3000
+低秩适配	di zhi shi pei	3000
+偏好对齐	pian hao dui qi	3000
+强化学习	qiang hua xue xi	3000
+人类反馈	ren lei fan kui	3000
+蒸馏	zheng liu	32935
+知识蒸馏	zhi shi zheng liu	3000
+量化	liang hua	121450
+权重量化	quan zhong liang hua	3000
+投机解码	tou ji jie ma	3000
+注意力机制	zhu yi li ji zhi	3000
+自注意力	zi zhu yi li	3000
+交叉注意力	jiao cha zhu yi li	3000
+键值缓存	jian zhi huan cun	3000
+首字延迟	shou zi yan chi	3000
+张量并行	zhang liang bing xing	3000
+流水线并行	liu shui xian bing xing	3000
+数据并行	shu ju bing xing	3000
+专家并行	zhuan jia bing xing	3000
+混合专家	hun he zhuan jia	3000
+算子	suan zi	3645
+算子融合	suan zi rong he	3000
+推理加速	tui li jia su	3000
+推理引擎	tui li yin qing	3000
+智能体	zhi neng ti	3000
+工作流	gong zuo liu	3000
+工具调用	gong ju diao yong	3000
+函数调用	han shu diao yong	54803
+思维链	si wei lian	3000
+结构化输出	jie gou hua shu chu	3000
+护栏	hu lan	32035
+安全护栏	an quan hu lan	3000
+幻觉	huan jue	56655
+辅助编程	fu zhu bian cheng	3000
+代码补全	dai ma bu quan	3000
+代码生成	dai ma sheng cheng	8430
+过拟合	guo ni he	4818
+欠拟合	qian ni he	3000
+正则化	zheng ze hua	3000
+归一化	gui yi hua	9568
+梯度下降	ti du xia jiang	4300
+反向传播	fan xiang chuan bo	3000
+激活函数	ji huo han shu	3000
+损失函数	sun shi han shu	3684
+学习率	xue xi lv	3000
+批大小	pi da xiao	3000
+超参数	chao can shu	3000
+交叉熵	jiao cha shang	3000
+余弦相似度	yu xian xiang si du	3000
+欧氏距离	ou shi ju li	3000
+点积	dian ji	11945
+稀疏向量	xi shu xiang liang	3000
+稠密向量	chou mi xiang liang	3000
+混合检索	hun he jian suo	3000
+知识图谱	zhi shi tu pu	3000
+实体抽取	shi ti chou qu	3000
+情感分析	qing gan fen xi	3000
+意图识别	yi tu shi bie	3000
+槽位填充	cao wei tian chong	3000
+语音识别	yu yin shi bie	10660
+语音合成	yu yin he cheng	4280
+图像识别	tu xiang shi bie	3143
+目标检测	mu biao jian ce	3000
+语义分割	yu yi fen ge	3000
+文生图	wen sheng tu	3000
+图生图	tu sheng tu	3000
+图生视频	tu sheng shi pin	3000
+文生视频	wen sheng shi pin	3000
+扩散模型	kuo san mo xing	3000
+潜空间	qian kong jian	3000
+控制网	kong zhi wang	3000
+局部重绘	ju bu chong hui	3000
+高清放大	gao qing fang da	3000
+端侧推理	duan ce tui li	3000
+云端推理	yun duan tui li	3000
+算力	suan li	9999
+异构计算	yi gou ji suan	3000
+显卡集群	xian ka ji qun	3000
+训推一体	xun tui yi ti	3000
+评测集	ping ce ji	3000
+基准集	ji zhun ji	3000
+红队测试	hong dui ce shi	3000
+提示注入	ti shi zhu ru	3000
+越狱攻击	yue yu gong ji	3000
+模型对齐	mo xing dui qi	3000
+温度系数	wen du xi shu	4445
+采样策略	cai yang ce lve	3000
+束搜索	shu sou suo	3000
+贪婪解码	tan lan jie ma	3000
