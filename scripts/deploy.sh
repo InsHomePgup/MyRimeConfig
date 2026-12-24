@@ -66,6 +66,7 @@ mkdir -p "$RIME_DIR"
 # 但被 exclude 的路径不会被删，用户词库、同步目录等都靠这里保住
 if command -v rsync &>/dev/null; then
     rsync -a --delete \
+        --filter='P private_phrase*.txt' \
         --exclude='*.trime.yaml' \
         --exclude='build/' \
         --exclude='sync/' \

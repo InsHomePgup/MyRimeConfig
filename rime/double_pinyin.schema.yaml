@@ -79,6 +79,7 @@ engine:
     - lua_translator@*lunar              # 农历
     - lua_translator@*uuid               # UUID
     - table_translator@custom_phrase     # 自定义短语 custom_phrase_double.txt
+    - lua_translator@*private_phrase     # 个人短语 private_phrase.txt（不入库）
     - table_translator@melt_eng          # 英文输入
     - table_translator@en_full           # 全量英文词海（仅精确匹配）
     - table_translator@cn_en             # 中英混合词汇
@@ -187,6 +188,10 @@ custom_phrase:
   enable_completion: false # 补全提示
   enable_sentence: false   # 禁止造句
   initial_quality: 99      # custom_phrase 的权重应该比 pinyin 和 melt_eng 大
+
+# 个人短语（姓名、手机号等），文件不入库，格式见 private_phrase.txt 和 lua/private_phrase.lua
+private_phrase:
+  file: private_phrase.txt
 
 
 # Emoji

@@ -8,7 +8,8 @@
                  也可以用环境变量 YUANSHU_HOST 提供。
 
 做两件事：
-1. 配置：比对仓库 rime/ 下已跟踪的文件和手机 RimeUserData/ 下的同名文件，只上传有变化的。
+1. 配置：比对仓库 rime/ 下已跟踪或未提交的配置文件（以及本机存在的 private_phrase.txt）和手机
+   RimeUserData/ 下的同名文件，只上传有变化的。
    手机上的 *.userdb、user.yaml、installation.yaml、build/ 不会被动到；
    手机上多出来的文件只列出来，不删除。
 2. 用户词库：把电脑同步目录（Google Drive 的 RimeSync）里各设备导出的 *.userdb.txt
@@ -45,6 +46,9 @@ REMOTE_ROOT = "RimeUserData"
 
 # rime/ 下只有 Android 主题不传到 iOS
 EXCLUDES = ["*.trime.yaml"]
+# 不入库但属于本机配置、需要一起传到手机的文件（存在才传）
+LOCAL_CONFIG_FILES = ("private_phrase.txt",)
+INFO_FILE = os.path.join(REPO_DIR, "info.json")
 SKIN_ROOT = "Skins"
 
 
@@ -115,6 +119,58 @@ def tracked_files():
     return files
 
 
+def apply_info():
+    """把仓库根目录的 info.json（编码 -> 内容）写成 rime/private_phrase.txt。"""
+    if not os.path.isfile(INFO_FILE):
+        return 0, False
+    try:
+        with open(INFO_FILE, encoding="utf-8") as fh:
+            info = json.load(fh)
+    except (OSError, ValueError) as e:
+        sys.exit("!!! 读取 info.json 失败: %s" % e)
+    if not isinstance(info, dict) or not info:
+        sys.exit("!!! info.json 必须是非空的 {编码: 内容} 对象")
+    lines = []
+    for code, value in info.items():
+        if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z]+", code):
+            sys.exit("!!! info.json 的编码只能用英文字母: %r" % (code,))
+        if not isinstance(value, str) or not value.strip():
+            sys.exit("!!! info.json 里 %s 的内容必须是非空字符串" % code)
+        if any(ch in value for ch in "\t\r\n"):
+            sys.exit("!!! info.json 里 %s 的内容不能包含制表符或换行" % code)
+        lines.append("%s\t%s" % (code.lower(), value.strip()))
+    text = ("# 由 scripts/deploy-yuanshu.py 根据 info.json 生成；修改请改 info.json。\n"
+            + "\n".join(lines) + "\n")
+    target = os.path.join(RIME_DIR, "private_phrase.txt")
+    old = None
+    if os.path.isfile(target):
+        with open(target, encoding="utf-8") as fh:
+            old = fh.read()
+    if old == text:
+        return len(lines), True
+    tmp = target + ".tmp"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, target)
+    return len(lines), False
+
+
+def config_files():
+    """仓库跟踪的配置、未提交的新配置，加上本机存在的不入库文件（如 private_phrase.txt）。"""
+    files = tracked_files()
+    out = subprocess.check_output(
+        ["git", "-C", RIME_DIR, "ls-files", "--others", "--exclude-standard", "-z"])
+    for f in out.decode("utf-8").split("\0"):
+        if (f and f not in files
+                and not any(fnmatch.fnmatch(os.path.basename(f), p) for p in EXCLUDES)):
+            files.append(f)
+    for f in LOCAL_CONFIG_FILES:
+        if os.path.isfile(os.path.join(RIME_DIR, f)) and f not in files:
+            files.append(f)
+    return files
+
+
 def removed_files():
     """仓库历史里出现过、但当前已被删除的路径（用于判断手机上哪些文件已过期）。"""
     out = subprocess.check_output(
@@ -128,7 +184,7 @@ def removed_files():
 def sync_config(fb, dry_run, prune=False):
     """上传有变化的配置；prune 时删掉手机上的、已从仓库删除的文件。"""
     print(">>> 比对配置文件...")
-    files = tracked_files()
+    files = config_files()
     remote = {}
     for d in sorted({os.path.dirname(f) for f in files}):
         listing = fb.list_dir(d)
@@ -352,6 +408,10 @@ def main():
         sys.exit("!!! 连不上 %s：%s\n    确认手机和电脑在同一网络，且元书的 WiFi 传输页面开着" % (args.host, e))
 
     print(">>> 目标: %s/%s" % (fb.base, REMOTE_ROOT))
+    if os.path.isfile(INFO_FILE):
+        count, unchanged = apply_info()
+        print(">>> info.json -> private_phrase.txt：%d 条%s"
+              % (count, "（未变化）" if unchanged else ""))
     changed = sync_config(fb, args.dry_run, prune=args.prune)
     uploaded = 0 if args.no_userdb else sync_userdb(fb, args.sync_dir, args.dry_run)
     skin = sync_skin(fb, args.dry_run) if args.skin else 0

@@ -29,6 +29,8 @@ PROTECTED_DIRS = ("build", "sync")
 PROTECTED_DIR_PATTERNS = ("*.userdb",)
 EXCLUDED_FILES = ("user.yaml", "installation.yaml", "weasel.custom.yaml")
 EXCLUDED_FILE_PATTERNS = ("*.userdb.txt", "*.trime.yaml")
+# 本机个人文件：存在就同步，仓库里没有时也不删除目标目录里的
+LOCAL_ONLY_FILE_PATTERNS = ("private_phrase*.txt",)
 
 
 def is_wsl():
@@ -115,6 +117,10 @@ def is_excluded_file(name):
     return _matches_any(name, EXCLUDED_FILES, EXCLUDED_FILE_PATTERNS)
 
 
+def is_local_only_file(name):
+    return any(fnmatch.fnmatch(name, pat) for pat in LOCAL_ONLY_FILE_PATTERNS)
+
+
 def _same_file(src_path, dst_path):
     st_src = src_path.stat()
     st_dst = dst_path.stat()
@@ -193,6 +199,8 @@ def sync_files(src_dir, dst_dir, dry_run=False, excludes=()):
                     continue
                 rel_file = rel_root / name if rel_root != Path(".") else Path(name)
                 if rel_file not in src_files:
+                    if is_local_only_file(name):
+                        continue
                     deleted.append(rel_file)
                     if not dry_run:
                         (Path(root) / name).unlink()

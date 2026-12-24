@@ -9,6 +9,10 @@ user.yaml
 *.userdb.txt
 sync/
 
+# 个人数据（姓名、手机号、身份证等），只留在本机
+info.json
+rime/private_phrase.txt
+
 # Rime 编译产物
 build/
 

@@ -135,7 +135,7 @@ python3 skins/demo.py   # 在电脑上画预览图到 skins/build/（需要 Pill
 
 如果元书使用的是独立共享目录，需确保本仓库依赖的所有 schema、dict、lua、opencc 文件一并导入，不能只单独导入某一个方案文件。
 
-部署脚本只覆盖 repo 里的配置文件，Rime 目录下的用户词库（`*.userdb`）、`user.yaml`、`installation.yaml`、`sync/` 不会被删除或覆盖。
+部署脚本只覆盖 repo 里的配置文件，Rime 目录下的用户词库（`*.userdb`）、`user.yaml`、`installation.yaml`、`sync/` 不会被删除或覆盖；本机的 `private_phrase.txt` 存在时会一起同步，不存在时也不会删掉目标目录里已有的。
 
 ---
 
@@ -162,6 +162,26 @@ iOS（元书）：运行 `python3 scripts/deploy-yuanshu.py <手机地址>`；An
 ```bash
 release-it --ci
 ```
+
+### 个人短语（姓名 / 手机号 / 身份证）
+
+自然码双拼里输入 `xm`（姓名）、`sf`（身份证号）、`sj`（手机号），这几个编码的第一候选会直接出对应信息，正常的双拼候选顺延到后面，仍可用数字键选择。抢票时不用逐个手打。
+
+个人数据放在仓库根目录的 `info.json`（已加入 `.gitignore`，不会进公开仓库）：
+
+```json
+{
+  "xm": "你的姓名",
+  "sf": "你的身份证号",
+  "sj": "你的手机号"
+}
+```
+
+可以用 `python3 scripts/setup_private_phrase.py` 交互式生成或修改。`scripts/deploy-yuanshu.py` 部署时会自动把它转换成手机的 `RimeUserData/private_phrase.txt` 一起上传（每次部署都从 `info.json` 重新生成）；桌面端 `deploy.py` / `deploy.sh` 会同步仓库 `rime/` 下的 `private_phrase.txt`（没有 `info.json` 时也可直接手工维护该文件，每行 `编码<Tab>内容`）。
+
+- 编码只能用英文字母，匹配不区分大小写；同一编码写多行会按顺序出多个候选。
+- `xm` / `sf` / `sj` 本身也是自然码双拼音节（如 `xm` 是 xian、`sf` 是 sen、`sj` 是 san），个人候选固定排第一，正常双拼第一候选顺延为第二，仍可用数字键 `2` 选择。
+- 改完重新部署；iOS 用 `deploy-yuanshu.py` 传完后在元书里点「重新部署」。
 
 ### 用户词库同步（各设备学到的词）
 
@@ -221,6 +241,7 @@ MyRimeConfig/
 │   ├── deploy.py                  # 全平台桌面端部署脚本（--long-terms 挂载长词库 / --minimal 跳过 optional/）
 │   ├── deploy.sh                  # 部署脚本（macOS / Linux / Windows Git Bash）
 │   ├── deploy-yuanshu.py          # 部署脚本（iOS 元书，经 WiFi 传输）
+│   ├── setup_private_phrase.py    # 生成不入库的个人短语 rime/private_phrase.txt
 │   ├── dictlib.py                 # 词库脚本共用工具（8105 字表、自然码编码、词典解析）
 │   ├── dict_report.py             # 词库现状报告
 │   ├── probe_rank.py              # 候选排序探针（改动前后 top-5 对比）
