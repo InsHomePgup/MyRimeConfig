@@ -15,4 +15,4 @@ schema_sync = require("schema_sync") -- 所有窗口共用同一个方案
 hyphen_processor = require("hyphen_processor") -- 连字符英文串处理器
 hyphen_segmentor = require("hyphen_segmentor") -- 连字符英文串分段器
 hyphen_translator = require("hyphen_translator") -- 连字符英文串翻译器
-digit_punct_processor = require("digit_punct_processor") -- 数字后 : / . 直接上屏半角
+digit_punct_processor = require("digit_punct_processor") -- 数字/英文后 . 直接上屏半角，数字后 : 也半角
