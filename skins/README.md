@@ -52,14 +52,19 @@ python3 scripts/deploy-yuanshu.py <手机地址> --skin --no-userdb   # 同步 R
 ## 键盘和跳转关系
 
 ```
-拼音键盘 pinyinPortrait（26 键，中英共用一套，中英键切 RIME 的 ascii_mode）
- ├─ 123 ─────────→ 主符号页 symbolicPortrait（类型 symbolMain，数字行 + 常用中文标点）
+拼音键盘 pinyinPortrait（26 键，中英共用布局，中英键切 RIME 的 ascii_mode）
+英文键盘 alphabeticPortrait（alphabetic，同布局，123 默认进英文符号页）
+ ├─ 123（中文态）─→ 主符号页 symbolicPortrait（类型 symbolMain，数字行 + 常用中文标点）
  │                   ├─ 符号 ──→ 更多符号「常用」symbolCommonPortrait
  │                   │            └─ 底部分类栏：常用 / 中 / 英 / 括号 / 货币 / 数学 / 序号
- │                   │               每个分类是一个自定义键盘 symbol<Name>Portrait；左下 123 回主符号页
+ │                   │               每个分类是一个自定义键盘 symbol<Name>Portrait；左下 123 按 ascii_mode 回 symbolMain / symbolMainEn
  │                   └─ 12/34 ─→ 九宫格数字键盘 numericPortrait
- │                                └─ 符号 → 主符号页
- └─ 各键盘左下角的蓝色 ← 都是 returnPrimaryKeyboard，回拼音键盘
+ │                                └─ 符号 → 主符号页 symbolMain
+ ├─ 123（英文态）─→ 英文主符号页 symbolicEnPortrait（类型 symbolMainEn，数字行 + 半角英文标点）
+ │                   ├─ 符号 ──→ 更多符号「英」symbolEnPortrait
+ │                   └─ 12/34 ─→ 英文九宫格数字键盘 numericEnPortrait（顶部英文快捷符号栏）
+ │                                └─ 符号 → 英文主符号页 symbolMainEn
+ └─ 各键盘左下角的蓝色 ← 都是 returnPrimaryKeyboard，回主键盘
 ```
 
 - 拼音键盘底行：`123` / `，`（上划 `。`，长按横滑选 `` 换行/。/？/！/@/]/` ``）/ 空格（显示方案名）/ 中英 / 回车。

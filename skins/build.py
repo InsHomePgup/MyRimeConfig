@@ -34,12 +34,16 @@ from spec import (
     EDGE_VISUAL,
     NUMERIC_LEFT,
     NUMERIC_TOOLBAR,
+    NUMERIC_TOOLBAR_EN,
     PUNCT_LONG_ITEMS,
     ROW1,
     ROW2,
     ROW3,
     SKIN_NAME,
     SYMBOL_BAR,
+    SYMBOL_BAR_EN,
+    SYMBOL_MAIN_EN_ROW2,
+    SYMBOL_MAIN_EN_ROW3,
     SYMBOL_MAIN_ROW1,
     SYMBOL_MAIN_ROW2,
     SYMBOL_MAIN_ROW3,
@@ -379,8 +383,28 @@ def row(*cells):
     return {"HStack": {"subviews": [{"Cell": c} for c in cells]}}
 
 
+def ascii_symbol_notifications(s, prefix, bg_name, fg_name):
+    """按 RIME ascii_mode 切换 123 键打开中文或英文主符号页。"""
+    off_name = prefix + "AsciiOffNotification"
+    on_name = prefix + "AsciiOnNotification"
+    for name, value, target in (
+        (off_name, False, "symbolMain"),
+        (on_name, True, "symbolMainEn"),
+    ):
+        s.add(name, {
+            "notificationType": "rime",
+            "rimeNotificationType": "optionChanged",
+            "rimeOptionName": "ascii_mode",
+            "rimeOptionValue": value,
+            "backgroundStyle": bg_name,
+            "foregroundStyle": fg_name,
+            "action": {"keyboardType": target},
+        })
+    return [off_name, on_name]
+
+
 # ---------------------------------------------------------------- 中文（字母）键盘
-def pinyin_keyboard(mode):
+def pinyin_keyboard(mode, default_ascii=False):
     s = Sheet(mode)
     k = 0.1                                   # 一个字母键占整行宽度的比例
     side = (1 - 9 * k) / 2                    # 第二行两端多出来的半个键
@@ -400,8 +424,11 @@ def pinyin_keyboard(mode):
 
     # 底行：123 / ，。 / 空格 / 中英 / 回车（比例取自微信输入法；不放 Emoji 键，用 iOS 自带的 Emoji 键盘）
     # 同微信：123 进符号键盘（数字行 + 标点），符号键盘上的「12/34」再进九宫格数字键盘
-    num = s.func_key("numericButton", s.text("numericForeground", "123"),
-                     {"keyboardType": "symbolMain"}, 0.15)
+    default_sym_kb = "symbolMainEn" if default_ascii else "symbolMain"
+    num_fg = s.text("numericForeground", "123")
+    num_notifs = ascii_symbol_notifications(s, "numeric", s.bg("func"), num_fg)
+    num = s.func_key("numericButton", num_fg,
+                     {"keyboardType": default_sym_kb}, 0.15, notification=num_notifs)
     punct_hint = s.hint("punctButton", "，", swipe_up_label="。")
     s.add("hintSelectedBackground", {
         "buttonStyleType": "geometry",
@@ -532,11 +559,13 @@ def return_key(s, width):
 
 
 # ---------------------------------------------------------------- 数字键盘
-def numeric_keyboard(mode):
+def numeric_keyboard(mode, english=False):
     """九宫格数字键盘，按列排：左列符号，中间 3×4 数字，右列删除 / 空格 / 换行（换行占两格高，同 iOS 数字键盘）。"""
     s = Sheet(mode)
     side = 0.17
     third = 1 / 3    # 中间列里每个键占这一行的 1/3
+    sym_target = "symbolMainEn" if english else "symbolMain"
+    toolbar_syms = NUMERIC_TOOLBAR_EN if english else NUMERIC_TOOLBAR
 
     def digit(d):
         return s.symbol_key("digit%sButton" % d, d, {"symbol": d}, third, size=24)
@@ -547,7 +576,7 @@ def numeric_keyboard(mode):
     s.add("sideColumn", {"size": {"width": pct(side)}})
     s.add("middleColumn", {"size": {"width": pct(1 - 2 * side)}})
     symbols = s.func_key("symbolicButton", s.text("symbolicForeground", "符号"),
-                         {"keyboardType": "symbolMain"}, third, kind="key")
+                         {"keyboardType": sym_target}, third, kind="key")
     space = s.func_key("spaceButton", s.text("spaceForeground", "空格"), "space")
     enter = s.enter(side)
     s.d[enter]["size"] = {"height": pct(0.5)}   # 在列里取高度：占两格
@@ -568,52 +597,60 @@ def numeric_keyboard(mode):
         ]),
         column("sideColumn", [{"Cell": c} for c in (backspace, space, enter)]),
     ]}}]
-    toolbar = symbol_toolbar(s, NUMERIC_TOOLBAR)
+    toolbar = symbol_toolbar(s, toolbar_syms)
     return s.frame(toolbar, layout)
 
 
 # ---------------------------------------------------------------- 符号键盘
 # 微信输入法的符号键盘分两层：
-# - 主符号页（自定义类型 symbolMain，不用 symbolic）：数字 + 常用中文标点，「符号」键进入更多符号；
+# - 主符号页（自定义类型 symbolMain / symbolMainEn，不用 symbolic）：数字 + 常用中/英文标点，「符号」键进入更多符号；
 # - 更多符号：底部是一排分类，每个分类在这里是一个自定义键盘，点分类就切过去。
 #   第一个分类（时钟图标）照微信截图；其余分类的内容是自拟的常用符号，以后可按微信截图对齐。
 # SYMBOL_BAR、SYMBOL_PAGES 均在 spec.py 中与 Trime 共享
 
 
-def symbolic_keyboard(mode):
-    """主符号页，照微信截图。"""
+def symbolic_keyboard(mode, english=False):
+    """主符号页，照微信截图；english=True 为半角英文符号页。"""
     s = Sheet(mode)
     k = 0.1
+    row2 = SYMBOL_MAIN_EN_ROW2 if english else SYMBOL_MAIN_ROW2
+    row3 = SYMBOL_MAIN_EN_ROW3 if english else SYMBOL_MAIN_ROW3
+    bar = SYMBOL_BAR_EN if english else SYMBOL_BAR
+    more_target = "symbolEn" if english else SYMBOL_PAGES[0][0]
+    num_target = "numericEn" if english else "numeric"
 
     def sym_row(prefix, chars, width):
         return [s.symbol_key("%s%dButton" % (prefix, i), ch, {"symbol": ch}, width)
                 for i, ch in enumerate(chars)]
 
     r1 = sym_row("num", SYMBOL_MAIN_ROW1, k)
-    r2 = sym_row("sym", SYMBOL_MAIN_ROW2, k)
+    r2 = sym_row("sym", row2, k)
     edge = EDGE_CELL
     more = s.func_key("moreSymbolsButton", s.text("moreSymbolsForeground", "符号"),
-                      {"keyboardType": SYMBOL_PAGES[0][0]}, edge, edge_bounds("left"))
-    r3 = ([more] + sym_row("punct", SYMBOL_MAIN_ROW3, (1 - 2 * edge) / 6)
+                      {"keyboardType": more_target}, edge, edge_bounds("left"))
+    r3 = ([more] + sym_row("punct", row3, (1 - 2 * edge) / 6)
           + [s.backspace(edge, edge_bounds("right"))])
     # 「12 / 34」上下两行（微信的九宫格数字键盘图标），用两层文字叠出来
     num = s.func_key("numericButton", [
         s.text("numericTopForeground", "12", size=13, center={"x": 0.5, "y": 0.34}),
         s.text("numericBottomForeground", "34", size=13, center={"x": 0.5, "y": 0.66}),
-    ], {"keyboardType": "numeric"}, 0.1, kind="key")
+    ], {"keyboardType": num_target}, 0.1, kind="key")
     space = s.add("spaceButton", {
         "action": "space",
         "backgroundStyle": s.bg("key"),
         "foregroundStyle": s.text("spaceForeground", "空格", color="text_dim"),
     })
     layout = [row(*r1), row(*r2), row(*r3), row(return_key(s, 0.15), num, space, s.enter(0.22))]
-    return s.frame(symbol_toolbar(s, SYMBOL_BAR), layout)
+    return s.frame(symbol_toolbar(s, bar), layout)
 
 
 def symbol_page(mode, index):
     """更多符号里的一个分类页。"""
     s = Sheet(mode)
-    _, _, _, chars = SYMBOL_PAGES[index]
+    page_kb, _, _, chars = SYMBOL_PAGES[index]
+    is_en_page = (page_kb == "symbolEn")
+    default_sym_kb = "symbolMainEn" if is_en_page else "symbolMain"
+    bar = SYMBOL_BAR_EN if is_en_page else SYMBOL_BAR
     chars = (list(chars) + [""] * 27)[:27]
 
     def key(i, ch, width):
@@ -625,8 +662,11 @@ def symbol_page(mode, index):
     r1 = [key(i, ch, k) for i, ch in enumerate(chars[:10])]
     r2 = [key(10 + i, ch, k) for i, ch in enumerate(chars[10:20])]
     edge = EDGE_CELL
-    num = s.func_key("symbolicButton", s.text("symbolicForeground", "123"),
-                     {"keyboardType": "symbolMain"}, edge, edge_bounds("left"))
+    sym_fg = s.text("symbolicForeground", "123")
+    sym_notifs = ascii_symbol_notifications(s, "symbolic", s.bg("func"), sym_fg)
+    num = s.func_key("symbolicButton", sym_fg,
+                     {"keyboardType": default_sym_kb}, edge, edge_bounds("left"),
+                     notification=sym_notifs)
     # 第三行按实际符号个数均分 123 和删除键之间的宽度（同微信：6 个符号时每个键加宽，不留空格）
     row3 = [ch for ch in chars[20:27] if ch]
     w3 = (1 - 2 * edge) / max(len(row3), 1)
@@ -662,7 +702,7 @@ def symbol_page(mode, index):
             "foregroundStyle": fg,
         }))
     layout = [row(*r1), row(*r2), row(*r3), row(*tabs)]
-    return s.frame(symbol_toolbar(s, SYMBOL_BAR), layout)
+    return s.frame(symbol_toolbar(s, bar), layout)
 
 
 # ---------------------------------------------------------------- 输出
@@ -671,10 +711,13 @@ def symbol_page(mode, index):
 
 KEYBOARDS = {
     "pinyin": ("pinyinPortrait", pinyin_keyboard),
+    "alphabetic": ("alphabeticPortrait", lambda mode: pinyin_keyboard(mode, default_ascii=True)),
     "numeric": ("numericPortrait", numeric_keyboard),
+    "numericEn": ("numericEnPortrait", lambda mode: numeric_keyboard(mode, english=True)),
     # 主符号页不用元书的 symbolic 类型：symbolic 键盘在未锁定时点任何符号都会自动回主键盘，
     # 自定义类型则会一直停留，由用户自己点 ← 返回
     "symbolMain": ("symbolicPortrait", symbolic_keyboard),
+    "symbolMainEn": ("symbolicEnPortrait", lambda mode: symbolic_keyboard(mode, english=True)),
 }
 # 更多符号的分类页是自定义键盘类型，在 config.yaml 里按名字声明
 for _i, (_kb, _, _, _) in enumerate(SYMBOL_PAGES):
@@ -684,7 +727,7 @@ README = """MyRime：仿微信输入法布局、iOS 原生外观的简洁皮肤�
 
 - 字母键没有划动功能，避免误触
 - 底行：123 / 逗号（上划句号，长按横滑选 换行/。/？/！/@/]/`）/ 空格 / 中英 / 回车（不做 Emoji 面板，用 iOS 自带的 Emoji 键盘）
-- 中英键切换 RIME 的 ascii_mode
+- 中英键切换 RIME 的 ascii_mode；英文模式下点 123 打开半角英文符号页
 - 符号键盘的「符号」键进入更多符号，底部一排分类（常用 / 中 / 英 / 括号 / 货币 / 数学 / 序号）
 - 工具栏：方案切换 / 常用语 / 剪贴板 / 收起键盘
 
@@ -781,7 +824,6 @@ def config_yaml():
             "iPhone": {"portrait": fname, "landscape": fname},
             "iPad": {"portrait": fname, "landscape": fname, "floating": fname},
         }
-    cfg["alphabetic"] = cfg["pinyin"]
     return to_yaml(cfg) + "\n"
 
 
